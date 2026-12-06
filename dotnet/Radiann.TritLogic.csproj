@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>Radiann.TritLogic</AssemblyName>
+    <RootNamespace>Radiann.Logic</RootNamespace>
+    <!-- The only source file is shared with the Unity package. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+
+    <PackageId>Radiann.TritLogic</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>radiann-kswg</Authors>
+    <Description>Strong Kleene three-valued logic for nullable booleans (bool?).</Description>
+    <PackageTags>three-valued-logic;kleene;trit;nullable-boolean</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/radiann-kswg/trit-logic</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/radiann-kswg/trit-logic.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../unity/Runtime/TritLogic.cs" Link="TritLogic.cs" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

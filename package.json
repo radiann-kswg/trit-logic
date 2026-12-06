@@ -8,7 +8,7 @@
     "js/trit.js"
   ],
   "scripts": {
-    "test": "node --test tests/trit.test.js"
+    "test": "node --test tests/trit.test.js tests/trit-eval.test.js"
   },
   "license": "MIT",
   "repository": {

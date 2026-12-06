@@ -1,0 +1,15 @@
+{
+  "name": "trit-logic",
+  "description": "Strong Kleene three-valued logic plugin by radiann-kswg",
+  "owner": {
+    "name": "radiann-kswg",
+    "url": "https://github.com/radiann-kswg"
+  },
+  "plugins": [
+    {
+      "name": "trit-logic",
+      "source": "./",
+      "description": "Strong Kleene (K3) three-valued logic for true, null and false, for JavaScript, Unity C# and .NET C#."
+    }
+  ]
+}

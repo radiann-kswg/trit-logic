@@ -1,0 +1,22 @@
+{
+  "name": "trit-logic",
+  "displayName": "Trit Logic",
+  "version": "0.1.0",
+  "description": "Strong Kleene (K3) three-valued logic for true, null and false: truth tables, an expression evaluator, and usage of the JavaScript, Unity C# and .NET C# packages.",
+  "author": {
+    "name": "radiann-kswg",
+    "url": "https://github.com/radiann-kswg"
+  },
+  "homepage": "https://github.com/radiann-kswg/trit-logic",
+  "repository": "https://github.com/radiann-kswg/trit-logic",
+  "license": "MIT",
+  "keywords": [
+    "three-valued-logic",
+    "kleene",
+    "trit",
+    "nullable-boolean",
+    "javascript",
+    "csharp",
+    "unity"
+  ]
+}

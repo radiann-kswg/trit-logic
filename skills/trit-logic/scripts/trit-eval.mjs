@@ -1,0 +1,147 @@
+#!/usr/bin/env node
+// Evaluate a Strong Kleene (K3) expression with the package's own not/and/or.
+// Usage: node trit-eval.mjs "<expression>" [name=true|null|false ...] [--json]
+// Variables left unassigned are enumerated as a truth table (true, null, false).
+import { realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { and, not, or } from '../../../js/trit.js';
+
+const MAX_FREE_VARIABLES = 6;
+const VALUES = { true: true, null: null, false: false };
+const KEYWORDS = { not: 'NOT', and: 'AND', or: 'OR' };
+const SYMBOLS = [
+  ['&&', 'AND'], ['||', 'OR'], ['&', 'AND'], ['|', 'OR'], ['!', 'NOT'],
+  ['∧', 'AND'], ['∨', 'OR'], ['¬', 'NOT'], ['(', '('], [')', ')'],
+];
+
+export class TritSyntaxError extends Error {}
+
+function tokenize(source) {
+  const tokens = [];
+  let i = 0;
+  while (i < source.length) {
+    if (/\s/.test(source[i])) { i++; continue; }
+    const symbol = SYMBOLS.find(([text]) => source.startsWith(text, i));
+    if (symbol) { tokens.push({ type: symbol[1] }); i += symbol[0].length; continue; }
+    const word = /^[A-Za-z_][A-Za-z0-9_]*/.exec(source.slice(i));
+    if (!word) throw new TritSyntaxError(`Unexpected character "${source[i]}" at ${i}`);
+    const lower = word[0].toLowerCase();
+    if (lower in KEYWORDS) tokens.push({ type: KEYWORDS[lower] });
+    else if (lower in VALUES) tokens.push({ type: 'VALUE', value: VALUES[lower] });
+    else tokens.push({ type: 'VAR', name: word[0] });
+    i += word[0].length;
+  }
+  return tokens;
+}
+
+// Grammar (lowest to highest precedence): or := and (OR and)*, and := unary (AND unary)*,
+// unary := NOT unary | VALUE | VAR | "(" or ")"
+export function parse(source) {
+  const tokens = tokenize(source);
+  let pos = 0;
+  const peek = () => tokens[pos]?.type;
+  const expect = type => {
+    if (peek() !== type) throw new TritSyntaxError(`Expected ${type} but found ${peek() ?? 'end of input'}`);
+    return tokens[pos++];
+  };
+  const binary = (type, next) => () => {
+    let node = next();
+    while (peek() === type) { pos++; node = { op: type, left: node, right: next() }; }
+    return node;
+  };
+  const unary = () => {
+    const token = tokens[pos];
+    if (!token) throw new TritSyntaxError('Unexpected end of input');
+    pos++;
+    if (token.type === 'NOT') return { op: 'NOT', operand: unary() };
+    if (token.type === 'VALUE') return { value: token.value };
+    if (token.type === 'VAR') return { name: token.name };
+    if (token.type === '(') { const inner = orExpr(); expect(')'); return inner; }
+    throw new TritSyntaxError(`Unexpected ${token.type}`);
+  };
+  const andExpr = binary('AND', unary);
+  const orExpr = binary('OR', andExpr);
+  const tree = orExpr();
+  if (pos < tokens.length) throw new TritSyntaxError(`Unexpected ${peek()} after expression`);
+  return tree;
+}
+
+export function variables(tree, found = new Set()) {
+  if ('name' in tree) found.add(tree.name);
+  if (tree.operand) variables(tree.operand, found);
+  if (tree.left) { variables(tree.left, found); variables(tree.right, found); }
+  return [...found];
+}
+
+export function evaluate(tree, env = {}) {
+  if ('value' in tree) return tree.value;
+  if ('name' in tree) {
+    if (!(tree.name in env)) throw new TritSyntaxError(`Variable ${tree.name} has no value`);
+    return env[tree.name];
+  }
+  if (tree.op === 'NOT') return not(evaluate(tree.operand, env));
+  const left = evaluate(tree.left, env);
+  const right = evaluate(tree.right, env);
+  return tree.op === 'AND' ? and(left, right) : or(left, right);
+}
+
+export function truthTable(source, assigned = {}) {
+  const tree = parse(source);
+  const free = variables(tree).filter(name => !(name in assigned));
+  if (free.length > MAX_FREE_VARIABLES) {
+    throw new TritSyntaxError(`Too many unassigned variables (${free.length} > ${MAX_FREE_VARIABLES})`);
+  }
+  const rows = [];
+  const states = [true, null, false];
+  const walk = (index, env) => {
+    if (index === free.length) { rows.push({ inputs: { ...env }, result: evaluate(tree, env) }); return; }
+    for (const state of states) walk(index + 1, { ...env, [free[index]]: state });
+  };
+  walk(0, { ...assigned });
+  return { variables: free, rows };
+}
+
+function parseAssignment(text) {
+  const match = /^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/.exec(text);
+  const value = match?.[2].toLowerCase();
+  if (!match || !(value in VALUES) || match[1].toLowerCase() in KEYWORDS || match[1].toLowerCase() in VALUES) {
+    throw new TritSyntaxError(`Invalid assignment "${text}" (use name=true|null|false)`);
+  }
+  return [match[1], VALUES[value]];
+}
+
+function main(argv) {
+  const json = argv.includes('--json');
+  const args = argv.filter(arg => arg !== '--json');
+  if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
+    console.log('Usage: node trit-eval.mjs "<expression>" [name=true|null|false ...] [--json]');
+    console.log('Operators: NOT ! ¬ / AND & && ∧ / OR | || ∨ / parentheses. Precedence: NOT > AND > OR.');
+    return args.length === 0 ? 2 : 0;
+  }
+  try {
+    const assigned = Object.fromEntries(args.slice(1).map(parseAssignment));
+    const table = truthTable(args[0], assigned);
+    if (json) {
+      console.log(JSON.stringify({ expression: args[0], assigned, ...table }));
+    } else if (table.variables.length === 0) {
+      console.log(String(table.rows[0].result));
+    } else {
+      const header = [...table.variables, args[0].replace(/\|/g, '\\|')];
+      console.log(`| ${header.join(' | ')} |`);
+      console.log(`|${header.map(() => ' --- |').join('')}`);
+      for (const row of table.rows) {
+        const cells = [...table.variables.map(name => row.inputs[name]), row.result];
+        console.log(`| ${cells.map(String).join(' | ')} |`);
+      }
+    }
+    return 0;
+  } catch (error) {
+    if (!(error instanceof TritSyntaxError)) throw error;
+    console.error(`trit-eval: ${error.message}`);
+    return 2;
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
+  process.exitCode = main(process.argv.slice(2));
+}
