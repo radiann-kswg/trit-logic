@@ -1,6 +1,6 @@
 {
   "name": "com.radiann-kswg.trit-logic",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "displayName": "Trit Logic",
   "description": "Strong Kleene three-valued logic for nullable booleans.",
   "author": {
