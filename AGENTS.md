@@ -29,7 +29,7 @@
 - **既定の `not`・`and`・`or` は Strong Kleene（K₃）で、v0.1.0 から変えない。** ほかの体系の演算は、名前で選んで使う追加の演算として足す。
 - **主役は三値論理。** 文書は、値・演算・先行する三値論理との対応を先に書く。`null` の読み方は副で、「解釈の一例」と書く。
 - **`null` の読み方を 1 つに決めない。** 定めているのは表だけ。「中庸」「未確定」などは解釈の一例で、「`null` は不明である」のように断定しない。`null` は平衡三進数の `0` や電気的な Hi-Z ではない。
-- **3 すくみ（`FIRE`・`GRASS`・`WATER`、`prevail`・`succumb`）は読み方の一例。** 論理の体系とは分けて書き、題に「解釈の一例」か「読み方」と入れる。割り当て（火 = `false`、草 = `null`、水 = `true`）は `js/trit.js` の定数と C# の `TritElement` でそろえる。
+- **3 すくみ（`FIRE`・`GRASS`・`WATER`、じゃんけんの `ROCK`・`SCISSORS`・`PAPER`、`prevail`・`succumb`）は読み方の一例。** 論理の体系とは分けて書き、題に「解釈の一例」か「読み方」と入れる。割り当て（火・グー = `false`、草・チョキ = `null`、水・パー = `true`）は `js/trit.js` の定数と C# の `TritElement`・`TritHand` でそろえる。
 - **先行する体系との対応は、確かめた範囲だけを書く。** 表が一致することをテストで確かめ、出典を仕様書に書く。確かめられないものは入れない。
 - **依存ライブラリを足さない。** JavaScript は標準の機能だけ、C# は .NET Standard 2.0 と C# 5 の構文だけで書く（Windows PowerShell 5.1 の `Add-Type` でテストするため）。
 - 兄弟パッケージ [quadit-logic](https://github.com/radiann-kswg/quadit-logic)（四値）・[quint-logic](https://github.com/radiann-kswg/quint-logic)（五値）と、ディレクトリ構成・名前空間 `RadianN.Logic`・ライセンス・版の付け方をそろえる。

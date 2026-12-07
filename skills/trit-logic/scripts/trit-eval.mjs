@@ -3,7 +3,8 @@
 // Usage: node trit-eval.mjs "<expression>" [name=true|null|false ...] [--json]
 // NOT / AND / OR are Strong Kleene (K3) operators, written infix (a and b) or as calls
 // (and(a, b)); every other function of the package is called by name, e.g. nand(a, b).
-// fire / grass / water are other names of false / null / true (one example reading, used by prevail).
+// fire / grass / water and rock / scissors / paper are other names of false / null / true
+// (one example reading, used by prevail).
 // Variables left unassigned are enumerated as a truth table (true, null, false).
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -14,7 +15,7 @@ const { and, not, or } = trit;
 const MAX_FREE_VARIABLES = 6;
 // Null prototypes and Object.hasOwn keep names such as "constructor" or "toString"
 // from resolving to inherited Object.prototype members.
-const VALUES = { __proto__: null, true: true, null: null, false: false, fire: trit.FIRE, grass: trit.GRASS, water: trit.WATER };
+const VALUES = { __proto__: null, true: true, null: null, false: false, fire: trit.FIRE, grass: trit.GRASS, water: trit.WATER, rock: trit.ROCK, scissors: trit.SCISSORS, paper: trit.PAPER };
 const KEYWORDS = { __proto__: null, not: 'NOT', and: 'AND', or: 'OR' };
 // Function names are matched case-insensitively. and / or are infix keywords too.
 const FUNCTIONS = { __proto__: null };
@@ -139,7 +140,7 @@ function main(argv) {
     console.log('Usage: node trit-eval.mjs "<expression>" [name=true|null|false ...] [--json]');
     console.log('Operators: NOT ! ¬ / AND & && ∧ / OR | || ∨ / parentheses. Precedence: NOT > AND > OR.');
     console.log(`Functions: ${Object.keys(trit).filter(name => typeof trit[name] === 'function').join(', ')}.`);
-    console.log('Values: true, null, false. Other names (one example reading): water, grass, fire.');
+    console.log('Values: true, null, false. Other names (one example reading): water, grass, fire / paper, scissors, rock.');
     return args.length === 0 ? 2 : 0;
   }
   try {

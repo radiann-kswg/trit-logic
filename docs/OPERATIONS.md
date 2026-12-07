@@ -29,7 +29,7 @@ trit-logic が持つすべての演算の表です。値は `true`・`null`・`f
 | `median` | 3 入力の多数決 | 3 つの値の真ん中 |
 | `prevail`／`succumb` | 3 すくみの勝・負（読み方の一例） | `b = a` か `b = a + 1 (mod 3)` なら `a`、そうでなければ `b`／選ばれなかった方 |
 
-C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字にした `bool?` の拡張メソッドです。`IsTrue`・`IsNotFalse`・`IsNull`・`IsFalse` は `bool` を返し、ほかは `bool?` を返します。3 すくみの名前の定数は、JavaScript では `FIRE`・`GRASS`・`WATER`、C# では `TritElement.Fire`・`Grass`・`Water` です。
+C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字にした `bool?` の拡張メソッドです。`IsTrue`・`IsNotFalse`・`IsNull`・`IsFalse` は `bool` を返し、ほかは `bool?` を返します。3 すくみの名前の定数は、JavaScript では `FIRE`・`GRASS`・`WATER`、C# では `TritElement.Fire`・`Grass`・`Water` です。じゃんけんの名前の定数は、JavaScript では `ROCK`・`SCISSORS`・`PAPER`、C# では `TritHand.Rock`・`Scissors`・`Paper` です。
 
 ## 1 入力の演算
 
@@ -199,13 +199,19 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 
 ## 3 すくみ（火・草・水の名前による読み方）
 
-3 つの値を `false → null → true → false` と輪に並べ、どの値も 1 つ先の値に勝つと決めた演算です。論理の体系ではなく、値の読み方の一例です。名前は、火が草に、草が水に、水が火に勝つ 3 すくみから借りています。じゃんけん（グー・チョキ・パー）と同じ形です。
+3 つの値を `false → null → true → false` と輪に並べ、どの値も 1 つ先の値に勝つと決めた演算です。論理の体系ではなく、値の読み方の一例です。名前は、火が草に、草が水に、水が火に勝つ 3 すくみから借りています。じゃんけん（グー・チョキ・パー）と同じ形なので、その名前も同じ値の別名として置いています。
 
 | 値 | 並び（計算用） | 名前 | 定数（JavaScript） | 定数（C#） | 式評価の語 | 勝つ相手 | 負ける相手 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `true` | 2 | 水 | `WATER` | `TritElement.Water` | `water` | false（火） | null（草） |
 | `null` | 1 | 草 | `GRASS` | `TritElement.Grass` | `grass` | true（水） | false（火） |
 | `false` | 0 | 火 | `FIRE` | `TritElement.Fire` | `fire` | null（草） | true（水） |
+
+| 値 | じゃんけん | 立てる指 | 定数（JavaScript） | 定数（C#） | 式評価の語 | 勝つ相手 | 負ける相手 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `true` | パー | 5 本 | `PAPER` | `TritHand.Paper` | `paper` | false（グー） | null（チョキ） |
+| `null` | チョキ | 2 本 | `SCISSORS` | `TritHand.Scissors` | `scissors` | true（パー） | false（グー） |
+| `false` | グー | 0 本 | `ROCK` | `TritHand.Rock` | `rock` | null（チョキ） | true（パー） |
 
 | `prevail(a, b)` | true（水） | null（草） | false（火） |
 | --- | --- | --- | --- |
@@ -219,7 +225,8 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 | **null（草）** | true | null | null |
 | **false（火）** | false | null | false |
 
-- 定数は同じ値の別名です（`FIRE === false`）。型は足していません。割り当ては設計上の約束で、表が同じなら、別の名前を当てて読んでもかまいません。
+- 定数は同じ値の別名です（`FIRE === false`、`ROCK === FIRE`）。型は足していません。割り当ては設計上の約束で、表が同じなら、別の名前を当てて読んでもかまいません。
+- じゃんけんの割り当ては、グーがチョキに、チョキがパーに、パーがグーに勝つ向きを 3 すくみに合わせたものです（グー = 火、チョキ = 草、パー = 水）。立てる指の数の順（0 本・2 本・5 本）が、`false`・`null`・`true` の並びにあたります。
 - `prevail(a, b)` は勝った方、`succumb(a, b)` は負けた方です。同じ値どうしは、どちらもその値です。
 - 勝つ相手は `cycleUp(a)`、負ける相手は `cycleDown(a)` です。どの値も 1 つに勝ち、1 つに負けます。引き分けの無い総当たりで全員の勝ち数がそろうのは、値の数が奇数のときだけです（quint-logic は 2 勝 2 敗、sept-logic は 3 勝 3 敗）。
 - 輪を回しても勝敗は変わりません: `cycleUp(prevail(a, b))` は `prevail(cycleUp(a), cycleUp(b))` です。

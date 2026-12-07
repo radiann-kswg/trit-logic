@@ -4,7 +4,7 @@ import {
   and, not, or,
   andLukasiewicz, andThen, andWeak, consensus, cycleDown, cycleUp, implies, impliesGodel, impliesLukasiewicz,
   impliesRM3, isFalse, isNotFalse, isNull, isTrue, median, nand, nor, orElse, orLukasiewicz, orWeak, xnor, xor,
-  FIRE, GRASS, WATER, prevail, succumb,
+  FIRE, GRASS, WATER, ROCK, SCISSORS, PAPER, prevail, succumb,
 } from '@radiann-kswg/trit-logic';
 
 const states = [true, null, false];
@@ -113,6 +113,9 @@ test('identities between the connectives', () => {
 test('prevail and succumb form a three-way cycle', () => {
   deepEqual([FIRE, GRASS, WATER], [F, N, T]);
   deepEqual([prevail(FIRE, GRASS), prevail(GRASS, WATER), prevail(WATER, FIRE)], [FIRE, GRASS, WATER]);
+  // じゃんけんの名前は同じ値の別名: グーはチョキに、チョキはパーに、パーはグーに勝つ
+  deepEqual([ROCK, SCISSORS, PAPER], [FIRE, GRASS, WATER]);
+  deepEqual([prevail(ROCK, SCISSORS), prevail(SCISSORS, PAPER), prevail(PAPER, ROCK)], [ROCK, SCISSORS, PAPER]);
   for (const a of states) {
     equal(prevail(a, a), a);
     equal(prevail(a, cycleUp(a)), a);                                // 並びの 1 つ先に勝つ

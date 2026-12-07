@@ -65,7 +65,7 @@ argument-hint: "[expression] [name=true|null|false ...]"
 - どの体系も、`true` と `false` だけを入れれば二値論理と同じ結果になる。違いは `null` が関わるマスにある。
 - Priest の LP は表が K₃ と同じで、「成り立つ」とみなす値が `true` と `null`（`isNotFalse`）になるだけ。K₃ では `isTrue`。
 - `cycleDown` と `and` の 2 つで、3 つの値の上のどんな関数も作れる。`not`・`and`・`or` だけでは作れない関数がある。
-- 3 すくみの名前は値の別名で、解釈の一例。JavaScript は定数 `FIRE`・`GRASS`・`WATER`、C# は `TritElement.Fire`・`Grass`・`Water`、式評価は語 `fire`・`grass`・`water`。論理の体系として説明しない。
+- 3 すくみの名前は値の別名で、解釈の一例。JavaScript は定数 `FIRE`・`GRASS`・`WATER`、C# は `TritElement.Fire`・`Grass`・`Water`、式評価は語 `fire`・`grass`・`water`。じゃんけんの名前（グー = 火、チョキ = 草、パー = 水）も同じ値の別名で、`ROCK`・`SCISSORS`・`PAPER`、`TritHand.Rock`・`Scissors`・`Paper`、語 `rock`・`scissors`・`paper`。論理の体系として説明しない。
 - mod 3 の和・積と、Belnap の四値論理は入っていない。
 
 ## 式を評価するとき
@@ -81,7 +81,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "<式>" [na
 - ほかの演算は関数の形で書く：`nand(a, b)`、`impliesLukasiewicz(a, b)`、`isTrue(a)`、`median(a, b, c)` など。関数名は大文字小文字を区別しない。`and`・`or` は `and(a, b)` のように関数の形でも書ける（記号は中置だけ）。
 - 値を与えた変数はその値で評価し、値を与えなかった変数は `true, null, false` の順に総当たりして Markdown の真理値表を出す（未割り当ての変数は6個まで）。
 - `--json` を付けると `{ expression, assigned, variables, rows }` を JSON で出す。
-- 値の語は `true`・`null`・`false` と、別名の `water`・`grass`・`fire`。代入にも使える（`a=fire`）。
+- 値の語は `true`・`null`・`false` と、別名の `water`・`grass`・`fire`、`paper`・`scissors`・`rock`。代入にも使える（`a=fire`）。
 - 構文エラーや不正な代入（`a=1` など）は終了コード 2。
 
 例：
@@ -139,4 +139,4 @@ bool? result = unknown.And(false); // false
 
 ## テスト
 
-リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-TritLogic.ps1` で C# 側の 231 ケースも確認できる。
+リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-TritLogic.ps1` で C# 側の 234 ケースも確認できる。

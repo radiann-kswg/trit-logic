@@ -38,6 +38,9 @@ namespace RadianN.Logic
             Check("TritElement.Fire", 0, -1, TritElement.Fire, F);
             Check("TritElement.Grass", 1, -1, TritElement.Grass, N);
             Check("TritElement.Water", 2, -1, TritElement.Water, T);
+            Check("TritHand.Rock", 0, -1, TritHand.Rock, F);
+            Check("TritHand.Scissors", 1, -1, TritHand.Scissors, N);
+            Check("TritHand.Paper", 2, -1, TritHand.Paper, T);
             Unary("IsTrue", delegate(bool? x) { return x.IsTrue(); }, new bool?[] { T, F, F });
             Unary("IsNotFalse", delegate(bool? x) { return x.IsNotFalse(); }, new bool?[] { T, T, F });
             Unary("IsNull", delegate(bool? x) { return x.IsNull(); }, new bool?[] { F, T, F });

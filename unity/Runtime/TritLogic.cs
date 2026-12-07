@@ -11,6 +11,17 @@ namespace RadianN.Logic
         public static readonly bool? Water = true;
     }
 
+    /// <summary>
+    /// The same cycle under the names of rock-paper-scissors:
+    /// rock beats scissors, scissors beats paper, paper beats rock.
+    /// </summary>
+    public static class TritHand
+    {
+        public static readonly bool? Rock = TritElement.Fire;
+        public static readonly bool? Scissors = TritElement.Grass;
+        public static readonly bool? Paper = TritElement.Water;
+    }
+
     public static class TritLogic
     {
         // Strong Kleene (K3)

@@ -8,13 +8,13 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 
 | 値 | 並び（計算用） | 読み方の一例 | 3 すくみの名前（解釈の一例） |
 | --- | --- | --- | --- |
-| `true` | 2 | 真 | 水 `WATER` |
-| `null` | 1 | 中庸、未確定 | 草 `GRASS` |
-| `false` | 0 | 偽 | 火 `FIRE` |
+| `true` | 2 | 真 | 水 `WATER`、パー `PAPER` |
+| `null` | 1 | 中庸、未確定 | 草 `GRASS`、チョキ `SCISSORS` |
+| `false` | 0 | 偽 | 火 `FIRE`、グー `ROCK` |
 
 ![値と名前の早見表。3 つの値それぞれの、JavaScript と C# での書き方、式評価で書ける語、読み方の一例。下に、同じ演算の 3 つの書き方と、式評価だけの語と記号](docs/design/images/names.png)
 
-- 値は JavaScript の `true`・`null`・`false`、C# の `bool?` そのもので、独自の型はありません。別名の定数は、3 すくみの読み方の `FIRE`・`GRASS`・`WATER` だけです。
+- 値は JavaScript の `true`・`null`・`false`、C# の `bool?` そのもので、独自の型はありません。別名の定数は、3 すくみの読み方の `FIRE`・`GRASS`・`WATER` と、じゃんけんの `ROCK`・`SCISSORS`・`PAPER` だけです。
 - `null` は真と偽の間に置いた 3 つめの値で、何を表すかは決めていません（中庸・未確定は、解釈の一例です）。[平衡三進数](https://en.wikipedia.org/wiki/Balanced_ternary) の `0` や電気的な Hi-Z ではありません。
 
 ## まず試す
@@ -49,7 +49,7 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 | 値の判定 | 結果は `true` か `false` だけ | `isTrue`・`isNotFalse`・`isNull` |
 | Post | 3 つの値を順に巡る | `cycleDown`・`cycleUp` |
 | 真ん中の値 | 一致と、3 入力の多数決 | `consensus`・`median` |
-| 3 すくみ（解釈の一例） | 火は草に、草は水に、水は火に勝つ | `prevail`・`succumb` |
+| 3 すくみ（解釈の一例） | 火は草に、草は水に、水は火に勝つ。じゃんけんの名前でも書ける | `prevail`・`succumb` |
 
 ![3 つの値の印と、NOT・AND・OR の真理値表](docs/design/images/truth_tables.png)
 
@@ -68,12 +68,12 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 
 | | 値の書き方 | 型 | 3 すくみの名前（別名） |
 | --- | --- | --- | --- |
-| JavaScript | `true`・`null`・`false` | 値そのもの。独自の型は足していない | `WATER`・`GRASS`・`FIRE` |
-| C# | `true`・`null`・`false` | `bool?` | `TritElement.Water`・`Grass`・`Fire` |
-| 式評価 | `true`・`null`・`false` | 語。大文字でも小文字でもよい | `water`・`grass`・`fire` |
+| JavaScript | `true`・`null`・`false` | 値そのもの。独自の型は足していない | `WATER`・`GRASS`・`FIRE`、`PAPER`・`SCISSORS`・`ROCK` |
+| C# | `true`・`null`・`false` | `bool?` | `TritElement.Water`・`Grass`・`Fire`、`TritHand.Paper`・`Scissors`・`Rock` |
+| 式評価 | `true`・`null`・`false` | 語。大文字でも小文字でもよい | `water`・`grass`・`fire`、`paper`・`scissors`・`rock` |
 
 - どの言語でも同じ 3 つの語で書きます。保存形式も足していません。
-- 3 すくみの名前は同じ値の別名で、解釈の一例です（`FIRE === false`）。値の語と混ぜて書けます。
+- 3 すくみの名前は同じ値の別名で、解釈の一例です（`FIRE === false`、`ROCK === FIRE`）。値の語と混ぜて書けます。
 - 式評価は、大文字と小文字を区別しません。値の語（別名を含む）と `not`・`and`・`or` は変数の名前に使えないので、変数には a・b・c などを使います。
 
 #### 演算の書き方
@@ -266,16 +266,16 @@ quint-logic は、木・金・火・水（東西南北）の 4 つの属性と�
 
 3 つの値を `false → null → true → false` と輪に並べ、どの値も 1 つ先の値に勝つと決めた演算です。論理の体系ではなく、値の読み方の一例です。名前は、火が草に、草が水に、水が火に勝つ 3 すくみから借りています。
 
-| 値 | 名前 | 定数（JavaScript） | 定数（C#） | 勝つ相手 | 負ける相手 |
-| --- | --- | --- | --- | --- | --- |
-| `true` | 水 | `WATER` | `TritElement.Water` | 火 | 草 |
-| `null` | 草 | `GRASS` | `TritElement.Grass` | 水 | 火 |
-| `false` | 火 | `FIRE` | `TritElement.Fire` | 草 | 水 |
+| 値 | 名前 | じゃんけん | 定数（JavaScript） | 定数（C#） | 勝つ相手 | 負ける相手 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `true` | 水 | パー | `WATER`・`PAPER` | `TritElement.Water`・`TritHand.Paper` | 火（グー） | 草（チョキ） |
+| `null` | 草 | チョキ | `GRASS`・`SCISSORS` | `TritElement.Grass`・`TritHand.Scissors` | 水（パー） | 火（グー） |
+| `false` | 火 | グー | `FIRE`・`ROCK` | `TritElement.Fire`・`TritHand.Rock` | 草（チョキ） | 水（パー） |
 
 `prevail(a, b)` は勝った方、`succumb(a, b)` は負けた方を返します。同じ値どうしは、その値です。
 
 ```js
-import { FIRE, GRASS, WATER, prevail, succumb, cycleUp, not } from '@radiann-kswg/trit-logic';
+import { FIRE, GRASS, WATER, ROCK, SCISSORS, PAPER, prevail, succumb, cycleUp, not } from '@radiann-kswg/trit-logic';
 prevail(FIRE, GRASS);      // false: 火は草に勝つ
 prevail(GRASS, WATER);     // null: 草は水に勝つ
 prevail(WATER, FIRE);      // true: 水は火に勝つ
@@ -283,12 +283,15 @@ succumb(WATER, FIRE);      // false: 負けた方
 prevail(GRASS, GRASS);     // null: 同じ値どうしは、その値
 cycleUp(FIRE);             // null: 火が勝つ相手（草）
 not(prevail(FIRE, GRASS)); // true: not は勝と負を入れ替える（succumb(WATER, GRASS) と同じ）
+prevail(ROCK, SCISSORS);   // false: グーはチョキに勝つ（ROCK は FIRE と同じ値）
+prevail(PAPER, ROCK);      // true: パーはグーに勝つ
 ```
 
-- どの値も 1 つに勝ち、1 つに負けます。じゃんけん（グー・チョキ・パー）と同じ形です。勝つ相手は `cycleUp(a)`、負ける相手は `cycleDown(a)` です。
+- どの値も 1 つに勝ち、1 つに負けます。じゃんけんと同じ形なので、グー・チョキ・パーの名前（`ROCK`・`SCISSORS`・`PAPER`）も同じ値の別名として使えます。立てる指の数（0 本・2 本・5 本）の順が、`false`・`null`・`true` の並びにあたります。
+- 勝つ相手は `cycleUp(a)`、負ける相手は `cycleDown(a)` です。
 - K₃ との違いは 1 組だけです。`null` を含む組では `prevail` は `and` と同じで、`true` と `false` の組だけ `or` と同じになります。
 - 交換律は成り立ちますが、結合律は成り立ちません。いちばん強い値が無いので、3 つの値に続けて使うと、順番で結果が変わります。
-- 割り当て（火 = `false`、草 = `null`、水 = `true`）は設計上の約束です。兄弟パッケージの勝・負は、quint-logic（2 勝 2 敗）と sept-logic（3 勝 3 敗）の `prevail`、sext-logic（2 つに有利、2 つに不利、1 つと互角）の `advantage` にあります。
+- 割り当て（火・グー = `false`、草・チョキ = `null`、水・パー = `true`）は設計上の約束です。兄弟パッケージの勝・負は、quint-logic（2 勝 2 敗）と sept-logic（3 勝 3 敗）の `prevail`、sext-logic（2 つに有利、2 つに不利、1 つと互角）の `advantage` にあります。
 
 </details>
 

@@ -82,6 +82,11 @@ test('fire / grass / water are other names of false / null / true', () => {
   equal(run('prevail(a, b)', 'a=grass', 'b=water').stdout.trim(), 'null');
   for (const source of ['fire(a)', 'FIRE()', 'prevail(a)']) throws(() => parse(source), TritSyntaxError);
   equal(run('a', 'fire=true').status, 2);
+  deepEqual(['rock', 'Scissors', 'PAPER'].map(word => evaluate(parse(word))), [false, null, true]);
+  equal(evaluate(parse('prevail(rock, scissors)')), false);
+  equal(evaluate(parse('prevail(paper, rock)')), true);
+  equal(run('prevail(a, b)', 'a=scissors', 'b=paper').stdout.trim(), 'null');
+  equal(run('a', 'rock=true').status, 2);
 });
 
 test('and / or can be written as calls as well as infix', () => {
