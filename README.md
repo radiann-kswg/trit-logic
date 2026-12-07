@@ -1,41 +1,52 @@
 # Trit Logic
 
-**真と偽の間には中庸がある。この考え方に立って、`true`・`null`（中庸）・`false` の 3 つの値で論理演算をする、依存ライブラリなしの三値論理です。**
+**真と偽の間に 3 つめの値 `null` を置き、`true`・`null`・`false` の 3 つの値で論理演算をする、依存ライブラリなしの三値論理です。**
 
 JavaScript、Unity C#、.NET C# で使えます。
-複数ある三値論理のうち [Strong Kleene（K₃）](https://en.wikipedia.org/wiki/Three-valued_logic#Kleene_and_Priest_logics) を採用しています。`null` は[平衡三進数](https://en.wikipedia.org/wiki/Balanced_ternary) の `0` や電気的な Hi-Z ではありません。
+複数ある三値論理のうち [Strong Kleene（K₃）](https://en.wikipedia.org/wiki/Three-valued_logic#Kleene_and_Priest_logics) を採用しています。
 
-## 真と偽の間に中庸がある
-
-二値論理は、どの命題も真か偽かのどちらかに振り分けます。このパッケージは、その間に 3 つめの値として中庸を置きます。真でも偽でもなく、どちらにも寄っていない値で、コードでは `null` と書きます。
-
-3 つの値を 真・中庸・偽 と一列に並べると、3 つの演算はこの並びの上の動きとして読めます。
-
-- NOT は中庸を軸に折り返します。真と偽が入れ替わり、中庸は中庸のままです。
-- AND は 2 つの値のうち偽に近い方を取ります。
-- OR は 2 つの値のうち真に近い方を取ります。
-
-![図1　真・中庸・偽の並びと、その上での NOT・AND・OR の動き](docs/design/images/middle.png)
-
-対になる [quint-logic](https://github.com/radiann-kswg/quint-logic) は、木・金・火・水（東西南北）の 4 つの属性と、その間の基底に位置する土用（中央）という考え方に立つ五値論理です。三値の NOT が中庸を動かさないのと同じように、五行の鏡映は土を動かしません。
+`null` が何を表すかは、このパッケージでは 1 つに決めていません。「中庸」（真と偽の間にあり、どちらにも寄らない）や「未確定」（真か偽かがまだ決まっていない）は、どちらも解釈の一例です。どの解釈で読んでも、演算の結果は同じ表になります。ただし、`null` は[平衡三進数](https://en.wikipedia.org/wiki/Balanced_ternary) の `0` や電気的な Hi-Z ではありません。
 
 ## 3 つの値と 3 つの演算
 
-並びの読み方をすべての組み合わせについて書き出すと、次の真理値表になります。AND は `false` が 1 つでもあれば `false`、OR は `true` が 1 つでもあれば `true`、どちらにも決まらなければ `null` です。
+パッケージが定めているのは、NOT・AND・OR の 3 つの演算の結果です。AND は `false` が 1 つでもあれば `false`、OR は `true` が 1 つでもあれば `true`、どちらにも決まらなければ `null` です。
 
-![図2　3 つの値の印と、NOT・AND・OR の真理値表](docs/design/images/truth_tables.png)
+![図1　3 つの値の印と、NOT・AND・OR の真理値表](docs/design/images/truth_tables.png)
 
 - `NOT(null) = null`
 - `AND(false, null) = false` / `AND(true, null) = null`
 - `OR(true, null) = true` / `OR(false, null) = null`
 
-## 中庸を「まだ決まっていない」と読む
+## null の読み方（解釈の一例）
 
-中庸は、「`true` か `false` のどちらかに決まる前の、未確定の値」と読むこともできます。この読み方でも同じ表になります。`null` を `true` と `false` の両方に置き換えてみて、どちらでも結果が同じならその値に決まり、結果が分かれるなら `null` のままです。SQL の `NULL` に対する `AND`・`OR`・`NOT` も同じ振る舞いをします。
+真理値表は `null` の意味までは決めません。ここでは 2 つの読み方を、解釈の一例として挙げます。使う場面に合う方で読めばよく、表と食い違わない限り、別の読み方を当ててもかまいません。
 
-![図3　AND(false, null) は false に決まり、AND(true, null) は null のままになる](docs/design/images/null_reasoning.png)
+### 解釈の一例: 中庸
 
-この決め方は演算 1 つごとに行います。そのため `a OR NOT a` は、`a` が `null` のとき `null` です（`NOT null` が `null` になり、`OR(null, null)` は `null`）。真と偽の間に中庸を置いたので、二値論理の排中律（`a OR NOT a` は常に真）と矛盾律（`a AND NOT a` は常に偽）は成り立ちません。交換律、結合律、分配律、ド・モルガンの法則、二重否定は成り立ちます。
+「真と偽の間に中庸がある」という読み方です。`null` は、真でも偽でもなく、どちらにも寄っていない値です。3 つの値を 真・中庸・偽 と一列に並べると、3 つの演算はこの並びの上の動きとして読めます。
+
+- NOT は中庸を軸に折り返します。真と偽が入れ替わり、中庸は中庸のままです。
+- AND は 2 つの値のうち偽に近い方を取ります。
+- OR は 2 つの値のうち真に近い方を取ります。
+
+![図2　解釈の一例「中庸」。真・中庸・偽の並びと、その上での NOT・AND・OR の動き](docs/design/images/middle.png)
+
+対になる [quint-logic](https://github.com/radiann-kswg/quint-logic) は、木・金・火・水（東西南北）の 4 つの属性と、その間の基底に位置する土用（中央）という考え方に立つ五値論理です。この読み方で三値の NOT が中庸を動かさないのと同じように、五行の鏡映は土を動かしません。
+
+### 解釈の一例: 未確定
+
+「真か偽のどちらかだが、まだ決まっていない」という読み方です。`null` を `true` と `false` の両方に置き換えてみて、どちらでも結果が同じならその値に決まり、結果が分かれるなら `null` のままです。SQL の `NULL` に対する `AND`・`OR`・`NOT` も同じ振る舞いをします。
+
+![図3　解釈の一例「未確定」。AND(false, null) は false に決まり、AND(true, null) は null のままになる](docs/design/images/null_reasoning.png)
+
+この決め方は演算 1 つごとに行います。式全体をまとめて置き換えるのではないので、`a OR NOT a` は、`a` が `null` のとき `null` のままです（`NOT null` が `null` になり、`OR(null, null)` は `null`）。
+
+## 性質
+
+次のことは、`null` をどう読んでも変わりません。
+
+- 成り立たないもの: 二値論理の排中律（`a OR NOT a` は常に真）と矛盾律（`a AND NOT a` は常に偽）。どちらの式も、`a` が `null` のとき `null` になります。
+- 成り立つもの: 交換律、結合律、分配律、ド・モルガンの法則、二重否定。
 
 ### JavaScript の `&&`・`||`・`!` とは結果が違う
 
