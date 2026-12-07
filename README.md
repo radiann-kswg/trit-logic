@@ -20,7 +20,7 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 ## まず試す
 
 ```sh
-npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.2.1
+npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.3.0
 ```
 
 ```js
@@ -297,7 +297,7 @@ quint-logic は、木・金・火・水（東西南北）の 4 つの属性と�
 #### JavaScript (ES modules)
 
 ```sh
-npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.2.1
+npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.3.0
 ```
 
 ```js
@@ -317,7 +317,7 @@ isNotFalse(null);               // true
 Package Manager の **Install package from git URL** に次を入力します（[Unity公式手順](https://docs.unity3d.com/jp/current/Manual/upm-git.html)）。
 
 ```text
-https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.2.1
+https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.3.0
 ```
 
 ```csharp
@@ -330,6 +330,7 @@ bool ok = luk.IsNotFalse();                  // true
 ```
 
 演算は `bool?` の拡張メソッドで、名前は JavaScript の関数名の先頭を大文字にしたものです（`impliesGodel` → `ImpliesGodel`）。
+名前空間は 0.3.0 で `Radiann.Logic` から `RadianN.Logic` に改めました。前の版から上げるときは `using` を書き換えてください。
 
 #### C# (.NET)
 

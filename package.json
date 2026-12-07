@@ -1,6 +1,6 @@
 {
   "name": "@radiann-kswg/trit-logic",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Strong Kleene three-valued logic for true, null and false.",
   "type": "module",
   "exports": "./js/trit.js",
