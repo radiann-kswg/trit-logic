@@ -64,19 +64,45 @@ C# の `bool?` に対する `&`・`|`・`!` は、言語仕様で K₃ と同じ
 
 NOT・AND・OR のほかに、次の演算があります。どれも表で定めた関数で、既定の 3 つの結果は変わりません。すべての表と、体系ごとの組み合わせは [docs/OPERATIONS.md](docs/OPERATIONS.md) にあります。
 
-| 関数 | 内容 |
-| --- | --- |
-| `nand`・`nor`・`xor`・`xnor`・`implies` | K₃ の派生。`implies(a, b)` は `or(not(a), b)` |
-| `impliesLukasiewicz`・`andLukasiewicz`・`orLukasiewicz` | Łukasiewicz（Ł₃）。`null → null` が `true` になる含意と、両端で止まる足し算にあたる連言・選言 |
-| `impliesGodel`・`isFalse` | Gödel（G₃）・here-and-there の含意と否定 |
-| `impliesRM3` | RM₃ の含意 |
-| `andWeak`・`orWeak` | Bochvar の内部論理（Weak Kleene）。`null` が 1 つでもあれば `null` |
-| `andThen`・`orElse` | McCarthy。左から順に決めるので、交換律は成り立たない |
-| `isTrue`・`isNotFalse`・`isNull` | 値の判定。結果は `true` か `false` だけ |
-| `cycleDown`・`cycleUp` | Post の巡回否定（`true → null → false → true`）と、その逆 |
-| `consensus`・`median` | 一致（同じ値ならその値、違えば `null`）と、3 入力の多数決 |
+| 関数 | 内容 | 図 |
+| --- | --- | --- |
+| `nand`・`nor`・`xor`・`xnor`・`implies` | K₃ の派生。`implies(a, b)` は `or(not(a), b)` | 図 4 |
+| `impliesLukasiewicz`・`andLukasiewicz`・`orLukasiewicz` | Łukasiewicz（Ł₃）。`null → null` が `true` になる含意と、両端で止まる足し算にあたる連言・選言 | 図 5・図 6 |
+| `impliesGodel`・`isFalse` | Gödel（G₃）・here-and-there の含意と否定 | 図 5・図 7 |
+| `impliesRM3` | RM₃ の含意 | 図 5 |
+| `andWeak`・`orWeak` | Bochvar の内部論理（Weak Kleene）。`null` が 1 つでもあれば `null` | 図 6 |
+| `andThen`・`orElse` | McCarthy。左から順に決めるので、交換律は成り立たない | 図 6 |
+| `isTrue`・`isNotFalse`・`isNull` | 値の判定。結果は `true` か `false` だけ | 図 7 |
+| `cycleDown`・`cycleUp` | Post の巡回否定（`true → null → false → true`）と、その逆 | 図 7 |
+| `consensus`・`median` | 一致（同じ値ならその値、違えば `null`）と、3 入力の多数決 | 図 7 |
 
-体系の違いは、多くの場合「`null` が関わるマスをどう決めるか」の違いです。たとえば `null → null` は、K₃ では `null`、Łukasiewicz と Gödel では `true` です。Priest の LP は表が K₃ と同じで、「成り立つ」とみなす値に `null` を含める点だけが違います（`isNotFalse` で判定します）。
+### K₃ から作る演算
+
+NAND・NOR・XOR・XNOR・含意は、既定の NOT・AND・OR を組み合わせて作ります。`true` と `false` だけを入れると、どれも二値論理と同じ結果になります。XOR と XNOR は、`null` が 1 つでもあれば `null` です。
+
+![図4　nand・nor・xor・xnor・implies の真理値表と、NOT・AND・OR での作り方](docs/design/images/derived.png)
+
+### 含意の決め方
+
+体系の違いは、多くの場合「`null` が関わるマスをどう決めるか」の違いです。含意は 4 つあり、`true` と `false` だけなら 4 つとも同じ結果になります。食い違うのは `true → null`・`null → null`・`null → false` の 3 マスだけです。たとえば `null → null` は、K₃ と RM₃ では `null`、Łukasiewicz と Gödel では `true` です。
+
+![図5　含意の 4 つの決め方。implies・impliesLukasiewicz・impliesGodel・impliesRM3 の表と、食い違う 3 つのマス](docs/design/images/implications.png)
+
+Priest の LP は表が K₃ と同じで、「成り立つ」とみなす値に `null` を含める点だけが違います（`isNotFalse` で判定します）。
+
+### AND と OR の決め方
+
+連言も 4 つあります。食い違うのは、`null` どうしと、`null` と `false` を合わせる 3 マスだけです。`andThen` は左から順に決めるので、`andThen(null, false)` は `null`、`andThen(false, null)` は `false` になります。
+
+![図6　AND の 4 つの決め方。and・andLukasiewicz・andWeak・andThen の表と、食い違う 3 つのマス](docs/design/images/conjunctions.png)
+
+OR の仲間（`or`・`orLukasiewicz`・`orWeak`・`orElse`）は、それぞれの AND を NOT で裏返した形です。
+
+### 1 つの値を見る演算と、真ん中があるからこその演算
+
+`isTrue`・`isNotFalse`・`isNull`・`isFalse` は値を判定し、結果は `true` か `false` だけです。`cycleDown` と `cycleUp` は 3 つの値を順に巡ります。`consensus` と `median` は、真と偽の間に 3 つめの値があることを使う演算です。
+
+![図7　1 入力の演算（not・cycleDown・cycleUp・値の判定）の表と、consensus・median](docs/design/images/unary_middle.png)
 
 `cycleDown` と `and` の 2 つを組み合わせると、3 つの値の上のどんな関数も作れます。`not`・`and`・`or` だけでは作れない関数があります（`true` と `false` だけを入れて `null` を返す関数など）。
 
@@ -84,7 +110,7 @@ NOT・AND・OR のほかに、次の演算があります。どれも表で定�
 
 実装は JavaScript と C# の 2 ファイルです。Unity と .NET は同じ C# ファイルを使い、Claude Code のスキルは JavaScript の実装で式を評価します。
 
-![図4　2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応](docs/design/images/packages.png)
+![図8　2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応](docs/design/images/packages.png)
 
 ### JavaScript (ES modules)
 
