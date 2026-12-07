@@ -7,8 +7,10 @@ import { pathToFileURL } from 'node:url';
 import { and, not, or } from '../../../js/trit.js';
 
 const MAX_FREE_VARIABLES = 6;
-const VALUES = { true: true, null: null, false: false };
-const KEYWORDS = { not: 'NOT', and: 'AND', or: 'OR' };
+// Null prototypes and Object.hasOwn keep names such as "constructor" or "toString"
+// from resolving to inherited Object.prototype members.
+const VALUES = { __proto__: null, true: true, null: null, false: false };
+const KEYWORDS = { __proto__: null, not: 'NOT', and: 'AND', or: 'OR' };
 const SYMBOLS = [
   ['&&', 'AND'], ['||', 'OR'], ['&', 'AND'], ['|', 'OR'], ['!', 'NOT'],
   ['∧', 'AND'], ['∨', 'OR'], ['¬', 'NOT'], ['(', '('], [')', ')'],
@@ -76,7 +78,7 @@ export function variables(tree, found = new Set()) {
 export function evaluate(tree, env = {}) {
   if ('value' in tree) return tree.value;
   if ('name' in tree) {
-    if (!(tree.name in env)) throw new TritSyntaxError(`Variable ${tree.name} has no value`);
+    if (!Object.hasOwn(env, tree.name)) throw new TritSyntaxError(`Variable ${tree.name} has no value`);
     return env[tree.name];
   }
   if (tree.op === 'NOT') return not(evaluate(tree.operand, env));
@@ -87,7 +89,7 @@ export function evaluate(tree, env = {}) {
 
 export function truthTable(source, assigned = {}) {
   const tree = parse(source);
-  const free = variables(tree).filter(name => !(name in assigned));
+  const free = variables(tree).filter(name => !Object.hasOwn(assigned, name));
   if (free.length > MAX_FREE_VARIABLES) {
     throw new TritSyntaxError(`Too many unassigned variables (${free.length} > ${MAX_FREE_VARIABLES})`);
   }

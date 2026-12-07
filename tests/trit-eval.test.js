@@ -38,3 +38,22 @@ test('CLI prints a result, a table, JSON and exit codes', () => {
   equal(run('a &&').status, 2);
   equal(run('a', 'a=1').status, 2);
 });
+
+test('treats Object.prototype property names as ordinary variables', () => {
+  for (const name of ['constructor', '__proto__', 'toString', 'valueOf', 'hasOwnProperty']) {
+    throws(() => evaluate(parse(name)), { name: 'Error', message: `Variable ${name} has no value` });
+    const table = truthTable(`NOT ${name}`);
+    deepEqual(table.variables, [name]);
+    deepEqual(table.rows.map(row => [row.inputs[name], row.result]), [[true, false], [null, null], [false, true]]);
+    const assigned = truthTable(`${name} OR a`, { a: false, [name]: null });
+    deepEqual(assigned.variables, []);
+    equal(assigned.rows[0].result, null);
+    equal(run(name, `${name}=false`).stdout.trim(), 'false');
+    equal(run(`${name} & a`, 'a=true', '--json').status, 0);
+  }
+  for (const value of ['constructor', '__proto__', 'toString']) {
+    const result = run('a', `a=${value}`);
+    equal(result.status, 2);
+    equal(result.stderr.trim(), `trit-eval: Invalid assignment "a=${value}" (use name=true|null|false)`);
+  }
+});
