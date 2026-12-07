@@ -10,7 +10,14 @@ bool? unknown = null;
 unknown.And(false); // false
 unknown.Or(true);   // true
 unknown.Not();      // null
+unknown.Nand(true); // null
+unknown.ImpliesLukasiewicz(unknown); // true
+unknown.IsNotFalse();                // true (a plain bool)
 ```
+
+`Not`, `And` and `Or` are Strong Kleene. The other extension methods cover NAND, NOR, XOR, XNOR and
+implication, plus connectives of other three-valued logics: Lukasiewicz, Goedel, RM3, Bochvar (weak
+Kleene), McCarthy and Post. Every truth table is in `docs/OPERATIONS.md` of the repository.
 
 Targets .NET Standard 2.0, so it works on .NET Framework 4.6.1+, .NET Core 2.0+ and .NET 5+.
 The source file is shared with the Unity package (`unity/Runtime/TritLogic.cs`).

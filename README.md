@@ -3,7 +3,7 @@
 **真と偽の間に 3 つめの値 `null` を置き、`true`・`null`・`false` の 3 つの値で論理演算をする、依存ライブラリなしの三値論理です。**
 
 JavaScript、Unity C#、.NET C# で使えます。
-複数ある三値論理のうち [Strong Kleene（K₃）](https://en.wikipedia.org/wiki/Three-valued_logic#Kleene_and_Priest_logics) を採用しています。
+既定の NOT・AND・OR は [Strong Kleene（K₃）](https://en.wikipedia.org/wiki/Three-valued_logic#Kleene_and_Priest_logics) です。NAND・NOR・XOR・含意と、Łukasiewicz・Gödel・RM₃・Bochvar・McCarthy・Post といったほかの三値論理の演算も、名前で選んで使えます。
 
 `null` が何を表すかは、このパッケージでは 1 つに決めていません。「中庸」（真と偽の間にあり、どちらにも寄らない）や「未確定」（真か偽かがまだ決まっていない）は、どちらも解釈の一例です。どの解釈で読んでも、演算の結果は同じ表になります。ただし、`null` は[平衡三進数](https://en.wikipedia.org/wiki/Balanced_ternary) の `0` や電気的な Hi-Z ではありません。
 
@@ -60,6 +60,26 @@ JavaScript の演算子は `null` を偽として扱うので、K₃ にはな�
 
 C# の `bool?` に対する `&`・`|`・`!` は、言語仕様で K₃ と同じ結果になります。拡張メソッド `Not`・`And`・`Or` は、意図を読みやすくするためのものです。
 
+## ほかの演算
+
+NOT・AND・OR のほかに、次の演算があります。どれも表で定めた関数で、既定の 3 つの結果は変わりません。すべての表と、体系ごとの組み合わせは [docs/OPERATIONS.md](docs/OPERATIONS.md) にあります。
+
+| 関数 | 内容 |
+| --- | --- |
+| `nand`・`nor`・`xor`・`xnor`・`implies` | K₃ の派生。`implies(a, b)` は `or(not(a), b)` |
+| `impliesLukasiewicz`・`andLukasiewicz`・`orLukasiewicz` | Łukasiewicz（Ł₃）。`null → null` が `true` になる含意と、両端で止まる足し算にあたる連言・選言 |
+| `impliesGodel`・`isFalse` | Gödel（G₃）・here-and-there の含意と否定 |
+| `impliesRM3` | RM₃ の含意 |
+| `andWeak`・`orWeak` | Bochvar の内部論理（Weak Kleene）。`null` が 1 つでもあれば `null` |
+| `andThen`・`orElse` | McCarthy。左から順に決めるので、交換律は成り立たない |
+| `isTrue`・`isNotFalse`・`isNull` | 値の判定。結果は `true` か `false` だけ |
+| `cycleDown`・`cycleUp` | Post の巡回否定（`true → null → false → true`）と、その逆 |
+| `consensus`・`median` | 一致（同じ値ならその値、違えば `null`）と、3 入力の多数決 |
+
+体系の違いは、多くの場合「`null` が関わるマスをどう決めるか」の違いです。たとえば `null → null` は、K₃ では `null`、Łukasiewicz と Gödel では `true` です。Priest の LP は表が K₃ と同じで、「成り立つ」とみなす値に `null` を含める点だけが違います（`isNotFalse` で判定します）。
+
+`cycleDown` と `and` の 2 つを組み合わせると、3 つの値の上のどんな関数も作れます。`not`・`and`・`or` だけでは作れない関数があります（`true` と `false` だけを入れて `null` を返す関数など）。
+
 ## 使い方
 
 実装は JavaScript と C# の 2 ファイルです。Unity と .NET は同じ C# ファイルを使い、Claude Code のスキルは JavaScript の実装で式を評価します。
@@ -81,6 +101,17 @@ not(null);       // null
 
 `undefined`、数値、文字列などは `TypeError` になります。JavaScript の `&&` / `||` を上書きせず、関数の引数は通常どおり先に評価されます。
 
+ほかの演算も同じモジュールから読み込みます。
+
+```js
+import { nand, implies, impliesLukasiewicz, consensus, isNotFalse } from '@radiann-kswg/trit-logic';
+nand(true, null);               // null
+implies(null, null);            // null
+impliesLukasiewicz(null, null); // true
+consensus(true, false);         // null
+isNotFalse(null);               // true
+```
+
 ### Unity C#
 
 Package Manager の **Install package from git URL** に次を入力します（[Unity公式手順](https://docs.unity3d.com/jp/current/Manual/upm-git.html)）。
@@ -96,7 +127,7 @@ bool? unknown = null;
 bool? result = unknown.And(false); // false
 ```
 
-`bool?` 向けに `Not` / `And` / `Or` を用意しています。独自の型や保存形式は追加しません。
+`bool?` の拡張メソッドとして、`Not` / `And` / `Or` と、`Nand`・`Implies`・`ImpliesLukasiewicz`・`Consensus` などのほかの演算を用意しています（名前は JavaScript の関数の先頭を大文字にしたもの）。`IsTrue`・`IsNotFalse`・`IsNull`・`IsFalse` は `bool` を返します。独自の型や保存形式は追加しません。
 
 ### C# (.NET)
 
@@ -118,7 +149,7 @@ dotnet add package Radiann.TritLogic --source ./artifacts
 /plugin install trit-logic@trit-logic
 ```
 
-Claude Code 2.1.275 以降なら `/plugin install trit-logic --marketplace radiann-kswg/trit-logic` の1行でも入ります。入れた後は `/trit-logic:trit-logic a AND NOT b` のように式を渡すと、真理値表を出します。式の評価には同梱の `skills/trit-logic/scripts/trit-eval.mjs`（Node.js 18 以上）を使います。
+Claude Code 2.1.275 以降なら `/plugin install trit-logic --marketplace radiann-kswg/trit-logic` の1行でも入ります。入れた後は `/trit-logic:trit-logic a AND NOT b` のように式を渡すと、真理値表を出します。ほかの演算は `nand(a, b)` や `impliesLukasiewicz(a, b)` のように関数の形で書けます。式の評価には同梱の `skills/trit-logic/scripts/trit-eval.mjs`（Node.js 18 以上）を使います。
 
 ## テスト
 

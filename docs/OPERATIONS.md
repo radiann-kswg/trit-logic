@@ -1,0 +1,210 @@
+# 演算の仕様
+
+trit-logic が持つすべての演算の表です。値は `true`・`null`・`false` の 3 つで、このファイルの表が演算の正本です。JavaScript（`js/trit.js`）と C#（`unity/Runtime/TritLogic.cs`）は、どちらもこの表と同じ結果を返します。
+
+- 3 つの値が何を表すかは決めていません。「中庸」「未確定」「真でも偽でもある」などは、どれも読み方の一例です。定めているのは表だけです。
+- 既定の演算 `not`・`and`・`or` は Strong Kleene（K₃）で、v0.1.0 から変えていません。ほかの演算は、名前で選んで使う追加の演算です。
+- 式を書くときは、`false < null < true` の並びを `0 < 1 < 2` として数えます。これは計算のための並びで、読み方を決めるものではありません。
+- 2 入力の表は、行が a（左）、列が b（右）です。
+
+## 一覧
+
+| 関数 | 体系・出どころ | 式（0・1・2 で数えたとき） |
+| --- | --- | --- |
+| `not` | K₃・Ł₃・LP・RM₃ の否定 | `2 − a` |
+| `and`／`or` | K₃ の連言・選言（Ł₃ の弱い連言・選言、G₃、LP、RM₃ も同じ表） | `min(a, b)`／`max(a, b)` |
+| `nand`／`nor` | K₃ の派生 | `2 − min(a, b)`／`2 − max(a, b)` |
+| `xor`／`xnor` | K₃ の派生 | `and(or(a, b), nand(a, b))`／その否定 |
+| `implies` | K₃ の含意（実質含意） | `max(2 − a, b)` |
+| `impliesLukasiewicz` | Łukasiewicz（Ł₃）の含意 | `min(2, 2 − a + b)` |
+| `andLukasiewicz`／`orLukasiewicz` | Ł₃ の強い連言 ⊗・強い選言 ⊕ | `max(0, a + b − 2)`／`min(2, a + b)` |
+| `impliesGodel` | Gödel（G₃）・here-and-there（HT）の含意 | `a ≤ b` なら 2、そうでなければ `b` |
+| `impliesRM3` | RM₃（Sobociński）の含意 | `a ≤ b` なら `max(2 − a, b)`、そうでなければ `min(2 − a, b)` |
+| `andWeak`／`orWeak` | Bochvar の内部論理（B₃）・Weak Kleene | `null` が 1 つでもあれば `null`、無ければ二値と同じ |
+| `andThen`／`orElse` | McCarthy | 左から順に決める。左で決まらなければ右を見ない |
+| `isTrue`／`isNotFalse`／`isNull` | Ł₃ の L・M・I（Bochvar の外部演算） | 結果は `true` か `false` だけ |
+| `isFalse` | Gödel（G₃）・HT の否定 | 結果は `true` か `false` だけ |
+| `cycleDown`／`cycleUp` | Post の巡回否定／その逆 | `a + 2 (mod 3)`／`a + 1 (mod 3)` |
+| `consensus` | 一致 | 同じ値ならその値、違えば `null` |
+| `median` | 3 入力の多数決 | 3 つの値の真ん中 |
+
+C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字にした `bool?` の拡張メソッドです。`IsTrue`・`IsNotFalse`・`IsNull`・`IsFalse` は `bool` を返し、ほかは `bool?` を返します。
+
+## 1 入力の演算
+
+| a | `not` | `isTrue` | `isNotFalse` | `isNull` | `isFalse` | `cycleUp` | `cycleDown` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| true | false | true | true | false | false | false | null |
+| null | null | false | true | true | false | true | false |
+| false | true | false | false | false | true | null | true |
+
+- `isTrue`・`isNotFalse`・`isNull` は、Ł₃ の上で定義される L・M・I にあたります（Tarski によるものとされています）。`isNotFalse(a) = impliesLukasiewicz(not(a), a)`、`isTrue(a) = not(isNotFalse(not(a)))`、`isNull(a) = and(isNotFalse(a), not(isTrue(a)))` です。
+- `isFalse` は Gödel の否定で、`impliesGodel(a, false)` と同じです。`not` と違い、2 回行っても元に戻りません（`isFalse(isFalse(null))` は `true`）。
+- `cycleDown` は Post の巡回否定で、`true → null → false → true` と巡ります。3 回で元に戻ります。`cycleUp` はその逆です。
+
+## Strong Kleene（K₃）とその派生
+
+| `and(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | false |
+| **null** | null | null | false |
+| **false** | false | false | false |
+
+| `or(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | true | true |
+| **null** | true | null | null |
+| **false** | true | null | false |
+
+| `nand(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | false | null | true |
+| **null** | null | null | true |
+| **false** | true | true | true |
+
+| `nor(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | false | false | false |
+| **null** | false | null | null |
+| **false** | false | null | true |
+
+| `xor(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | false | null | true |
+| **null** | null | null | null |
+| **false** | true | null | false |
+
+| `xnor(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | false |
+| **null** | null | null | null |
+| **false** | false | null | true |
+
+| `implies(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | false |
+| **null** | true | null | null |
+| **false** | true | true | true |
+
+- `nand(a, b) = not(and(a, b))`、`nor(a, b) = not(or(a, b))`、`xnor(a, b) = not(xor(a, b))`、`implies(a, b) = or(not(a), b)` です。
+- ド・モルガンの法則が成り立つので、`nand(a, b) = or(not(a), not(b))`、`nor(a, b) = and(not(a), not(b))` でもあります。
+- `xor` と `xnor` は、`null` が 1 つでもあれば `null` です。どちらも交換律と結合律を満たします。
+- `implies(null, null)` は `null` です。K₃ には、常に `true` になる式がありません。
+
+## Łukasiewicz（Ł₃）
+
+| `impliesLukasiewicz(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | false |
+| **null** | true | true | null |
+| **false** | true | true | true |
+
+| `andLukasiewicz(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | false |
+| **null** | null | false | false |
+| **false** | false | false | false |
+
+| `orLukasiewicz(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | true | true |
+| **null** | true | true | null |
+| **false** | true | null | false |
+
+- K₃ との違いは含意だけです。`impliesLukasiewicz(null, null)` は `true` で、`a → a` が常に `true` になります。
+- `or(a, b) = impliesLukasiewicz(impliesLukasiewicz(a, b), b)` なので、Ł₃ では含意と `not` からほかの結合子を作れます。
+- 強い連言 `andLukasiewicz` と強い選言 `orLukasiewicz` は、`0・1・2` の足し算を両端で止めたものです。`null` どうしの連言は `false`、選言は `true` になります。このため `orLukasiewicz(a, not(a))` は常に `true`、`andLukasiewicz(a, not(a))` は常に `false` です。交換律と結合律を満たしますが、冪等ではありません。
+
+## Gödel（G₃）・here-and-there
+
+| `impliesGodel(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | false |
+| **null** | true | true | false |
+| **false** | true | true | true |
+
+`and`・`or` は K₃ と同じ表で、否定に `isFalse`、含意に `impliesGodel` を使います。`null` は「偽ではない」値として扱われ、対偶（`a → b` と `¬b → ¬a` が同じ）は成り立ちません。
+
+## RM₃
+
+| `impliesRM3(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | false | false |
+| **null** | true | null | false |
+| **false** | true | true | true |
+
+`not`・`and`・`or` は K₃ と同じ表です。「成り立つ」とみなす値を `true` と `null` の 2 つ（`isNotFalse`）にして使う体系で、`a → a` と前件肯定は保たれますが、`a → (b → a)` は保たれません（`a` が `null`、`b` が `true` のとき `false`）。
+
+## Bochvar の内部論理・Weak Kleene
+
+| `andWeak(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | false |
+| **null** | null | null | null |
+| **false** | false | null | false |
+
+| `orWeak(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | true |
+| **null** | null | null | null |
+| **false** | true | null | false |
+
+`null` が 1 つでもあれば結果が `null` になります（K₃ では `and(false, null)` が `false`、こちらでは `andWeak(false, null)` が `null`）。否定は `not` と同じで、含意は `orWeak(not(a), b)` です。交換律・結合律・分配律・ド・モルガンの法則は成り立ち、吸収律は成り立ちません。Bochvar の外部演算は `isTrue` などの 1 入力の演算にあたります。
+
+## McCarthy
+
+| `andThen(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | false |
+| **null** | null | null | null |
+| **false** | false | false | false |
+
+| `orElse(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | true | true |
+| **null** | null | null | null |
+| **false** | true | null | false |
+
+左の値から順に決めます。`andThen` は、左が `false` なら `false`、左が `null` なら `null`、左が `true` なら右の値です。`andThen(false, null)` は `false` ですが、`andThen(null, false)` は `null` で、交換律は成り立ちません。結合律とド・モルガンの法則（`not(andThen(a, b)) = orElse(not(a), not(b))`）は成り立ちます。
+
+関数なので、2 つの引数は呼び出す前にどちらも評価されます。右の式の評価そのものを省くわけではありません。
+
+## 真ん中の値があるからこその演算
+
+| `consensus(a, b)` | true | null | false |
+| --- | --- | --- | --- |
+| **true** | true | null | null |
+| **null** | null | null | null |
+| **false** | null | null | false |
+
+- `consensus` は、2 つの値が同じならその値、違えば `null` を返します。`not` と入れ替えても同じ結果になります（`not(consensus(a, b)) = consensus(not(a), not(b))`）。二値には、この性質を持ち、2 つの入力を対等に扱う冪等な演算がありません。真ん中の値があって初めて作れます。
+- `median(a, b, c)` は 3 つの値の真ん中（`false < null < true` の順で 2 番目）を返します。3 つめを定数にすると、`median(a, b, false) = and(a, b)`、`median(a, b, true) = or(a, b)`、`median(a, b, null) = consensus(a, b)` になります。
+
+## 体系ごとの組み合わせ
+
+| 体系 | 否定 | 連言・選言 | 含意 | 「成り立つ」値 |
+| --- | --- | --- | --- | --- |
+| Strong Kleene（K₃） | `not` | `and`・`or` | `implies` | `isTrue` |
+| Priest の LP | `not` | `and`・`or` | `implies` | `isNotFalse` |
+| Łukasiewicz（Ł₃） | `not` | `and`・`or`、`andLukasiewicz`・`orLukasiewicz` | `impliesLukasiewicz` | `isTrue` |
+| Gödel（G₃）・HT | `isFalse` | `and`・`or` | `impliesGodel` | `isTrue` |
+| RM₃ | `not` | `and`・`or` | `impliesRM3` | `isNotFalse` |
+| Bochvar 内部（B₃）・Weak Kleene | `not` | `andWeak`・`orWeak` | `orWeak(not(a), b)` | `isTrue` |
+| McCarthy | `not` | `andThen`・`orElse` | `orElse(not(a), b)` | `isTrue` |
+| Post（P₃） | `cycleDown` | `and`・`or` | | |
+
+- LP は K₃ と表が同じで、違いは「成り立つ」とみなす値だけです。LP では `or(a, not(a))` が常に成り立ちます（`isNotFalse` が `true`）。その代わり、`implies` では前件肯定が保たれません。
+- `cycleDown` と `and` の 2 つだけで、27 個の 1 入力関数と 19,683 個の 2 入力関数をすべて作れます（総当たりで確認済み）。`not`・`and`・`or` だけでは、`true` と `false` だけを入れたときに `null` を返す関数を作れません。
+
+## 採用していないもの
+
+- mod 3 の和と積、平衡三進数の桁の演算。`null` を数の 0 と決めることになり、README の方針（`null` は平衡三進数の `0` ではない）と食い違うためです。
+- Belnap の四値論理（真・偽・両方・どちらでもない）。値が 4 つ必要です。
+
+## 参考
+
+- [Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)（Wikipedia）: K₃、LP、Ł₃ と L・M・I、HT（G₃）、RM₃、Bochvar、Post の表
+- [Many-valued logic](https://en.wikipedia.org/wiki/Many-valued_logic)（Wikipedia）: Łukasiewicz、Gödel、Post の一般の式
+- J. McCarthy, "A basis for a mathematical theory of computation", 1963: 左から順に決める連言・選言
+
+対になる五値のパッケージ [quint-logic](https://github.com/radiann-kswg/quint-logic) では、数の並びの両端と真ん中（木・土・水）だけを使うと、`and`・`or`・`not`・`xor`・含意がここの表と同じになります。

@@ -1,12 +1,12 @@
 ---
 name: trit-logic
-description: Strong Kleene (K3) three-valued logic over true / null / false, where null may be read as e.g. unknown (未確定) or the middle (中庸). Use when evaluating or explaining 3値論理・三値論理・trit・Kleene logic, nullable boolean (bool?) AND/OR/NOT, building truth tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/trit-logic npm package, the com.radiann-kswg.trit-logic Unity package or the Radiann.TritLogic NuGet package.
+description: Three-valued logic over true / null / false, where null may be read as e.g. unknown (未確定) or the middle (中庸). NOT / AND / OR are Strong Kleene (K3); NAND, NOR, XOR, XNOR, implication and the connectives of Łukasiewicz, Gödel, RM3, Bochvar (weak Kleene), McCarthy, Post and LP are available by name. Use when evaluating or explaining 3値論理・三値論理・trit・Kleene logic, nullable boolean (bool?) AND/OR/NOT/NAND/NOR/XOR/含意, building truth tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/trit-logic npm package, the com.radiann-kswg.trit-logic Unity package or the Radiann.TritLogic NuGet package.
 argument-hint: "[expression] [name=true|null|false ...]"
 ---
 
-# Trit Logic（Strong Kleene / K₃）
+# Trit Logic（Strong Kleene / K₃ と、ほかの三値論理の演算）
 
-このプラグインは `true`・`null`・`false` の三値論理を扱います。採用している体系は Strong Kleene（K₃）です。`null` は真でも偽でもない 3 つめの値で、何を表すかは 1 つに決めていません。「未確定」（真か偽かがまだ決まっていない）や「中庸」（真と偽の間にあり、どちらにも寄らない）は解釈の一例で、どちらで読んでも真理値表は同じです。説明するときは、相手が使っている読み方に合わせます。平衡三進数の `0` や、電気的なハイインピーダンス（Hi-Z）ではありません。
+このプラグインは `true`・`null`・`false` の三値論理を扱います。既定の NOT・AND・OR は Strong Kleene（K₃）で、ほかの体系の演算は名前で選びます（「ほかの演算」）。`null` は真でも偽でもない 3 つめの値で、何を表すかは 1 つに決めていません。「未確定」（真か偽かがまだ決まっていない）や「中庸」（真と偽の間にあり、どちらにも寄らない）は解釈の一例で、どちらで読んでも真理値表は同じです。説明するときは、相手が使っている読み方に合わせます。平衡三進数の `0` や、電気的なハイインピーダンス（Hi-Z）ではありません。
 
 ## 真理値表
 
@@ -36,15 +36,39 @@ argument-hint: "[expression] [name=true|null|false ...]"
 
 - 成り立つもの：交換律、結合律、分配律、ド・モルガンの法則、二重否定 `NOT NOT a = a`。
 - 成り立たないもの：排中律と矛盾律。`a OR NOT a` も `a AND NOT a` も、`a = null` のとき `null` になる。K₃ にはトートロジー（常に true の式）が存在しない。
-- 派生演算（このパッケージには入っていない。必要なら基本3演算で組む）
-  - 含意 `a → b` = `OR(NOT a, b)`
-  - 排他的論理和 `a XOR b` = `AND(OR(a, b), NOT AND(a, b))`
-  - 同値 `a ↔ b` = `NOT (a XOR b)`
+- K₃ の派生演算（関数として入っている）
+  - 含意 `implies(a, b)` = `OR(NOT a, b)`
+  - 排他的論理和 `xor(a, b)` = `AND(OR(a, b), NOT AND(a, b))`
+  - 同値 `xnor(a, b)` = `NOT (a XOR b)`
+  - `nand(a, b)` = `NOT (a AND b)`、`nor(a, b)` = `NOT (a OR b)`
 - SQL の `NULL` に対する `AND` / `OR` / `NOT` も同じ K₃ の振る舞いをする。
+
+## ほかの演算
+
+既定の NOT・AND・OR のほかに、次の関数がある。すべての表は、リポジトリの `docs/OPERATIONS.md` が正本。説明するときは、手元で表を作らず、下の式評価スクリプトで確かめる。
+
+| 関数 | 体系 | 決まり（`false < null < true` を 0・1・2 と数える） |
+| --- | --- | --- |
+| `nand` `nor` `xor` `xnor` `implies` | K₃ の派生 | `xor`・`xnor` は `null` が 1 つでもあれば `null`。`implies(null, null)` は `null` |
+| `impliesLukasiewicz` | Łukasiewicz（Ł₃） | `min(2, 2 − a + b)`。`null → null` は `true` |
+| `andLukasiewicz` `orLukasiewicz` | Ł₃ の強い連言・選言 | `max(0, a + b − 2)`・`min(2, a + b)`。`null` どうしは連言が `false`、選言が `true` |
+| `impliesGodel` | Gödel（G₃）・here-and-there | `a ≤ b` なら `true`、そうでなければ `b`。否定は `isFalse` |
+| `impliesRM3` | RM₃ | `null → null` は `null`、`null → false` と `true → null` は `false` |
+| `andWeak` `orWeak` | Bochvar の内部論理・Weak Kleene | `null` が 1 つでもあれば `null` |
+| `andThen` `orElse` | McCarthy | 左から決める。`andThen(false, null)` は `false`、`andThen(null, false)` は `null` |
+| `isTrue` `isNotFalse` `isNull` `isFalse` | Ł₃ の L・M・I、Gödel の否定 | 結果は `true` か `false` だけ |
+| `cycleDown` `cycleUp` | Post の巡回否定とその逆 | `true → null → false → true`／逆向き |
+| `consensus` | 一致 | 同じ値ならその値、違えば `null` |
+| `median` | 3 入力の多数決 | 3 つの値の真ん中。3 つめが `false`・`true`・`null` なら `and`・`or`・`consensus` |
+
+- どの体系も、`true` と `false` だけを入れれば二値論理と同じ結果になる。違いは `null` が関わるマスにある。
+- Priest の LP は表が K₃ と同じで、「成り立つ」とみなす値が `true` と `null`（`isNotFalse`）になるだけ。K₃ では `isTrue`。
+- `cycleDown` と `and` の 2 つで、3 つの値の上のどんな関数も作れる。`not`・`and`・`or` だけでは作れない関数がある。
+- mod 3 の和・積と、Belnap の四値論理は入っていない。
 
 ## 式を評価するとき
 
-手計算せず、同梱スクリプトで評価してから答える（ライブラリ本体の `not` / `and` / `or` を使うので、パッケージと同じ結果になる）。Node.js 18 以上が必要。
+手計算せず、同梱スクリプトで評価してから答える（ライブラリ本体の関数を使うので、パッケージと同じ結果になる）。Node.js 18 以上が必要。
 
 ```sh
 node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "<式>" [name=true|null|false ...] [--json]
@@ -52,6 +76,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "<式>" [na
 
 - 演算子：`NOT` `!` `¬` / `AND` `&` `&&` `∧` / `OR` `|` `||` `∨` / 括弧。キーワードは大文字小文字を区別しない。
 - 優先順位：`NOT` > `AND` > `OR`。
+- ほかの演算は関数の形で書く：`nand(a, b)`、`impliesLukasiewicz(a, b)`、`isTrue(a)`、`median(a, b, c)` など。関数名は大文字小文字を区別しない。`not`・`and`・`or` は中置の演算子だけで、関数の形では書けない。
 - 値を与えた変数はその値で評価し、値を与えなかった変数は `true, null, false` の順に総当たりして Markdown の真理値表を出す（未割り当ての変数は6個まで）。
 - `--json` を付けると `{ expression, assigned, variables, rows }` を JSON で出す。
 - 構文エラーや不正な代入（`a=1` など）は終了コード 2。
@@ -61,6 +86,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "<式>" [na
 ```sh
 node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "a AND NOT b"
 node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "a OR b" a=false b=null   # => null
+node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "impliesLukasiewicz(a, b) AND NOT consensus(a, b)"
 ```
 
 `/trit-logic:trit-logic a AND NOT b` のように、スキル呼び出しの引数（ARGUMENTS）として式と代入が渡された場合は、それをそのままこのスクリプトに渡して評価し、結果を示す。
@@ -80,6 +106,8 @@ or(false, null);  // null
 not(null);        // null
 ```
 
+ほかの演算も同じモジュールにある（`import { nand, implies, impliesLukasiewicz, consensus, isNotFalse } from '@radiann-kswg/trit-logic';`）。
+
 - 引数は `true` / `null` / `false` のみ。`undefined`、数値、文字列などは `TypeError`。
 - JavaScript の `&&` / `||` / `!` は K₃ にならないので、三値として扱う値には使わない。例：`null && false` は `null`（K₃ では `false`）、`null || false` は `false`（K₃ では `null`）、`!null` は `true`（K₃ では `null`）。
 - 関数なので短絡評価はしない。引数は通常どおり先に評価される。
@@ -95,7 +123,8 @@ bool? unknown = null;
 bool? result = unknown.And(false); // false
 ```
 
-- `bool?` の拡張メソッド `Not` / `And` / `Or` を提供する。独自の型や保存形式は追加しない。
+- `bool?` の拡張メソッド `Not` / `And` / `Or` と、ほかの演算（`Nand`・`Implies`・`ImpliesLukasiewicz`・`AndWeak`・`Consensus`・`Median` など。JavaScript の関数名の先頭を大文字にしたもの）を提供する。`IsTrue`・`IsNotFalse`・`IsNull`・`IsFalse` は `bool` を返す。独自の型や保存形式は追加しない。
+- C# の `bool?` に対する `^` は `Xor` と同じ結果になる。`AndThen`・`OrElse` も関数なので、右の引数は先に評価される。
 - C# の `bool?` に対する `&` `|` `!` は言語仕様で既に K₃ と同じ結果になる。拡張メソッドは意図を読みやすくするためのもの。
 - `bool?` には `&&` / `||` を使えない（コンパイルエラー）。`if (x)` も書けないので、`x == true` のように比較する。
 - `==` は三値論理の演算ではない（`null == null` は `true`）。
@@ -107,4 +136,4 @@ bool? result = unknown.And(false); // false
 
 ## テスト
 
-リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-TritLogic.ps1` で C# 側の21ケースも確認できる。
+リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-TritLogic.ps1` で C# 側の 210 ケースも確認できる。
