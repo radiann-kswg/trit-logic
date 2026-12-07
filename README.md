@@ -12,7 +12,7 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 | `null` | 1 | 中庸、未確定 | 草 `GRASS`、チョキ `SCISSORS` |
 | `false` | 0 | 偽 | 火 `FIRE`、グー `ROCK` |
 
-![値と名前の早見表。3 つの値それぞれの、JavaScript と C# での書き方、式評価で書ける語、読み方の一例。下に、同じ演算の 3 つの書き方と、式評価だけの語と記号](docs/design/images/names.png)
+![値と名前の早見表。3 つの値それぞれの、JavaScript と C# での書き方、式評価で書ける語、3 すくみとじゃんけんの別名、読み方の一例。下に、同じ演算の 3 つの書き方と、式評価だけの語と記号](docs/design/images/names.png)
 
 - 値は JavaScript の `true`・`null`・`false`、C# の `bool?` そのもので、独自の型はありません。別名の定数は、3 すくみの読み方の `FIRE`・`GRASS`・`WATER` と、じゃんけんの `ROCK`・`SCISSORS`・`PAPER` だけです。
 - `null` は真と偽の間に置いた 3 つめの値で、何を表すかは決めていません（中庸・未確定は、解釈の一例です）。[平衡三進数](https://en.wikipedia.org/wiki/Balanced_ternary) の `0` や電気的な Hi-Z ではありません。
@@ -119,6 +119,8 @@ C# の `bool?` に対する `&`・`|`・`!` は、言語仕様で K₃ と同じ
 
 AND は `false` が 1 つでもあれば `false`、OR は `true` が 1 つでもあれば `true`、どちらにも決まらなければ `null` です。表は、上の「演算の早見表」の図にあります。
 
+![既定の NOT・AND・OR で成り立つ法則（交換律・結合律・分配律・ド・モルガンの法則・二重否定）と、成り立たない排中律・矛盾律の表、覚え方](docs/design/images/laws.png)
+
 ```js
 import { not, and, or } from '@radiann-kswg/trit-logic';
 not(null);        // null
@@ -217,6 +219,8 @@ median(true, null, false); // null
 
 それぞれの体系の否定・連言・選言・含意と、「成り立つ」とみなす値の判定は、次の関数にあたります。体系ごとの表と出典は [docs/OPERATIONS.md](docs/OPERATIONS.md) にあり、実装がその表と同じ結果を返すことをテストで確かめています。
 
+![先行する三値論理との対応。体系ごとの否定・連言と選言・含意・「成り立つ」値にあたる関数の表と、否定の 3 通り、「成り立つ」値の 2 通り、SQL と Verilog での書き方](docs/design/images/prior.png)
+
 | 体系 | 否定 | 連言・選言 | 含意 | 「成り立つ」値 |
 | --- | --- | --- | --- | --- |
 | Strong Kleene（K₃） | `not` | `and`・`or` | `implies` | `isTrue` |
@@ -265,6 +269,8 @@ quint-logic は、木・金・火・水（東西南北）の 4 つの属性と�
 <summary><b>3 すくみ（火・草・水の名前による読み方）</b>　<code>prevail</code>・<code>succumb</code></summary>
 
 3 つの値を `false → null → true → false` と輪に並べ、どの値も 1 つ先の値に勝つと決めた演算です。論理の体系ではなく、値の読み方の一例です。名前は、火が草に、草が水に、水が火に勝つ 3 すくみから借りています。
+
+![解釈の一例の 3 すくみ。火（false）・草（null）・水（true）の輪と勝つ向き、じゃんけんの名前との対応、定数と式評価の語、prevail と succumb の表、and・or と違う 2 マス](docs/design/images/three_way.png)
 
 | 値 | 名前 | じゃんけん | 定数（JavaScript） | 定数（C#） | 勝つ相手 | 負ける相手 |
 | --- | --- | --- | --- | --- | --- | --- |

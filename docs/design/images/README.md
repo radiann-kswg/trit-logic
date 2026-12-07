@@ -1,12 +1,13 @@
 # 閲覧用の図
 
-三値の演算（既定の NOT・AND・OR と、ほかの体系の演算）、`null` の読み方の例、パッケージの構成を人が読み取るための図です。Claude Design のキャンバス「リポジトリ README 図解」の頁「trit-logic」で作図し、PNG に書き出しました。
+三値の演算（既定の NOT・AND・OR と、ほかの体系の演算）、`null` の読み方の例、3 すくみ、パッケージの構成を人が読み取るための図です。Claude Design のキャンバス「リポジトリ README 図解」の頁「trit-logic」で作図し、PNG に書き出しました。
 
 - 正本ではありません。内容の正本は下の表の「対応する箇所」です。食い違ったら正本を正とし、図を直します。
-- 図を直すときは、この PNG を画像編集で直しません。図 4〜7 と図 9 は生成スクリプト（`lib.mjs`・`build.mjs`・`trit.mjs`）を直して `node build.mjs trit` で PNG とアートボードを出し直します（1 枚だけなら `node build.mjs trit TritNames` のようにアートボードの名前を足します）。図 1〜3 と図 8 はキャンバスのアートボード（`.dc.html`）を直してから、`node shoot.mjs <アートボード> <出力.png>` で書き出し直します。どちらのスクリプトもこのリポジトリには含めていません。写しはキャンバスの `project/work/` にあります。アートボードは HTML の文字と表、インラインの SVG でできていて、画像の埋め込みはありません。2026-12-07 に、キャンバスから読み戻したソースを描いて、ここの PNG と 1 画素ずつ一致することを確かめました。
+- 図を直すときは、この PNG を画像編集で直しません。図 4〜7 と図 9〜12 は生成スクリプト（`lib.mjs`・`build.mjs`・`trit.mjs`）を直して `node build.mjs trit` で PNG とアートボードを出し直します（1 枚だけなら `node build.mjs trit TritNames` のようにアートボードの名前を足します）。図 1〜3 と図 8 はキャンバスのアートボード（`.dc.html`）を直してから、`node shoot.mjs <アートボード> <出力.png>` で書き出し直します。どちらのスクリプトもこのリポジトリには含めていません。写しはキャンバスの `project/work/` にあります。アートボードは HTML の文字と表、インラインの SVG でできていて、画像の埋め込みはありません。2026-12-07 に、キャンバスから読み戻したソースを描いて、ここの PNG と 1 画素ずつ一致することを確かめました。
 - 真理値表の各マスと図の中の演算結果は、作図時に `js/trit.js` の `not`・`and`・`or` を実行して得た値です。「中庸」の読み方（偽 < 中庸 < 真 の順で、AND は小さい方、OR は大きい方、NOT は折り返し）が 9 通りすべてで実装と一致することも、作図時に確かめています。
 - 0.2.0 で足した 4 枚（`derived.png`・`implications.png`・`conjunctions.png`・`unary_middle.png`）は、表のマスを `js/trit.js` の関数の実行結果から生成しました。図に書いた言い換え（`nand = not(and(a, b))` などの作り方、含意と AND が食い違うのは輪郭の 3 マスだけであること、OR の仲間が AND を NOT で裏返した形であること、`median` の 3 つめを固定した結果）も、作図時に 9 通りすべてで実装と照合しています。
 - 図 9（`names.png`）は、README を「冒頭に要点、残りは折りたたみ」の構成にしたときに足しました。図に書いた語と式（値の語、C# の拡張メソッドの名前、式評価の語と記号、結び付きの強さ、`and`・`or` を `and(a, b)` の形でも書けること、ほかの値で `TypeError` になること）は、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合しています。
+- 図 10〜12（`three_way.png`・`laws.png`・`prior.png`）は、3 すくみ（火・草・水、じゃんけん）を足したときと、README の「詳しく」の章に図を足したときに作りました。表のマスは `js/trit.js` の実行結果です。図に書いた文（`prevail`・`succumb` が `and`・`or` と違うのは 2 マスだけであること、勝つ相手が `cycleUp`、`not` が勝と負を入れ替えること、結合律が成り立たないこと、法則の総当たり、体系ごとの関数の名前、別名の定数と語）は、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合しています。図 9 には、同じときに 3 すくみとじゃんけんの別名の列を足しました。
 - 図の番号は作った順です。README に出てくる順ではありません（README は `names.png` が最初です）。README の画像の代替文には番号を書いていません。
 
 | 図 | ファイル | アートボード | 内容 | 対応する箇所 |
@@ -19,16 +20,19 @@
 | 6 | `conjunctions.png` | TritConjunctions | AND の 4 つの決め方（K₃・Łukasiewicz・Bochvar・McCarthy）と、食い違う 3 つのマス | `README.md`「AND と OR の決め方」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 7 | `unary_middle.png` | TritUnary | 1 入力の演算（`not`・`cycleDown`・`cycleUp`・値の判定）の表と、`consensus`・`median` | `README.md`「1 つの値を見る演算と、真ん中があるからこその演算」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 8 | `packages.png` | TritPackages | 2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応 | `README.md`「使い方」、`package.json`、`unity/package.json`、`dotnet/RadianN.TritLogic.csproj` |
-| 9 | `names.png` | TritNames | 値と名前の早見表。値ごとの JavaScript・C# での書き方と式評価で書ける語、読み方の一例、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの語と記号 | `README.md`「3 つの値」「値の名前と予約語」、`js/trit.js`、`unity/Runtime/TritLogic.cs`、`skills/trit-logic/scripts/trit-eval.mjs` |
+| 9 | `names.png` | TritNames | 値と名前の早見表。値ごとの JavaScript・C# での書き方と式評価で書ける語、3 すくみとじゃんけんの別名、読み方の一例、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの語と記号 | `README.md`「3 つの値」「値の名前と予約語」、`js/trit.js`、`unity/Runtime/TritLogic.cs`、`skills/trit-logic/scripts/trit-eval.mjs` |
+| 10 | `three_way.png` | TritCycle | 解釈の一例の 3 すくみ。火・草・水の輪と勝つ向き、じゃんけん（グー・チョキ・パー）の名前との対応、定数と式評価の語、`prevail`・`succumb` の表と、`and`・`or` と違う 2 マス | `README.md`「3 すくみ（火・草・水の名前による読み方）」、`docs/OPERATIONS.md`、`js/trit.js`、`unity/Runtime/TritLogic.cs` |
+| 11 | `laws.png` | TritLaws | 既定の NOT・AND・OR で成り立つ法則と、成り立たない排中律・矛盾律、覚え方 | `README.md`「既定の NOT・AND・OR」、`docs/OPERATIONS.md`、`js/trit.js` |
+| 12 | `prior.png` | TritPrior | 先行する三値論理の体系ごとに、否定・連言と選言・含意・「成り立つ」値にあたる関数。否定の 3 通り、「成り立つ」値の 2 通り、SQL・Verilog での書き方 | `README.md`「先行する三値論理との対応」、`docs/OPERATIONS.md`、`js/trit.js` |
 
-書き出し: 2026-12-07。v0.3.0 に対応。図 9 は同じ日に足しました。
+書き出し: 2026-12-07。図 9 は同じ日に足し、図 10〜12 を足したときに描き直しました。
 
 ## 図の約束
 
 - 値は色だけでなく印の形と語で分けます。true = 塗りつぶした丸（青 `#1e4f8f`）、null = 点線の輪（灰 `#7d858d`）、false = 実線の輪（赤 `#c43a2f`）。どの図でも同じです。
 - 値は true・null・false の順に並べ、`null` を真ん中に置きます。
 - 真理値表は行が a、列が b です。太い輪郭のマスは、並べた表どうしで結果が食い違うマスです。
-- `null` の意味は図でも 1 つに決めません。「中庸」「未確定」は解釈の一例として、図の題に「解釈の一例」と書きます。
+- `null` の意味は図でも 1 つに決めません。「中庸」「未確定」と、3 すくみ（火・草・水、じゃんけん）は解釈の一例として、図の題か副題に「解釈の一例」と書きます。
 - 実線の矢印は「左のものを右が使う」「上の式を下に置き換える」向きです。`middle.png` では、NOT が値を移す先と、AND・OR が取る側を指します。
 - 文字は図の幅 1128 px に対して 13 px 以上です。
 - 書体は見出しが明朝（Noto Serif JP）、本文がゴシック（BIZ UDP ゴシック）、コードが等幅です。
