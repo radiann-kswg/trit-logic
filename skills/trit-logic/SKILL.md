@@ -96,7 +96,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "impliesLuk
 ### JavaScript（ES modules）
 
 ```sh
-npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.2.0
+npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.2.1
 ```
 
 ```js
@@ -131,7 +131,7 @@ bool? result = unknown.And(false); // false
 
 導入方法：
 
-- **Unity**：Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.2.0` を入力する。アセンブリ定義は `Radiann.TritLogic`（`noEngineReferences: true`）。
+- **Unity**：Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.2.1` を入力する。アセンブリ定義は `Radiann.TritLogic`（`noEngineReferences: true`）。
 - **.NET（C#）**：`dotnet/Radiann.TritLogic.csproj`（.NET Standard 2.0、PackageId `Radiann.TritLogic`）を使う。リポジトリを手元に置いて `ProjectReference` で参照するか、`dotnet pack dotnet -c Release -o artifacts` で作った `.nupkg` をローカルソースとして `dotnet add package Radiann.TritLogic --source ./artifacts` で追加する。nuget.org への公開は、所有者が行うまでは前提にしない。
 
 ## テスト

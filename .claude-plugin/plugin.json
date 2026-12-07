@@ -1,7 +1,7 @@
 {
   "name": "trit-logic",
   "displayName": "Trit Logic",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Strong Kleene (K3) three-valued logic for true, null and false: truth tables, an expression evaluator, and usage of the JavaScript, Unity C# and .NET C# packages.",
   "author": {
     "name": "radiann-kswg",

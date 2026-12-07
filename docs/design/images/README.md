@@ -21,7 +21,7 @@
 | 8 | `packages.png` | TritPackages | 2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応 | `README.md`「使い方」、`package.json`、`unity/package.json`、`dotnet/Radiann.TritLogic.csproj` |
 | 9 | `names.png` | TritNames | 値と名前の早見表。値ごとの JavaScript・C# での書き方と式評価で書ける語、読み方の一例、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの語と記号 | `README.md`「3 つの値」「値の名前と予約語」、`js/trit.js`、`unity/Runtime/TritLogic.cs`、`skills/trit-logic/scripts/trit-eval.mjs` |
 
-書き出し: 2026-12-07。v0.2.0 に対応。図 9 は同じ日に足しました。
+書き出し: 2026-12-07。v0.2.1 に対応。図 9 は同じ日に足しました。
 
 ## 図の約束
 
