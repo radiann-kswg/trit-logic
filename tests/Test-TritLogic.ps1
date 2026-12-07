@@ -32,6 +32,12 @@ namespace RadianN.Logic
             Binary("AndThen", TritLogic.AndThen, new bool?[,] { { T, N, F }, { N, N, N }, { F, F, F } });
             Binary("OrElse", TritLogic.OrElse, new bool?[,] { { T, T, T }, { N, N, N }, { T, N, F } });
             Binary("Consensus", TritLogic.Consensus, new bool?[,] { { T, N, N }, { N, N, N }, { N, N, F } });
+            // Three-way cycle: fire (false) beats grass (null), grass beats water (true), water beats fire.
+            Binary("Prevail", TritLogic.Prevail, new bool?[,] { { T, N, T }, { N, N, F }, { T, F, F } });
+            Binary("Succumb", TritLogic.Succumb, new bool?[,] { { T, T, F }, { T, N, N }, { F, N, F } });
+            Check("TritElement.Fire", 0, -1, TritElement.Fire, F);
+            Check("TritElement.Grass", 1, -1, TritElement.Grass, N);
+            Check("TritElement.Water", 2, -1, TritElement.Water, T);
             Unary("IsTrue", delegate(bool? x) { return x.IsTrue(); }, new bool?[] { T, F, F });
             Unary("IsNotFalse", delegate(bool? x) { return x.IsNotFalse(); }, new bool?[] { T, T, F });
             Unary("IsNull", delegate(bool? x) { return x.IsNull(); }, new bool?[] { F, T, F });

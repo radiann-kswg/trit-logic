@@ -6,15 +6,15 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 
 ## 3 つの値
 
-| 値 | 並び（計算用） | 読み方の一例 |
-| --- | --- | --- |
-| `true` | 2 | 真 |
-| `null` | 1 | 中庸、未確定 |
-| `false` | 0 | 偽 |
+| 値 | 並び（計算用） | 読み方の一例 | 3 すくみの名前（解釈の一例） |
+| --- | --- | --- | --- |
+| `true` | 2 | 真 | 水 `WATER` |
+| `null` | 1 | 中庸、未確定 | 草 `GRASS` |
+| `false` | 0 | 偽 | 火 `FIRE` |
 
 ![値と名前の早見表。3 つの値それぞれの、JavaScript と C# での書き方、式評価で書ける語、読み方の一例。下に、同じ演算の 3 つの書き方と、式評価だけの語と記号](docs/design/images/names.png)
 
-- 値は JavaScript の `true`・`null`・`false`、C# の `bool?` そのものです。別名の定数や独自の型はありません。
+- 値は JavaScript の `true`・`null`・`false`、C# の `bool?` そのもので、独自の型はありません。別名の定数は、3 すくみの読み方の `FIRE`・`GRASS`・`WATER` だけです。
 - `null` は真と偽の間に置いた 3 つめの値で、何を表すかは決めていません（中庸・未確定は、解釈の一例です）。[平衡三進数](https://en.wikipedia.org/wiki/Balanced_ternary) の `0` や電気的な Hi-Z ではありません。
 
 ## まず試す
@@ -49,6 +49,7 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 | 値の判定 | 結果は `true` か `false` だけ | `isTrue`・`isNotFalse`・`isNull` |
 | Post | 3 つの値を順に巡る | `cycleDown`・`cycleUp` |
 | 真ん中の値 | 一致と、3 入力の多数決 | `consensus`・`median` |
+| 3 すくみ（解釈の一例） | 火は草に、草は水に、水は火に勝つ | `prevail`・`succumb` |
 
 ![3 つの値の印と、NOT・AND・OR の真理値表](docs/design/images/truth_tables.png)
 
@@ -65,14 +66,15 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 
 #### 値の名前
 
-| | 値の書き方 | 型 |
-| --- | --- | --- |
-| JavaScript | `true`・`null`・`false` | 値そのもの。独自の型は足していない |
-| C# | `true`・`null`・`false` | `bool?` |
-| 式評価 | `true`・`null`・`false` | 語。大文字でも小文字でもよい |
+| | 値の書き方 | 型 | 3 すくみの名前（別名） |
+| --- | --- | --- | --- |
+| JavaScript | `true`・`null`・`false` | 値そのもの。独自の型は足していない | `WATER`・`GRASS`・`FIRE` |
+| C# | `true`・`null`・`false` | `bool?` | `TritElement.Water`・`Grass`・`Fire` |
+| 式評価 | `true`・`null`・`false` | 語。大文字でも小文字でもよい | `water`・`grass`・`fire` |
 
 - どの言語でも同じ 3 つの語で書きます。保存形式も足していません。
-- 式評価は、大文字と小文字を区別しません。値の語と `not`・`and`・`or` は変数の名前に使えないので、変数には a・b・c などを使います。
+- 3 すくみの名前は同じ値の別名で、解釈の一例です（`FIRE === false`）。値の語と混ぜて書けます。
+- 式評価は、大文字と小文字を区別しません。値の語（別名を含む）と `not`・`and`・`or` は変数の名前に使えないので、変数には a・b・c などを使います。
 
 #### 演算の書き方
 
@@ -260,6 +262,37 @@ quint-logic は、木・金・火・水（東西南北）の 4 つの属性と�
 </details>
 
 <details>
+<summary><b>3 すくみ（火・草・水の名前による読み方）</b>　<code>prevail</code>・<code>succumb</code></summary>
+
+3 つの値を `false → null → true → false` と輪に並べ、どの値も 1 つ先の値に勝つと決めた演算です。論理の体系ではなく、値の読み方の一例です。名前は、火が草に、草が水に、水が火に勝つ 3 すくみから借りています。
+
+| 値 | 名前 | 定数（JavaScript） | 定数（C#） | 勝つ相手 | 負ける相手 |
+| --- | --- | --- | --- | --- | --- |
+| `true` | 水 | `WATER` | `TritElement.Water` | 火 | 草 |
+| `null` | 草 | `GRASS` | `TritElement.Grass` | 水 | 火 |
+| `false` | 火 | `FIRE` | `TritElement.Fire` | 草 | 水 |
+
+`prevail(a, b)` は勝った方、`succumb(a, b)` は負けた方を返します。同じ値どうしは、その値です。
+
+```js
+import { FIRE, GRASS, WATER, prevail, succumb, cycleUp, not } from '@radiann-kswg/trit-logic';
+prevail(FIRE, GRASS);      // false: 火は草に勝つ
+prevail(GRASS, WATER);     // null: 草は水に勝つ
+prevail(WATER, FIRE);      // true: 水は火に勝つ
+succumb(WATER, FIRE);      // false: 負けた方
+prevail(GRASS, GRASS);     // null: 同じ値どうしは、その値
+cycleUp(FIRE);             // null: 火が勝つ相手（草）
+not(prevail(FIRE, GRASS)); // true: not は勝と負を入れ替える（succumb(WATER, GRASS) と同じ）
+```
+
+- どの値も 1 つに勝ち、1 つに負けます。じゃんけん（グー・チョキ・パー）と同じ形です。勝つ相手は `cycleUp(a)`、負ける相手は `cycleDown(a)` です。
+- K₃ との違いは 1 組だけです。`null` を含む組では `prevail` は `and` と同じで、`true` と `false` の組だけ `or` と同じになります。
+- 交換律は成り立ちますが、結合律は成り立ちません。いちばん強い値が無いので、3 つの値に続けて使うと、順番で結果が変わります。
+- 割り当て（火 = `false`、草 = `null`、水 = `true`）は設計上の約束です。兄弟パッケージの勝・負は、quint-logic（2 勝 2 敗）と sept-logic（3 勝 3 敗）の `prevail`、sext-logic（2 つに有利、2 つに不利、1 つと互角）の `advantage` にあります。
+
+</details>
+
+<details>
 <summary><b>演算の一覧</b>　すべての演算の式と内容</summary>
 
 式は、`false < null < true` を `0 < 1 < 2` と数えたときのものです。これは計算のための並びで、読み方を決めるものではありません。
@@ -282,6 +315,7 @@ quint-logic は、木・金・火・水（東西南北）の 4 つの属性と�
 | `cycleDown`／`cycleUp` | `a + 2`／`a + 1`（3 で割った余り） | Post の巡回否定（`true → null → false → true`）と、その逆 |
 | `consensus` | | 一致。同じ値ならその値、違えば `null` |
 | `median` | | 3 入力の多数決。3 つの値の真ん中 |
+| `prevail`／`succumb` | `b = a` か `b = a + 1`（3 で割った余り）なら `a`、ほかは `b`／選ばれなかった方 | 3 すくみの勝・負（解釈の一例）。火は草に、草は水に、水は火に勝つ |
 
 表の正本は [docs/OPERATIONS.md](docs/OPERATIONS.md) です。
 

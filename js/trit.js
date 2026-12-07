@@ -69,3 +69,18 @@ export function consensus(left, right) {
 export function median(a, b, c) {
   return TRITS[[rank(a), rank(b), rank(c)].sort()[1]];
 }
+
+// 3 すくみ（火・草・水の名前による読み方。解釈の一例）。名前は同じ 3 つの値の別名
+export const FIRE = false, GRASS = null, WATER = true;
+// 火は草に、草は水に、水は火に勝つ。並びでは 1 つ先（cycleUp）に勝つ
+const BEATS = new Map([[FIRE, GRASS], [GRASS, WATER], [WATER, FIRE]]);
+export function prevail(left, right) {
+  requireTrit(left);
+  requireTrit(right);
+  return BEATS.get(right) === left ? right : left;
+}
+export function succumb(left, right) {
+  requireTrit(left);
+  requireTrit(right);
+  return BEATS.get(right) === left ? left : right;
+}

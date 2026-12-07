@@ -4,6 +4,7 @@ import {
   and, not, or,
   andLukasiewicz, andThen, andWeak, consensus, cycleDown, cycleUp, implies, impliesGodel, impliesLukasiewicz,
   impliesRM3, isFalse, isNotFalse, isNull, isTrue, median, nand, nor, orElse, orLukasiewicz, orWeak, xnor, xor,
+  FIRE, GRASS, WATER, prevail, succumb,
 } from '@radiann-kswg/trit-logic';
 
 const states = [true, null, false];
@@ -45,6 +46,8 @@ const binaryTables = {
   andThen: [andThen, [[T, N, F], [N, N, N], [F, F, F]]],
   orElse: [orElse, [[T, T, T], [N, N, N], [T, N, F]]],
   consensus: [consensus, [[T, N, N], [N, N, N], [N, N, F]]],
+  prevail: [prevail, [[T, N, T], [N, N, F], [T, F, F]]],
+  succumb: [succumb, [[T, T, F], [T, N, N], [F, N, F]]],
 };
 const unaryTables = {
   isTrue: [isTrue, [T, F, F]],
@@ -55,7 +58,7 @@ const unaryTables = {
   cycleDown: [cycleDown, [N, F, T]],
 };
 
-test('binary tables of the other connectives (135 cases)', () => {
+test('binary tables of the other connectives (153 cases)', () => {
   for (const [name, [op, expected]] of Object.entries(binaryTables)) deepEqual(table(op), expected, name);
 });
 
@@ -104,6 +107,29 @@ test('identities between the connectives', () => {
   }
   equal(andThen(F, N), F);                                           // McCarthy は交換律を満たさない
   equal(andThen(N, F), N);
+});
+
+// 3 すくみ: 火は草に、草は水に、水は火に勝つ（解釈の一例）
+test('prevail and succumb form a three-way cycle', () => {
+  deepEqual([FIRE, GRASS, WATER], [F, N, T]);
+  deepEqual([prevail(FIRE, GRASS), prevail(GRASS, WATER), prevail(WATER, FIRE)], [FIRE, GRASS, WATER]);
+  for (const a of states) {
+    equal(prevail(a, a), a);
+    equal(prevail(a, cycleUp(a)), a);                                // 並びの 1 つ先に勝つ
+    equal(prevail(a, cycleDown(a)), cycleDown(a));                   // 1 つ手前には負ける
+    equal(states.filter(b => b !== a && prevail(a, b) === a).length, 1); // どの値も 1 勝 1 敗
+    for (const b of states) {
+      equal(prevail(a, b), prevail(b, a));                           // 交換律
+      deepEqual([prevail(a, b), succumb(a, b)].sort(), [a, b].sort()); // 勝と負で 2 つの値を分ける
+      equal(prevail(a, succumb(a, b)), a);                           // 吸収律
+      equal(cycleUp(prevail(a, b)), prevail(cycleUp(a), cycleUp(b))); // 輪を回しても勝敗は同じ
+      equal(not(prevail(a, b)), succumb(not(a), not(b)));            // not は勝と負を入れ替える
+      // 隣どうし（null を含む組）は and、両端どうし（true と false）は or と同じ
+      equal(prevail(a, b), a === N || b === N ? and(a, b) : or(a, b));
+    }
+  }
+  equal(prevail(prevail(FIRE, GRASS), WATER), WATER);                // 結合律は成り立たない
+  equal(prevail(FIRE, prevail(GRASS, WATER)), FIRE);
 });
 
 test('the added functions reject non-trits', () => {

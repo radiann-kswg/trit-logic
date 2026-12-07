@@ -2,7 +2,7 @@
 
 trit-logic が持つすべての演算の表です。値は `true`・`null`・`false` の 3 つで、このファイルの表が演算の正本です。JavaScript（`js/trit.js`）と C#（`unity/Runtime/TritLogic.cs`）は、どちらもこの表と同じ結果を返します。
 
-- 3 つの値が何を表すかは決めていません。「中庸」「未確定」「真でも偽でもある」などは、どれも読み方の一例です。定めているのは表だけです。
+- 3 つの値が何を表すかは決めていません。「中庸」「未確定」「真でも偽でもある」などは、どれも読み方の一例です。定めているのは表だけです。火・草・水の 3 すくみ（`prevail`・`succumb`）も読み方の一例で、「3 すくみ（火・草・水の名前による読み方）」の節にまとめています。
 - 既定の演算 `not`・`and`・`or` は Strong Kleene（K₃）で、v0.1.0 から変えていません。ほかの演算は、名前で選んで使う追加の演算です。
 - 式を書くときは、`false < null < true` の並びを `0 < 1 < 2` として数えます。これは計算のための並びで、読み方を決めるものではありません。
 - 2 入力の表は、行が a（左）、列が b（右）です。
@@ -27,8 +27,9 @@ trit-logic が持つすべての演算の表です。値は `true`・`null`・`f
 | `cycleDown`／`cycleUp` | Post の巡回否定／その逆 | `a + 2 (mod 3)`／`a + 1 (mod 3)` |
 | `consensus` | 一致 | 同じ値ならその値、違えば `null` |
 | `median` | 3 入力の多数決 | 3 つの値の真ん中 |
+| `prevail`／`succumb` | 3 すくみの勝・負（読み方の一例） | `b = a` か `b = a + 1 (mod 3)` なら `a`、そうでなければ `b`／選ばれなかった方 |
 
-C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字にした `bool?` の拡張メソッドです。`IsTrue`・`IsNotFalse`・`IsNull`・`IsFalse` は `bool` を返し、ほかは `bool?` を返します。
+C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字にした `bool?` の拡張メソッドです。`IsTrue`・`IsNotFalse`・`IsNull`・`IsFalse` は `bool` を返し、ほかは `bool?` を返します。3 すくみの名前の定数は、JavaScript では `FIRE`・`GRASS`・`WATER`、C# では `TritElement.Fire`・`Grass`・`Water` です。
 
 ## 1 入力の演算
 
@@ -195,6 +196,36 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 
 - LP は K₃ と表が同じで、違いは「成り立つ」とみなす値だけです。LP では `or(a, not(a))` が常に成り立ちます（`isNotFalse` が `true`）。その代わり、`implies` では前件肯定が保たれません。
 - `cycleDown` と `and` の 2 つだけで、3 つの値の上のどんな関数も作れます（Post の定理。1 入力の関数 27 個は `tests/trit.test.js` で総当たりしています）。`not`・`and`・`or` だけでは、`true` と `false` だけを入れたときに `null` を返す関数を作れません。
+
+## 3 すくみ（火・草・水の名前による読み方）
+
+3 つの値を `false → null → true → false` と輪に並べ、どの値も 1 つ先の値に勝つと決めた演算です。論理の体系ではなく、値の読み方の一例です。名前は、火が草に、草が水に、水が火に勝つ 3 すくみから借りています。じゃんけん（グー・チョキ・パー）と同じ形です。
+
+| 値 | 並び（計算用） | 名前 | 定数（JavaScript） | 定数（C#） | 式評価の語 | 勝つ相手 | 負ける相手 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `true` | 2 | 水 | `WATER` | `TritElement.Water` | `water` | false（火） | null（草） |
+| `null` | 1 | 草 | `GRASS` | `TritElement.Grass` | `grass` | true（水） | false（火） |
+| `false` | 0 | 火 | `FIRE` | `TritElement.Fire` | `fire` | null（草） | true（水） |
+
+| `prevail(a, b)` | true（水） | null（草） | false（火） |
+| --- | --- | --- | --- |
+| **true（水）** | true | null | true |
+| **null（草）** | null | null | false |
+| **false（火）** | true | false | false |
+
+| `succumb(a, b)` | true（水） | null（草） | false（火） |
+| --- | --- | --- | --- |
+| **true（水）** | true | true | false |
+| **null（草）** | true | null | null |
+| **false（火）** | false | null | false |
+
+- 定数は同じ値の別名です（`FIRE === false`）。型は足していません。割り当ては設計上の約束で、表が同じなら、別の名前を当てて読んでもかまいません。
+- `prevail(a, b)` は勝った方、`succumb(a, b)` は負けた方です。同じ値どうしは、どちらもその値です。
+- 勝つ相手は `cycleUp(a)`、負ける相手は `cycleDown(a)` です。どの値も 1 つに勝ち、1 つに負けます。引き分けの無い総当たりで全員の勝ち数がそろうのは、値の数が奇数のときだけです（quint-logic は 2 勝 2 敗、sept-logic は 3 勝 3 敗）。
+- 輪を回しても勝敗は変わりません: `cycleUp(prevail(a, b))` は `prevail(cycleUp(a), cycleUp(b))` です。
+- `not` は勝と負を入れ替えます: `not(prevail(a, b))` は `succumb(not(a), not(b))` です。`not` は火と水を入れ替え、草を動かしません。
+- K₃ との違いは 1 組だけです。`null` を含む組では `prevail` は `and`（小さい方）と同じで、`true` と `false` の組だけ `or`（大きい方）と同じになります。`succumb` はその逆です。
+- 交換律・冪等律・吸収律（`prevail(a, succumb(a, b)) = a`）を満たしますが、結合律は満たしません。`prevail(prevail(FIRE, GRASS), WATER)` は `true`（水）、`prevail(FIRE, prevail(GRASS, WATER))` は `false`（火）です。いちばん強い値が無いので、3 つの値に続けて使うと、順番で結果が変わります。
 
 ## 採用していないもの
 

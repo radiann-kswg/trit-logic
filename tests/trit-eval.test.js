@@ -72,6 +72,18 @@ test('calls the other functions of the package by name', () => {
   equal(run('impliesGodel(a, b)', 'a=null', 'b=false').stdout.trim(), 'false');
 });
 
+test('fire / grass / water are other names of false / null / true', () => {
+  deepEqual(['fire', 'Grass', 'WATER'].map(word => evaluate(parse(word))), [false, null, true]);
+  equal(evaluate(parse('prevail(fire, grass)')), false);
+  equal(evaluate(parse('prevail(water, fire)')), true);
+  equal(evaluate(parse('succumb(grass, water)')), true);
+  deepEqual(truthTable('prevail(a, fire)').rows.map(row => row.result), [true, false, false]);
+  deepEqual(truthTable('grass and x').variables, ['x']);
+  equal(run('prevail(a, b)', 'a=grass', 'b=water').stdout.trim(), 'null');
+  for (const source of ['fire(a)', 'FIRE()', 'prevail(a)']) throws(() => parse(source), TritSyntaxError);
+  equal(run('a', 'fire=true').status, 2);
+});
+
 test('and / or can be written as calls as well as infix', () => {
   equal(evaluate(parse('and(false, null)')), false);
   equal(evaluate(parse('OR(false, null)')), null);

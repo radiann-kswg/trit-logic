@@ -1,5 +1,16 @@
 namespace RadianN.Logic
 {
+    /// <summary>
+    /// Names of a three-way cycle for the same three values, as one example reading:
+    /// fire beats grass, grass beats water, water beats fire. Used by Prevail and Succumb.
+    /// </summary>
+    public static class TritElement
+    {
+        public static readonly bool? Fire = false;
+        public static readonly bool? Grass = null;
+        public static readonly bool? Water = true;
+    }
+
     public static class TritLogic
     {
         // Strong Kleene (K3)
@@ -83,5 +94,15 @@ namespace RadianN.Logic
             int x = Rank(a), y = Rank(b), z = Rank(c);
             return Trit(Max(Min(x, y), Min(Max(x, y), z)));
         }
+
+        // Three-way cycle: fire beats grass, grass beats water, water beats fire (a value beats its CycleUp).
+        private static bool? Beaten(bool? value)
+        {
+            return value == TritElement.Fire ? TritElement.Grass : value == TritElement.Grass ? TritElement.Water : TritElement.Fire;
+        }
+        /// <summary>The one that prevails in the three-way cycle; the value itself when both are the same.</summary>
+        public static bool? Prevail(this bool? left, bool? right) { return Beaten(right) == left ? right : left; }
+        /// <summary>The one Prevail does not choose.</summary>
+        public static bool? Succumb(this bool? left, bool? right) { return Beaten(right) == left ? left : right; }
     }
 }
