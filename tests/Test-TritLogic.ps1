@@ -1,4 +1,4 @@
-# Run from the repository root: powershell -NoProfile -File tests/Test-TritLogic.ps1
+﻿# Run from the repository root: powershell -NoProfile -File tests/Test-TritLogic.ps1
 $ErrorActionPreference = 'Stop'
 $source = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '../unity/Runtime/TritLogic.cs')
 Add-Type -TypeDefinition ($source + @'
@@ -6,38 +6,71 @@ namespace Radiann.Logic
 {
     public static class TritLogicTests
     {
-        public static void Run()
+        private static readonly bool?[] States = { true, null, false };
+        private static readonly bool? T = true, N = null, F = false;
+        private static int count;
+
+        // Rows are the left value, columns the right value, both in the order true, null, false.
+        public static int Run()
         {
-            bool?[] states = { true, null, false };
-            bool?[] not = { false, null, true };
-            bool?[,] and = {
-                { true, null, false },
-                { null, null, false },
-                { false, false, false }
-            };
-            bool?[,] or = {
-                { true, true, true },
-                { true, null, null },
-                { true, null, false }
-            };
-            for (int i = 0; i < states.Length; i++)
-            {
-                Check("NOT", i, -1, states[i].Not(), not[i]);
-                for (int j = 0; j < states.Length; j++)
+            bool?[] not = { F, N, T };
+            for (int i = 0; i < 3; i++) Check("NOT", i, -1, States[i].Not(), not[i]);
+            Binary("AND", TritLogic.And, new bool?[,] { { T, N, F }, { N, N, F }, { F, F, F } });
+            Binary("OR", TritLogic.Or, new bool?[,] { { T, T, T }, { T, N, N }, { T, N, F } });
+            Binary("NAND", TritLogic.Nand, new bool?[,] { { F, N, T }, { N, N, T }, { T, T, T } });
+            Binary("NOR", TritLogic.Nor, new bool?[,] { { F, F, F }, { F, N, N }, { F, N, T } });
+            Binary("XOR", TritLogic.Xor, new bool?[,] { { F, N, T }, { N, N, N }, { T, N, F } });
+            Binary("XNOR", TritLogic.Xnor, new bool?[,] { { T, N, F }, { N, N, N }, { F, N, T } });
+            Binary("Implies", TritLogic.Implies, new bool?[,] { { T, N, F }, { T, N, N }, { T, T, T } });
+            Binary("ImpliesLukasiewicz", TritLogic.ImpliesLukasiewicz, new bool?[,] { { T, N, F }, { T, T, N }, { T, T, T } });
+            Binary("ImpliesGodel", TritLogic.ImpliesGodel, new bool?[,] { { T, N, F }, { T, T, F }, { T, T, T } });
+            Binary("ImpliesRM3", TritLogic.ImpliesRM3, new bool?[,] { { T, F, F }, { T, N, F }, { T, T, T } });
+            Binary("AndLukasiewicz", TritLogic.AndLukasiewicz, new bool?[,] { { T, N, F }, { N, F, F }, { F, F, F } });
+            Binary("OrLukasiewicz", TritLogic.OrLukasiewicz, new bool?[,] { { T, T, T }, { T, T, N }, { T, N, F } });
+            Binary("AndWeak", TritLogic.AndWeak, new bool?[,] { { T, N, F }, { N, N, N }, { F, N, F } });
+            Binary("OrWeak", TritLogic.OrWeak, new bool?[,] { { T, N, T }, { N, N, N }, { T, N, F } });
+            Binary("AndThen", TritLogic.AndThen, new bool?[,] { { T, N, F }, { N, N, N }, { F, F, F } });
+            Binary("OrElse", TritLogic.OrElse, new bool?[,] { { T, T, T }, { N, N, N }, { T, N, F } });
+            Binary("Consensus", TritLogic.Consensus, new bool?[,] { { T, N, N }, { N, N, N }, { N, N, F } });
+            Unary("IsTrue", delegate(bool? x) { return x.IsTrue(); }, new bool?[] { T, F, F });
+            Unary("IsNotFalse", delegate(bool? x) { return x.IsNotFalse(); }, new bool?[] { T, T, F });
+            Unary("IsNull", delegate(bool? x) { return x.IsNull(); }, new bool?[] { F, T, F });
+            Unary("IsFalse", delegate(bool? x) { return x.IsFalse(); }, new bool?[] { F, F, T });
+            Unary("CycleUp", TritLogic.CycleUp, new bool?[] { F, T, N });
+            Unary("CycleDown", TritLogic.CycleDown, new bool?[] { N, F, T });
+            // Median: the middle of three. With a constant third value it is AND, OR or Consensus.
+            for (int i = 0; i < 3; i++)
+                for (int j = 0; j < 3; j++)
                 {
-                    Check("AND", i, j, states[i].And(states[j]), and[i, j]);
-                    Check("OR", i, j, states[i].Or(states[j]), or[i, j]);
+                    bool? a = States[i], b = States[j];
+                    Check("Median F", i, j, a.Median(b, F), a.And(b));
+                    Check("Median T", i, j, a.Median(b, T), a.Or(b));
+                    Check("Median N", i, j, a.Median(b, N), a.Consensus(b));
+                    Check("Median order", i, j, a.Median(F, b), a.And(b));
                 }
-            }
+            return count;
+        }
+
+        private static void Binary(string op, System.Func<bool?, bool?, bool?> f, bool?[,] expected)
+        {
+            for (int i = 0; i < 3; i++)
+                for (int j = 0; j < 3; j++)
+                    Check(op, i, j, f(States[i], States[j]), expected[i, j]);
+        }
+
+        private static void Unary(string op, System.Func<bool?, bool?> f, bool?[] expected)
+        {
+            for (int i = 0; i < 3; i++) Check(op, i, -1, f(States[i]), expected[i]);
         }
 
         private static void Check(string op, int i, int j, bool? actual, bool? expected)
         {
+            count++;
             if (actual != expected)
                 throw new System.Exception(string.Format("{0} failed at [{1},{2}]", op, i, j));
         }
     }
 }
 '@) -Language CSharp
-[Radiann.Logic.TritLogicTests]::Run()
-Write-Output 'Passed all 21 trit cases.'
+$count = [Radiann.Logic.TritLogicTests]::Run()
+Write-Output "Passed all $count trit cases."
