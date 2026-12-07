@@ -57,3 +57,17 @@ test('treats Object.prototype property names as ordinary variables', () => {
     equal(result.stderr.trim(), `trit-eval: Invalid assignment "a=${value}" (use name=true|null|false)`);
   }
 });
+
+test('calls the other functions of the package by name', () => {
+  equal(evaluate(parse('nand(true, null)')), null);
+  equal(evaluate(parse('ImpliesLukasiewicz(null, null)')), true);
+  equal(evaluate(parse('implies(null, null) OR isNull(null)')), true);
+  equal(evaluate(parse('median(true, null, false)')), null);
+  equal(evaluate(parse('NOT consensus(a, true) AND cycleUp(a)'), { a: false }), null);
+  deepEqual(truthTable('andThen(a, b)', { b: false }).rows.map(row => row.result), [false, null, false]);
+  deepEqual(truthTable('xor(a, b)').variables, ['a', 'b']);
+  for (const source of ['nand(a)', 'median(a, b)', 'isTrue()', 'foo(a)', 'constructor(a)', 'and(a, b)', 'nand(a, b']) {
+    throws(() => truthTable(source), TritSyntaxError);
+  }
+  equal(run('impliesGodel(a, b)', 'a=null', 'b=false').stdout.trim(), 'false');
+});

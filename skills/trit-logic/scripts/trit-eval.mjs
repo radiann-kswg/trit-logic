@@ -1,19 +1,26 @@
 #!/usr/bin/env node
-// Evaluate a Strong Kleene (K3) expression with the package's own not/and/or.
+// Evaluate a three-valued expression with the package's own functions.
 // Usage: node trit-eval.mjs "<expression>" [name=true|null|false ...] [--json]
+// NOT / AND / OR are Strong Kleene (K3) infix operators; every other function of the
+// package is called by name, e.g. nand(a, b) or impliesLukasiewicz(a, b).
 // Variables left unassigned are enumerated as a truth table (true, null, false).
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { and, not, or } from '../../../js/trit.js';
+import * as trit from '../../../js/trit.js';
+
+const { and, not, or } = trit;
 
 const MAX_FREE_VARIABLES = 6;
 // Null prototypes and Object.hasOwn keep names such as "constructor" or "toString"
 // from resolving to inherited Object.prototype members.
 const VALUES = { __proto__: null, true: true, null: null, false: false };
 const KEYWORDS = { __proto__: null, not: 'NOT', and: 'AND', or: 'OR' };
+// Function names are matched case-insensitively. not / and / or stay infix keywords.
+const FUNCTIONS = { __proto__: null };
+for (const [name, fn] of Object.entries(trit)) if (!(name in KEYWORDS)) FUNCTIONS[name.toLowerCase()] = fn;
 const SYMBOLS = [
   ['&&', 'AND'], ['||', 'OR'], ['&', 'AND'], ['|', 'OR'], ['!', 'NOT'],
-  ['∧', 'AND'], ['∨', 'OR'], ['¬', 'NOT'], ['(', '('], [')', ')'],
+  ['∧', 'AND'], ['∨', 'OR'], ['¬', 'NOT'], ['(', '('], [')', ')'], [',', ','],
 ];
 
 export class TritSyntaxError extends Error {}
@@ -37,7 +44,7 @@ function tokenize(source) {
 }
 
 // Grammar (lowest to highest precedence): or := and (OR and)*, and := unary (AND unary)*,
-// unary := NOT unary | VALUE | VAR | "(" or ")"
+// unary := NOT unary | VALUE | VAR | VAR "(" or ("," or)* ")" | "(" or ")"
 export function parse(source) {
   const tokens = tokenize(source);
   let pos = 0;
@@ -57,6 +64,15 @@ export function parse(source) {
     pos++;
     if (token.type === 'NOT') return { op: 'NOT', operand: unary() };
     if (token.type === 'VALUE') return { value: token.value };
+    if (token.type === 'VAR' && peek() === '(') {
+      const fn = FUNCTIONS[token.name.toLowerCase()];
+      if (!fn) throw new TritSyntaxError(`Unknown function ${token.name}`);
+      const args = [];
+      do { pos++; args.push(orExpr()); } while (peek() === ',');
+      expect(')');
+      if (args.length !== fn.length) throw new TritSyntaxError(`${token.name} takes ${fn.length} argument(s)`);
+      return { fn, args };
+    }
     if (token.type === 'VAR') return { name: token.name };
     if (token.type === '(') { const inner = orExpr(); expect(')'); return inner; }
     throw new TritSyntaxError(`Unexpected ${token.type}`);
@@ -72,6 +88,7 @@ export function variables(tree, found = new Set()) {
   if ('name' in tree) found.add(tree.name);
   if (tree.operand) variables(tree.operand, found);
   if (tree.left) { variables(tree.left, found); variables(tree.right, found); }
+  for (const arg of tree.args ?? []) variables(arg, found);
   return [...found];
 }
 
@@ -81,6 +98,7 @@ export function evaluate(tree, env = {}) {
     if (!Object.hasOwn(env, tree.name)) throw new TritSyntaxError(`Variable ${tree.name} has no value`);
     return env[tree.name];
   }
+  if (tree.fn) return tree.fn(...tree.args.map(arg => evaluate(arg, env)));
   if (tree.op === 'NOT') return not(evaluate(tree.operand, env));
   const left = evaluate(tree.left, env);
   const right = evaluate(tree.right, env);
@@ -118,6 +136,7 @@ function main(argv) {
   if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
     console.log('Usage: node trit-eval.mjs "<expression>" [name=true|null|false ...] [--json]');
     console.log('Operators: NOT ! ¬ / AND & && ∧ / OR | || ∨ / parentheses. Precedence: NOT > AND > OR.');
+    console.log(`Functions: ${Object.keys(trit).filter(name => !(name in KEYWORDS)).join(', ')}.`);
     return args.length === 0 ? 2 : 0;
   }
   try {
