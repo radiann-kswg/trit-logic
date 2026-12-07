@@ -1,4 +1,4 @@
-namespace Radiann.Logic
+namespace RadianN.Logic
 {
     public static class TritLogic
     {

@@ -4,7 +4,7 @@ Strong Kleene (K3) three-valued logic for `bool?` in plain C# / .NET.
 `null` is a third value between `true` and `false`. What it stands for is left open: "unknown" and "the middle" are example readings, and the truth tables are the same either way. It is neither balanced-ternary `0` nor electrical Hi-Z.
 
 ```csharp
-using Radiann.Logic;
+using RadianN.Logic;
 
 bool? unknown = null;
 unknown.And(false); // false

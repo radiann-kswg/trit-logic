@@ -321,7 +321,7 @@ https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.2.1
 ```
 
 ```csharp
-using Radiann.Logic;
+using RadianN.Logic;
 
 bool? a = false;
 bool? result = a.And(null);                  // false

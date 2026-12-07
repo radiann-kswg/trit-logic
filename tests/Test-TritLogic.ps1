@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Stop'
 $source = Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot '../unity/Runtime/TritLogic.cs')
 Add-Type -TypeDefinition ($source + @'
-namespace Radiann.Logic
+namespace RadianN.Logic
 {
     public static class TritLogicTests
     {
@@ -72,5 +72,5 @@ namespace Radiann.Logic
     }
 }
 '@) -Language CSharp
-$count = [Radiann.Logic.TritLogicTests]::Run()
+$count = [RadianN.Logic.TritLogicTests]::Run()
 Write-Output "Passed all $count trit cases."

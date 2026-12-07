@@ -114,10 +114,10 @@ not(null);        // null
 
 ### C#（Unity / .NET 共通）
 
-Unity と素の .NET は同じソース `unity/Runtime/TritLogic.cs` を使う。名前空間は `Radiann.Logic`。
+Unity と素の .NET は同じソース `unity/Runtime/TritLogic.cs` を使う。名前空間は `RadianN.Logic`。
 
 ```csharp
-using Radiann.Logic;
+using RadianN.Logic;
 
 bool? unknown = null;
 bool? result = unknown.And(false); // false
