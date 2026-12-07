@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Evaluate a three-valued expression with the package's own functions.
 // Usage: node trit-eval.mjs "<expression>" [name=true|null|false ...] [--json]
-// NOT / AND / OR are Strong Kleene (K3) infix operators; every other function of the
-// package is called by name, e.g. nand(a, b) or impliesLukasiewicz(a, b).
+// NOT / AND / OR are Strong Kleene (K3) operators, written infix (a and b) or as calls
+// (and(a, b)); every other function of the package is called by name, e.g. nand(a, b).
 // Variables left unassigned are enumerated as a truth table (true, null, false).
 import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -15,9 +15,9 @@ const MAX_FREE_VARIABLES = 6;
 // from resolving to inherited Object.prototype members.
 const VALUES = { __proto__: null, true: true, null: null, false: false };
 const KEYWORDS = { __proto__: null, not: 'NOT', and: 'AND', or: 'OR' };
-// Function names are matched case-insensitively. not / and / or stay infix keywords.
+// Function names are matched case-insensitively. and / or are infix keywords too.
 const FUNCTIONS = { __proto__: null };
-for (const [name, fn] of Object.entries(trit)) if (!(name in KEYWORDS)) FUNCTIONS[name.toLowerCase()] = fn;
+for (const [name, fn] of Object.entries(trit)) FUNCTIONS[name.toLowerCase()] = fn;
 const SYMBOLS = [
   ['&&', 'AND'], ['||', 'OR'], ['&', 'AND'], ['|', 'OR'], ['!', 'NOT'],
   ['∧', 'AND'], ['∨', 'OR'], ['¬', 'NOT'], ['(', '('], [')', ')'], [',', ','],
@@ -35,7 +35,7 @@ function tokenize(source) {
     const word = /^[A-Za-z_][A-Za-z0-9_]*/.exec(source.slice(i));
     if (!word) throw new TritSyntaxError(`Unexpected character "${source[i]}" at ${i}`);
     const lower = word[0].toLowerCase();
-    if (lower in KEYWORDS) tokens.push({ type: KEYWORDS[lower] });
+    if (lower in KEYWORDS) tokens.push({ type: KEYWORDS[lower], name: word[0] });
     else if (lower in VALUES) tokens.push({ type: 'VALUE', value: VALUES[lower] });
     else tokens.push({ type: 'VAR', name: word[0] });
     i += word[0].length;
@@ -44,7 +44,8 @@ function tokenize(source) {
 }
 
 // Grammar (lowest to highest precedence): or := and (OR and)*, and := unary (AND unary)*,
-// unary := NOT unary | VALUE | VAR | VAR "(" or ("," or)* ")" | "(" or ")"
+// unary := NOT unary | VALUE | VAR | NAME "(" or ("," or)* ")" | "(" or ")"
+// NAME is a VAR or the word and / or: where an operand is expected, "and(" can only be a call.
 export function parse(source) {
   const tokens = tokenize(source);
   let pos = 0;
@@ -64,7 +65,7 @@ export function parse(source) {
     pos++;
     if (token.type === 'NOT') return { op: 'NOT', operand: unary() };
     if (token.type === 'VALUE') return { value: token.value };
-    if (token.type === 'VAR' && peek() === '(') {
+    if (token.name && peek() === '(') {
       const fn = FUNCTIONS[token.name.toLowerCase()];
       if (!fn) throw new TritSyntaxError(`Unknown function ${token.name}`);
       const args = [];
@@ -136,7 +137,7 @@ function main(argv) {
   if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
     console.log('Usage: node trit-eval.mjs "<expression>" [name=true|null|false ...] [--json]');
     console.log('Operators: NOT ! ¬ / AND & && ∧ / OR | || ∨ / parentheses. Precedence: NOT > AND > OR.');
-    console.log(`Functions: ${Object.keys(trit).filter(name => !(name in KEYWORDS)).join(', ')}.`);
+    console.log(`Functions: ${Object.keys(trit).join(', ')}.`);
     return args.length === 0 ? 2 : 0;
   }
   try {

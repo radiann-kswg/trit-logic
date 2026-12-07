@@ -76,7 +76,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "<式>" [na
 
 - 演算子：`NOT` `!` `¬` / `AND` `&` `&&` `∧` / `OR` `|` `||` `∨` / 括弧。キーワードは大文字小文字を区別しない。
 - 優先順位：`NOT` > `AND` > `OR`。
-- ほかの演算は関数の形で書く：`nand(a, b)`、`impliesLukasiewicz(a, b)`、`isTrue(a)`、`median(a, b, c)` など。関数名は大文字小文字を区別しない。`not`・`and`・`or` は中置の演算子だけで、関数の形では書けない。
+- ほかの演算は関数の形で書く：`nand(a, b)`、`impliesLukasiewicz(a, b)`、`isTrue(a)`、`median(a, b, c)` など。関数名は大文字小文字を区別しない。`and`・`or` は `and(a, b)` のように関数の形でも書ける（記号は中置だけ）。
 - 値を与えた変数はその値で評価し、値を与えなかった変数は `true, null, false` の順に総当たりして Markdown の真理値表を出す（未割り当ての変数は6個まで）。
 - `--json` を付けると `{ expression, assigned, variables, rows }` を JSON で出す。
 - 構文エラーや不正な代入（`a=1` など）は終了コード 2。

@@ -80,7 +80,7 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 | --- | --- | --- |
 | JavaScript | 関数 | `and(false, null)` |
 | C# | `bool?` の拡張メソッド。名前は JavaScript の関数名の先頭を大文字にしたもの | `bool? a = false;` に続けて `a.And(null)` |
-| 式評価 | `not`・`and`・`or` は語か記号、ほかの演算は関数 | `false and null`、`false & null`、`nand(a, null)` |
+| 式評価 | 関数。`not`・`and`・`or` は、語や記号でも書ける | `and(false, null)`、`false and null`、`false & null` |
 
 式評価だけで使える語と記号は、次のとおりです。値の決まっていない変数は、6 つまで総当たりにして表で出します。
 
@@ -88,7 +88,7 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 | --- | --- | --- | --- |
 | 演算 | `not` | `and` | `or` |
 
-- `and`・`or` は間に書く形だけで、`and(a, b)` とは書けません。
+- `and`・`or` は、間に書く形（`a and b`）でも、関数の形（`and(a, b)`）でも書けます。記号は間に書く形だけです。
 - ほかの演算は `nand(a, b)`・`impliesLukasiewicz(a, b)`・`median(a, b, c)` のように、関数の名前で書きます。
 - C# の `IsTrue`・`IsNotFalse`・`IsNull`・`IsFalse` は `bool` を返し、ほかは `bool?` を返します。
 

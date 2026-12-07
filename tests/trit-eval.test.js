@@ -66,8 +66,23 @@ test('calls the other functions of the package by name', () => {
   equal(evaluate(parse('NOT consensus(a, true) AND cycleUp(a)'), { a: false }), null);
   deepEqual(truthTable('andThen(a, b)', { b: false }).rows.map(row => row.result), [false, null, false]);
   deepEqual(truthTable('xor(a, b)').variables, ['a', 'b']);
-  for (const source of ['nand(a)', 'median(a, b)', 'isTrue()', 'foo(a)', 'constructor(a)', 'and(a, b)', 'nand(a, b']) {
+  for (const source of ['nand(a)', 'median(a, b)', 'isTrue()', 'foo(a)', 'constructor(a)', 'nand(a, b']) {
     throws(() => truthTable(source), TritSyntaxError);
   }
   equal(run('impliesGodel(a, b)', 'a=null', 'b=false').stdout.trim(), 'false');
+});
+
+test('and / or can be written as calls as well as infix', () => {
+  equal(evaluate(parse('and(false, null)')), false);
+  equal(evaluate(parse('OR(false, null)')), null);
+  equal(evaluate(parse('not(and(true, null))')), null);
+  const results = source => truthTable(source).rows.map(row => row.result);
+  deepEqual(results('and(a, b)'), results('a and b'));
+  deepEqual(results('or(a, b)'), results('a or b'));
+  deepEqual(results('or(a, not b) and c'), results('(a or not b) and c'));
+  deepEqual(results('a and (b)'), results('a and b'));
+  for (const source of ['&(a, b)', '||(a, b)', 'and(a)', 'and(a, b, c)', 'or()', 'and a', 'not(a, b)']) {
+    throws(() => parse(source), TritSyntaxError);
+  }
+  equal(run('and(a, b)', 'a=true', 'b=null').stdout.trim(), 'null');
 });
