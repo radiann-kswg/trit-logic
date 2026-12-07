@@ -1,24 +1,30 @@
 # 閲覧用の図
 
-三値の演算、`null` の読み方の例、パッケージの構成を人が読み取るための図です。Claude Design のキャンバス「リポジトリ README 図解」の頁「trit-logic」で作図し、PNG に書き出しました。
+三値の演算（既定の NOT・AND・OR と、ほかの体系の演算）、`null` の読み方の例、パッケージの構成を人が読み取るための図です。Claude Design のキャンバス「リポジトリ README 図解」の頁「trit-logic」で作図し、PNG に書き出しました。
 
 - 正本ではありません。内容の正本は下の表の「対応する箇所」です。食い違ったら正本を正とし、図を直します。
 - 図を直すときは、キャンバスのアートボードを直してから書き出し直します。この PNG を画像編集で直しません。
 - 真理値表の各マスと図の中の演算結果は、作図時に `js/trit.js` の `not`・`and`・`or` を実行して得た値です。「中庸」の読み方（偽 < 中庸 < 真 の順で、AND は小さい方、OR は大きい方、NOT は折り返し）が 9 通りすべてで実装と一致することも、作図時に確かめています。
+- 0.2.0 で足した 4 枚（`derived.png`・`implications.png`・`conjunctions.png`・`unary_middle.png`）は、表のマスを `js/trit.js` の関数の実行結果から生成しました。図に書いた言い換え（`nand = not(and(a, b))` などの作り方、含意と AND が食い違うのは輪郭の 3 マスだけであること、OR の仲間が AND を NOT で裏返した形であること、`median` の 3 つめを固定した結果）も、作図時に 9 通りすべてで実装と照合しています。
 
 | ファイル | アートボード | 内容 | 対応する箇所 |
 |---|---|---|---|
 | `truth_tables.png` | Main | 3 つの値の印と、NOT・AND・OR の真理値表 | `README.md`「3 つの値と 3 つの演算」、`js/trit.js`、`skills/trit-logic/SKILL.md`「真理値表」 |
 | `middle.png` | TritMiddle | 解釈の一例「中庸」。真・中庸・偽の並びと、その上での NOT（中庸を軸に折り返す）・AND（偽に近い方）・OR（真に近い方）の動き | `README.md`「解釈の一例: 中庸」、`js/trit.js` |
 | `null_reasoning.png` | TritNull | 解釈の一例「未確定」。`AND(false, null)` が false に決まり、`AND(true, null)` が null のままになる理由 | `README.md`「解釈の一例: 未確定」 |
+| `derived.png` | TritDerived | `nand`・`nor`・`xor`・`xnor`・`implies` の真理値表と、NOT・AND・OR での作り方 | `README.md`「K₃ から作る演算」、`docs/OPERATIONS.md`、`js/trit.js` |
+| `implications.png` | TritImplies | 含意の 4 つの決め方（K₃・Łukasiewicz・Gödel・RM₃）と、食い違う 3 つのマス | `README.md`「含意の決め方」、`docs/OPERATIONS.md`、`js/trit.js` |
+| `conjunctions.png` | TritConjunctions | AND の 4 つの決め方（K₃・Łukasiewicz・Bochvar・McCarthy）と、食い違う 3 つのマス | `README.md`「AND と OR の決め方」、`docs/OPERATIONS.md`、`js/trit.js` |
+| `unary_middle.png` | TritUnary | 1 入力の演算（`not`・`cycleDown`・`cycleUp`・値の判定）の表と、`consensus`・`median` | `README.md`「1 つの値を見る演算と、真ん中があるからこその演算」、`docs/OPERATIONS.md`、`js/trit.js` |
 | `packages.png` | TritPackages | 2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応 | `README.md`「使い方」、`package.json`、`unity/package.json`、`dotnet/Radiann.TritLogic.csproj` |
 
-書き出し: 2026-12-07。v0.1.0 に対応。
+書き出し: 2026-12-07。v0.2.0 に対応。
 
 ## 図の約束
 
 - 値は色だけでなく印の形と語で分けます。true = 塗りつぶした丸（青 `#1e4f8f`）、null = 点線の輪（灰 `#7d858d`）、false = 実線の輪（赤 `#c43a2f`）。どの図でも同じです。
 - 値は true・null・false の順に並べ、`null` を真ん中に置きます。
+- 真理値表は行が a、列が b です。太い輪郭のマスは、並べた表どうしで結果が食い違うマスです。
 - `null` の意味は図でも 1 つに決めません。「中庸」「未確定」は解釈の一例として、図の題に「解釈の一例」と書きます。
 - 実線の矢印は「左のものを右が使う」「上の式を下に置き換える」向きです。`middle.png` では、NOT が値を移す先と、AND・OR が取る側を指します。
 - 文字は図の幅 1128 px に対して 13 px 以上です。
