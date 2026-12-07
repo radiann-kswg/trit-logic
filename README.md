@@ -2,7 +2,7 @@
 
 **`true`・`null`・`false` の 3 つの値で、論理演算（否定・連言・選言・含意など）を計算する、依存ライブラリなしの三値論理です。**
 
-JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。四値論理の [quadit-logic](https://github.com/radiann-kswg/quadit-logic)、五値論理の [quint-logic](https://github.com/radiann-kswg/quint-logic) の兄弟パッケージです。
+JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。四値論理の [quadit-logic](https://github.com/radiann-kswg/quadit-logic)、五値論理の [quint-logic](https://github.com/radiann-kswg/quint-logic)、六値論理の [sext-logic](https://github.com/radiann-kswg/sext-logic)、七値論理の [sept-logic](https://github.com/radiann-kswg/sept-logic)、平衡 n 進の算術の [balanced-radix](https://github.com/radiann-kswg/balanced-radix) の兄弟パッケージです。
 
 ## 3 つの値
 
