@@ -194,7 +194,7 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 | Post（P₃） | `cycleDown` | `and`・`or` | | |
 
 - LP は K₃ と表が同じで、違いは「成り立つ」とみなす値だけです。LP では `or(a, not(a))` が常に成り立ちます（`isNotFalse` が `true`）。その代わり、`implies` では前件肯定が保たれません。
-- `cycleDown` と `and` の 2 つだけで、27 個の 1 入力関数と 19,683 個の 2 入力関数をすべて作れます（総当たりで確認済み）。`not`・`and`・`or` だけでは、`true` と `false` だけを入れたときに `null` を返す関数を作れません。
+- `cycleDown` と `and` の 2 つだけで、3 つの値の上のどんな関数も作れます（Post の定理。1 入力の関数 27 個は `tests/trit.test.js` で総当たりしています）。`not`・`and`・`or` だけでは、`true` と `false` だけを入れたときに `null` を返す関数を作れません。
 
 ## 採用していないもの
 

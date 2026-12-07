@@ -116,3 +116,22 @@ test('the added functions reject non-trits', () => {
     throws(() => median(T, T, input), TypeError);
   }
 });
+
+// Post の定理: cycleDown と and から、1 入力の関数 3^3 = 27 個がすべて作れる
+test('cycleDown and and build every unary function', () => {
+  const closure = (unary, binary) => {
+    const seen = new Map([[states.join(), states]]);
+    const queue = [states];
+    const add = f => { const key = f.join(); if (!seen.has(key)) { seen.set(key, f); queue.push(f); } };
+    while (queue.length) {
+      const f = queue.pop();
+      add(f.map(unary));
+      for (const g of [...seen.values()]) add(f.map((x, i) => binary(x, g[i])));
+    }
+    return seen;
+  };
+  equal(closure(cycleDown, and).size, 3 ** 3);
+  const kleene = closure(not, and);
+  equal(kleene.size, 4);
+  equal(kleene.has([N, N, N].join()), false); // not と and だけでは「常に null」を作れない
+});
