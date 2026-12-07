@@ -42,8 +42,17 @@ npm test
 powershell -NoProfile -File tests/Test-TritLogic.ps1
 ```
 
-- `npm test` は `tests/trit.test.js` と `tests/trit-eval.test.js`（式評価スクリプト）を走らせる。
+- `npm test` は `tests/trit.test.js`、`tests/trit-eval.test.js`（式評価スクリプト）、`tests/readme.test.js`（README の `js` の例の結果と、リンク先の有無）を走らせる。
 - `.ps1` は UTF-8（BOM 付き）で保存する。Windows PowerShell 5.1 は BOM の無い UTF-8 を別の文字コードとして読む。
+
+## README の構成
+
+- 冒頭に置くのは、初めて読む人に真っ先に伝えること（これは何か、「3 つの値」、「まず試す」、「演算の早見表」）だけ。ほかは「詳しく」の下に、章ごとの `<details>` で畳む。章を足すときも冒頭を長くしない。
+- `<summary>` は `<b>章名</b>` と一言。`<summary>` の次の行と `</details>` の前の行は空ける（空けないと中の Markdown が描かれない）。畳んだ中の見出しは `####`。
+- 言語ごとの書き方の違い、式評価の語と記号、例外は、文で並べずに表にする。
+- `js` の例は、行末のコメントを結果の値で始める（`and(false, null); // false`）。`tests/readme.test.js` が実行して照合する。
+- 画像の代替文には図の番号を書かない。図の番号は作った順で、`docs/design/images/README.md` にある。
+- 兄弟パッケージ（quadit-logic・quint-logic）と同じ構成にそろえる。
 
 ## 仕様書と図
 
