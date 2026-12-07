@@ -89,7 +89,7 @@ NOT・AND・OR のほかに、次の演算があります。どれも表で定�
 ### JavaScript (ES modules)
 
 ```sh
-npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.1.0
+npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.2.0
 ```
 
 ```js
@@ -117,7 +117,7 @@ isNotFalse(null);               // true
 Package Manager の **Install package from git URL** に次を入力します（[Unity公式手順](https://docs.unity3d.com/jp/current/Manual/upm-git.html)）。
 
 ```text
-https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.1.0
+https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.2.0
 ```
 
 ```csharp
