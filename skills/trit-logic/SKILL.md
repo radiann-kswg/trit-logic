@@ -1,12 +1,12 @@
 ---
 name: trit-logic
-description: Strong Kleene (K3) three-valued logic over true / null(unknown) / false. Use when evaluating or explaining 3値論理・三値論理・trit・Kleene logic, nullable boolean (bool?) AND/OR/NOT, building truth tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/trit-logic npm package, the com.radiann-kswg.trit-logic Unity package or the Radiann.TritLogic NuGet package.
+description: Strong Kleene (K3) three-valued logic over true / null / false, where null may be read as e.g. unknown (未確定) or the middle (中庸). Use when evaluating or explaining 3値論理・三値論理・trit・Kleene logic, nullable boolean (bool?) AND/OR/NOT, building truth tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/trit-logic npm package, the com.radiann-kswg.trit-logic Unity package or the Radiann.TritLogic NuGet package.
 argument-hint: "[expression] [name=true|null|false ...]"
 ---
 
 # Trit Logic（Strong Kleene / K₃）
 
-このプラグインは `true`・`null`（未確定）・`false` の三値論理を扱います。採用している体系は Strong Kleene（K₃）です。`null` は「まだ分からない」を表します。平衡三進数の `0` や、電気的なハイインピーダンス（Hi-Z）ではありません。
+このプラグインは `true`・`null`・`false` の三値論理を扱います。採用している体系は Strong Kleene（K₃）です。`null` は真でも偽でもない 3 つめの値で、何を表すかは 1 つに決めていません。「未確定」（真か偽かがまだ決まっていない）や「中庸」（真と偽の間にあり、どちらにも寄らない）は解釈の一例で、どちらで読んでも真理値表は同じです。説明するときは、相手が使っている読み方に合わせます。平衡三進数の `0` や、電気的なハイインピーダンス（Hi-Z）ではありません。
 
 ## 真理値表
 
@@ -29,6 +29,8 @@ argument-hint: "[expression] [name=true|null|false ...]"
 | **false** | true | null | false |
 
 覚え方：AND は `false` が1つでもあれば `false`、OR は `true` が1つでもあれば `true`。決まらなければ `null`。
+
+「中庸」と読むときは、`false` < `null` < `true` の並びで、AND は小さい方、OR は大きい方、NOT は `null` を軸にした折り返しと説明できる。「未確定」と読むときは、`null` を `true` と `false` の両方に置き換えて、結果が同じならその値、分かれるなら `null` と説明できる（演算1つごとに行う）。
 
 ## 性質（説明するときの注意）
 
