@@ -185,4 +185,4 @@ Claude Code 2.1.275 以降なら `/plugin install trit-logic --marketplace radia
 
 図は Claude Design で作図し、PNG に書き出したものです。図の一覧、対応する正本、印と色の約束は [docs/design/images/README.md](docs/design/images/README.md) にあります。
 
-[MIT License](LICENSE)
+[MIT License](LICENSE)。`SOUL.md`（開発時の会話のペルソナ）だけは MIT License の対象外で、条件は [ROLEPLAY-LICENSE.md](ROLEPLAY-LICENSE.md) にあります。
