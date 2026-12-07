@@ -18,7 +18,7 @@
 | 5 | `implications.png` | TritImplies | 含意の 4 つの決め方（K₃・Łukasiewicz・Gödel・RM₃）と、食い違う 3 つのマス | `README.md`「含意の決め方」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 6 | `conjunctions.png` | TritConjunctions | AND の 4 つの決め方（K₃・Łukasiewicz・Bochvar・McCarthy）と、食い違う 3 つのマス | `README.md`「AND と OR の決め方」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 7 | `unary_middle.png` | TritUnary | 1 入力の演算（`not`・`cycleDown`・`cycleUp`・値の判定）の表と、`consensus`・`median` | `README.md`「1 つの値を見る演算と、真ん中があるからこその演算」、`docs/OPERATIONS.md`、`js/trit.js` |
-| 8 | `packages.png` | TritPackages | 2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応 | `README.md`「使い方」、`package.json`、`unity/package.json`、`dotnet/Radiann.TritLogic.csproj` |
+| 8 | `packages.png` | TritPackages | 2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応 | `README.md`「使い方」、`package.json`、`unity/package.json`、`dotnet/RadianN.TritLogic.csproj` |
 | 9 | `names.png` | TritNames | 値と名前の早見表。値ごとの JavaScript・C# での書き方と式評価で書ける語、読み方の一例、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの語と記号 | `README.md`「3 つの値」「値の名前と予約語」、`js/trit.js`、`unity/Runtime/TritLogic.cs`、`skills/trit-logic/scripts/trit-eval.mjs` |
 
 書き出し: 2026-12-07。v0.2.1 に対応。図 9 は同じ日に足しました。

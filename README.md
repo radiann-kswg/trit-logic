@@ -333,14 +333,14 @@ bool ok = luk.IsNotFalse();                  // true
 
 #### C# (.NET)
 
-`dotnet/Radiann.TritLogic.csproj` は .NET Standard 2.0 向けのパッケージです。Unity 版と同じ `unity/Runtime/TritLogic.cs` をビルドするので、API は Unity 版と同じです。
+`dotnet/RadianN.TritLogic.csproj` は .NET Standard 2.0 向けのパッケージです。Unity 版と同じ `unity/Runtime/TritLogic.cs` をビルドするので、API は Unity 版と同じです。
 
 ```sh
 dotnet pack dotnet -c Release -o artifacts
-dotnet add package Radiann.TritLogic --source ./artifacts
+dotnet add package RadianN.TritLogic --source ./artifacts
 ```
 
-リポジトリを手元に置く場合は、`ProjectReference` で `dotnet/Radiann.TritLogic.csproj` を参照しても使えます。
+リポジトリを手元に置く場合は、`ProjectReference` で `dotnet/RadianN.TritLogic.csproj` を参照しても使えます。
 
 #### Claude Code プラグイン
 

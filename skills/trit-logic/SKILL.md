@@ -1,6 +1,6 @@
 ---
 name: trit-logic
-description: Three-valued logic over true / null / false, where null may be read as e.g. unknown (未確定) or the middle (中庸). NOT / AND / OR are Strong Kleene (K3); NAND, NOR, XOR, XNOR, implication and the connectives of Łukasiewicz, Gödel, RM3, Bochvar (weak Kleene), McCarthy, Post and LP are available by name. Use when evaluating or explaining 3値論理・三値論理・trit・Kleene logic, nullable boolean (bool?) AND/OR/NOT/NAND/NOR/XOR/含意, building truth tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/trit-logic npm package, the com.radiann-kswg.trit-logic Unity package or the Radiann.TritLogic NuGet package.
+description: Three-valued logic over true / null / false, where null may be read as e.g. unknown (未確定) or the middle (中庸). NOT / AND / OR are Strong Kleene (K3); NAND, NOR, XOR, XNOR, implication and the connectives of Łukasiewicz, Gödel, RM3, Bochvar (weak Kleene), McCarthy, Post and LP are available by name. Use when evaluating or explaining 3値論理・三値論理・trit・Kleene logic, nullable boolean (bool?) AND/OR/NOT/NAND/NOR/XOR/含意, building truth tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/trit-logic npm package, the com.radiann-kswg.trit-logic Unity package or the RadianN.TritLogic NuGet package.
 argument-hint: "[expression] [name=true|null|false ...]"
 ---
 
@@ -131,8 +131,8 @@ bool? result = unknown.And(false); // false
 
 導入方法：
 
-- **Unity**：Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.2.1` を入力する。アセンブリ定義は `Radiann.TritLogic`（`noEngineReferences: true`）。
-- **.NET（C#）**：`dotnet/Radiann.TritLogic.csproj`（.NET Standard 2.0、PackageId `Radiann.TritLogic`）を使う。リポジトリを手元に置いて `ProjectReference` で参照するか、`dotnet pack dotnet -c Release -o artifacts` で作った `.nupkg` をローカルソースとして `dotnet add package Radiann.TritLogic --source ./artifacts` で追加する。nuget.org への公開は、所有者が行うまでは前提にしない。
+- **Unity**：Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.2.1` を入力する。アセンブリ定義は `RadianN.TritLogic`（`noEngineReferences: true`）。
+- **.NET（C#）**：`dotnet/RadianN.TritLogic.csproj`（.NET Standard 2.0、PackageId `RadianN.TritLogic`）を使う。リポジトリを手元に置いて `ProjectReference` で参照するか、`dotnet pack dotnet -c Release -o artifacts` で作った `.nupkg` をローカルソースとして `dotnet add package RadianN.TritLogic --source ./artifacts` で追加する。nuget.org への公開は、所有者が行うまでは前提にしない。
 
 ## テスト
 

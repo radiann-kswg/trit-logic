@@ -2,12 +2,12 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <AssemblyName>Radiann.TritLogic</AssemblyName>
+    <AssemblyName>RadianN.TritLogic</AssemblyName>
     <RootNamespace>RadianN.Logic</RootNamespace>
     <!-- The only source file is shared with the Unity package. -->
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
 
-    <PackageId>Radiann.TritLogic</PackageId>
+    <PackageId>RadianN.TritLogic</PackageId>
     <Version>0.2.1</Version>
     <Authors>radiann-kswg</Authors>
     <Description>Strong Kleene three-valued logic for nullable booleans (bool?).</Description>
