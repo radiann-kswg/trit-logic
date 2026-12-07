@@ -6,7 +6,7 @@
 - 図を直すときは、この PNG を画像編集で直しません。図 4〜7 と図 9 は生成スクリプト（`lib.mjs`・`build.mjs`・`trit.mjs`）を直して `node build.mjs trit` で PNG とアートボードを出し直します（1 枚だけなら `node build.mjs trit TritNames` のようにアートボードの名前を足します）。図 1〜3 と図 8 はキャンバスのアートボード（`.dc.html`）を直してから、`node shoot.mjs <アートボード> <出力.png>` で書き出し直します。どちらのスクリプトもこのリポジトリには含めていません。写しはキャンバスの `project/work/` にあります。アートボードは HTML の文字と表、インラインの SVG でできていて、画像の埋め込みはありません。2026-12-07 に、キャンバスから読み戻したソースを描いて、ここの PNG と 1 画素ずつ一致することを確かめました。
 - 真理値表の各マスと図の中の演算結果は、作図時に `js/trit.js` の `not`・`and`・`or` を実行して得た値です。「中庸」の読み方（偽 < 中庸 < 真 の順で、AND は小さい方、OR は大きい方、NOT は折り返し）が 9 通りすべてで実装と一致することも、作図時に確かめています。
 - 0.2.0 で足した 4 枚（`derived.png`・`implications.png`・`conjunctions.png`・`unary_middle.png`）は、表のマスを `js/trit.js` の関数の実行結果から生成しました。図に書いた言い換え（`nand = not(and(a, b))` などの作り方、含意と AND が食い違うのは輪郭の 3 マスだけであること、OR の仲間が AND を NOT で裏返した形であること、`median` の 3 つめを固定した結果）も、作図時に 9 通りすべてで実装と照合しています。
-- 図 9（`names.png`）は、README を「冒頭に要点、残りは折りたたみ」の構成にしたときに足しました。図に書いた語と式（値の語、C# の拡張メソッドの名前、式評価の語と記号、結び付きの強さ、`and(a, b)` とは書けないこと、ほかの値で `TypeError` になること）は、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合しています。
+- 図 9（`names.png`）は、README を「冒頭に要点、残りは折りたたみ」の構成にしたときに足しました。図に書いた語と式（値の語、C# の拡張メソッドの名前、式評価の語と記号、結び付きの強さ、`and`・`or` を `and(a, b)` の形でも書けること、ほかの値で `TypeError` になること）は、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合しています。
 - 図の番号は作った順です。README に出てくる順ではありません（README は `names.png` が最初です）。README の画像の代替文には番号を書いていません。
 
 | 図 | ファイル | アートボード | 内容 | 対応する箇所 |
