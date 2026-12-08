@@ -63,5 +63,5 @@ powershell -NoProfile -File tests/Test-TritLogic.ps1
 
 ## 版と公開
 
-- 版は `package.json`・`unity/package.json`・`dotnet/RadianN.TritLogic.csproj`・`.claude-plugin/plugin.json` の 4 か所と、README・SKILL.md の導入 URL（`#v0.4.0`）でそろえる。
+- 版は `package.json`・`unity/package.json`・`dotnet/RadianN.TritLogic.csproj`・`.claude-plugin/plugin.json` の 4 か所と、README・SKILL.md の導入 URL（`#v0.5.0`）でそろえる。
 - push・タグ・リリース・nuget.org や npm への公開は、所有者の指示があるときだけ行う。

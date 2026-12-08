@@ -20,7 +20,7 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 ## まず試す
 
 ```sh
-npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.4.0
+npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.5.0
 ```
 
 ```js
@@ -340,7 +340,7 @@ prevail(PAPER, ROCK);      // true: パーはグーに勝つ
 #### JavaScript (ES modules)
 
 ```sh
-npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.4.0
+npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.5.0
 ```
 
 ```js
@@ -360,7 +360,7 @@ isNotFalse(null);               // true
 Package Manager の **Install package from git URL** に次を入力します（[Unity公式手順](https://docs.unity3d.com/jp/current/Manual/upm-git.html)）。
 
 ```text
-https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.4.0
+https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.5.0
 ```
 
 ```csharp
