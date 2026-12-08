@@ -23,6 +23,12 @@ test('enumerates unassigned variables over true, null, false', () => {
   equal(truthTable('x OR NOT x').rows.length, 3);
 });
 
+test('imported evaluators reject invalid assignment values', () => {
+  throws(() => evaluate(parse('a'), { a: 0 }), TritSyntaxError);
+  throws(() => truthTable('NOT a', { a: 'false' }), TritSyntaxError);
+  throws(() => truthTable('true', { a: undefined }), TritSyntaxError);
+});
+
 test('rejects malformed input', () => {
   for (const source of ['', 'a &&', '(a', 'a b', 'a ^ b']) {
     throws(() => truthTable(source), TritSyntaxError);

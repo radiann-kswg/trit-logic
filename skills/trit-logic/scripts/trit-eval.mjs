@@ -13,6 +13,7 @@ import * as trit from '../../../js/trit.js';
 const { and, not, or } = trit;
 
 const MAX_FREE_VARIABLES = 6;
+const STATES = [true, null, false];
 // Null prototypes and Object.hasOwn keep names such as "constructor" or "toString"
 // from resolving to inherited Object.prototype members.
 const VALUES = { __proto__: null, true: true, null: null, false: false, fire: trit.FIRE, grass: trit.GRASS, water: trit.WATER, rock: trit.ROCK, scissors: trit.SCISSORS, paper: trit.PAPER };
@@ -98,11 +99,17 @@ export function variables(tree, found = new Set()) {
   return [...found];
 }
 
+function requireAssignedValue(name, value) {
+  if (!STATES.includes(value)) throw new TritSyntaxError(`Invalid assignment for ${name}: expected true, null or false`);
+}
+
 export function evaluate(tree, env = {}) {
   if ('value' in tree) return tree.value;
   if ('name' in tree) {
     if (!Object.hasOwn(env, tree.name)) throw new TritSyntaxError(`Variable ${tree.name} has no value`);
-    return env[tree.name];
+    const value = env[tree.name];
+    requireAssignedValue(tree.name, value);
+    return value;
   }
   if (tree.fn) return tree.fn(...tree.args.map(arg => evaluate(arg, env)));
   if (tree.op === 'NOT') return not(evaluate(tree.operand, env));
@@ -117,13 +124,14 @@ export function truthTable(source, assigned = {}) {
   if (free.length > MAX_FREE_VARIABLES) {
     throw new TritSyntaxError(`Too many unassigned variables (${free.length} > ${MAX_FREE_VARIABLES})`);
   }
+  const inputs = { ...assigned };
+  for (const [name, value] of Object.entries(inputs)) requireAssignedValue(name, value);
   const rows = [];
-  const states = [true, null, false];
   const walk = (index, env) => {
     if (index === free.length) { rows.push({ inputs: { ...env }, result: evaluate(tree, env) }); return; }
-    for (const state of states) walk(index + 1, { ...env, [free[index]]: state });
+    for (const state of STATES) walk(index + 1, { ...env, [free[index]]: state });
   };
-  walk(0, { ...assigned });
+  walk(0, inputs);
   return { variables: free, rows };
 }
 
