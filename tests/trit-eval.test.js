@@ -103,3 +103,19 @@ test('and / or can be written as calls as well as infix', () => {
   }
   equal(run('and(a, b)', 'a=true', 'b=null').stdout.trim(), 'null');
 });
+
+test('CLI: a line break in the expression does not break the table', () => {
+  equal(run('a\n| b').stdout.split(/\r?\n/)[0], '| a | b | a \\| b |');
+  equal(JSON.parse(run('a\n| b', '--json').stdout).expression, 'a\n| b'); // JSON は入力のまま
+});
+
+test('CLI: an expression too long or nested too deep for the stack is an input error', () => {
+  const deep = run('('.repeat(15000) + 'true' + ')'.repeat(15000));
+  deepEqual([deep.status, /too long or nested too deep/.test(deep.stderr)], [2, true]);
+  // 長い連鎖は、正しい値か入力エラーのどちらか（スタックあふれを「値が無い」と読まない）
+  for (const n of [3000, 4500]) {
+    const r = run(Array(n).fill('true').join('|'));
+    if (r.status === 0) equal(r.stdout.trim(), 'true', `${n} terms`);
+    else deepEqual([r.status, /too long or nested too deep/.test(r.stderr)], [2, true], `${n} terms`);
+  }
+});

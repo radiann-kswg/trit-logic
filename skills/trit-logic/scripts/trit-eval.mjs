@@ -26,6 +26,9 @@ const SYMBOLS = [
 ];
 
 export class TritSyntaxError extends Error {}
+// V8 reports a stack overflow as a RangeError. An expression too long or nested too deep for the stack
+// is an input error: it must not be read as a row without a value, nor end as a crash.
+const tooDeep = error => error instanceof RangeError && /call stack/i.test(error.message);
 
 function tokenize(source) {
   const tokens = [];
@@ -151,7 +154,8 @@ function main(argv) {
     } else if (table.variables.length === 0) {
       console.log(String(table.rows[0].result));
     } else {
-      const header = [...table.variables, args[0].replace(/\|/g, '\\|')];
+      // A line break in the expression would break the table.
+      const header = [...table.variables, args[0].replace(/\s*[\r\n]+\s*/g, ' ').replace(/\|/g, '\\|')];
       console.log(`| ${header.join(' | ')} |`);
       console.log(`|${header.map(() => ' --- |').join('')}`);
       for (const row of table.rows) {
@@ -161,6 +165,7 @@ function main(argv) {
     }
     return 0;
   } catch (error) {
+    if (tooDeep(error)) error = new TritSyntaxError('The expression is too long or nested too deep');
     if (!(error instanceof TritSyntaxError)) throw error;
     console.error(`trit-eval: ${error.message}`);
     return 2;

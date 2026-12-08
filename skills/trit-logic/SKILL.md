@@ -82,7 +82,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "<式>" [na
 - 値を与えた変数はその値で評価し、値を与えなかった変数は `true, null, false` の順に総当たりして Markdown の真理値表を出す（未割り当ての変数は6個まで）。
 - `--json` を付けると `{ expression, assigned, variables, rows }` を JSON で出す。
 - 値の語は `true`・`null`・`false` と、別名の `water`・`grass`・`fire`、`paper`・`scissors`・`rock`。代入にも使える（`a=fire`）。
-- 構文エラーや不正な代入（`a=1` など）は終了コード 2。
+- 構文エラーや不正な代入（`a=1` など）、長すぎる式や括弧の深すぎる式は終了コード 2。
 
 例：
 
