@@ -47,7 +47,7 @@ export const impliesRM3 = binary((a, b) => (a <= b ? Math.max(2 - a, b) : Math.m
 // Bochvar internal / Weak Kleene: null が 1 つでもあれば null
 export const andWeak = binary((a, b) => (a === 1 || b === 1 ? 1 : Math.min(a, b)));
 export const orWeak = binary((a, b) => (a === 1 || b === 1 ? 1 : Math.max(a, b)));
-// McCarthy: 左から順に決める。左で決まらなければ右は見ない（交換律は成り立たない）
+// McCarthy: 左から順に決める。左で決まれば右の値は使わない（交換律は成り立たない）
 export const andThen = binary((a, b) => (a === 2 ? b : a));
 export const orElse = binary((a, b) => (a === 0 ? b : a));
 

@@ -21,7 +21,7 @@ trit-logic が持つすべての演算の表です。値は `true`・`null`・`f
 | `impliesGodel` | Gödel（G₃）・here-and-there（HT）の含意 | `a ≤ b` なら 2、そうでなければ `b` |
 | `impliesRM3` | RM₃（Sobociński）の含意 | `a ≤ b` なら `max(2 − a, b)`、そうでなければ `min(2 − a, b)` |
 | `andWeak`／`orWeak` | Bochvar の内部論理（B₃）・Weak Kleene | `null` が 1 つでもあれば `null`、無ければ二値と同じ |
-| `andThen`／`orElse` | McCarthy | 左から順に決める。左で決まらなければ右を見ない |
+| `andThen`／`orElse` | McCarthy | 左から順に決める。左で決まれば右の値は使わない（`andThen` は左が `true`、`orElse` は左が `false` のときだけ右の値） |
 | `isTrue`／`isNotFalse`／`isNull` | Ł₃ の L・M・I（Bochvar の外部演算） | 結果は `true` か `false` だけ |
 | `isFalse` | Gödel（G₃）・HT の否定 | 結果は `true` か `false` だけ |
 | `cycleDown`／`cycleUp` | Post の巡回否定／その逆 | `a + 2 (mod 3)`／`a + 1 (mod 3)` |
