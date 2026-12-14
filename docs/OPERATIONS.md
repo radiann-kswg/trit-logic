@@ -22,10 +22,10 @@ trit-logic が持つすべての演算の表です。値は `true`・`null`・`f
 | `andLukasiewicz`／`orLukasiewicz` | Ł₃ の強い連言 ⊗・強い選言 ⊕ | `max(0, a + b − 2)`／`min(2, a + b)` |
 | `impliesGodel` | Gödel（G₃）・here-and-there（HT）の含意 | `a ≤ b` なら 2、そうでなければ `b` |
 | `impliesRM3` | RM₃（Sobociński）の含意 | `a ≤ b` なら `max(2 − a, b)`、そうでなければ `min(2 − a, b)` |
-| `andWeak`／`orWeak` | Bochvar の内部論理（B₃）・Weak Kleene | `null` が 1 つでもあれば `null`、無ければ二値と同じ |
+| `andWeak`／`orWeak` | Bochvar（Weak Kleene、B₃） | `null` が 1 つでもあれば `null`、無ければ二値と同じ |
 | `andThen`／`orElse` | McCarthy | 左から順に決める。左で決まれば右の値は使わない（`andThen` は左が `true`、`orElse` は左が `false` のときだけ右の値） |
 | `isTrue`／`isNotFalse`／`isNull` | Ł₃ の L・M・I（Bochvar の外部演算） | 結果は `true` か `false` だけ |
-| `isFalse` | Gödel（G₃）・HT の否定 | 結果は `true` か `false` だけ |
+| `isFalse` | Gödel（G₃）・here-and-there の否定 | 結果は `true` か `false` だけ |
 | `cycleDown`／`cycleUp` | Post の巡回否定／その逆 | `a + 2 (mod 3)`／`a + 1 (mod 3)` |
 | `consensus` | 一致 | 同じ値ならその値、違えば `null` |
 | `median` | 3 入力の多数決 | 3 つの値の真ん中 |
@@ -142,7 +142,7 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 
 `not`・`and`・`or` は K₃ と同じ表です。「成り立つ」とみなす値を `true` と `null` の 2 つ（`isNotFalse`）にして使う体系で、`a → a` と前件肯定は保たれますが、`a → (b → a)` は保たれません（`a` が `null`、`b` が `true` のとき `false`）。
 
-## Bochvar の内部論理・Weak Kleene
+## Bochvar（Weak Kleene）
 
 | `andWeak(a, b)` | true | null | false |
 | --- | --- | --- | --- |
@@ -200,9 +200,9 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 | Strong Kleene（K₃） | `not` | `and`・`or` | `implies` | `isTrue` |
 | Priest の LP | `not` | `and`・`or` | `implies` | `isNotFalse` |
 | Łukasiewicz（Ł₃） | `not` | `and`・`or`、`andLukasiewicz`・`orLukasiewicz` | `impliesLukasiewicz` | `isTrue` |
-| Gödel（G₃）・HT | `isFalse` | `and`・`or` | `impliesGodel` | `isTrue` |
+| Gödel（G₃）・here-and-there | `isFalse` | `and`・`or` | `impliesGodel` | `isTrue` |
 | RM₃ | `not` | `and`・`or` | `impliesRM3` | `isNotFalse` |
-| Bochvar 内部（B₃）・Weak Kleene | `not` | `andWeak`・`orWeak` | `orWeak(not(a), b)` | `isTrue` |
+| Bochvar（Weak Kleene） | `not` | `andWeak`・`orWeak` | `orWeak(not(a), b)` | `isTrue` |
 | McCarthy | `not` | `andThen`・`orElse` | `orElse(not(a), b)` | `isTrue` |
 | Post（P₃） | `cycleDown` | `and`・`or` | | |
 

@@ -6,11 +6,11 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 
 ## 3 つの値
 
-| 値 | 並び（計算用） | 読み方の一例 | 3 すくみの名前（解釈の一例） |
-| --- | --- | --- | --- |
-| `true` | 2 | 真 | 水 `WATER`、パー `PAPER` |
-| `null` | 1 | 中庸、未確定 | 草 `GRASS`、チョキ `SCISSORS` |
-| `false` | 0 | 偽 | 火 `FIRE`、グー `ROCK` |
+| 値 | 読み方（解釈の一例） | 3 すくみの名前（解釈の一例） |
+| --- | --- | --- |
+| `true` | 真 | 水 `WATER`、パー `PAPER` |
+| `null` | 中庸、未確定 | 草 `GRASS`、チョキ `SCISSORS` |
+| `false` | 偽 | 火 `FIRE`、グー `ROCK` |
 
 - 値は JavaScript の `true`・`null`・`false`、C# の `bool?` そのもので、独自の型はありません。別名の定数は、3 すくみの読み方の `FIRE`・`GRASS`・`WATER` と、じゃんけんの `ROCK`・`SCISSORS`・`PAPER` だけです。
 - `null` は真と偽の間に置いた 3 つめの値で、何を表すかは決めていません（中庸・未確定は、解釈の一例です）。[平衡三進数](https://en.wikipedia.org/wiki/Balanced_ternary) の `0` や電気的な Hi-Z ではありません。
@@ -51,8 +51,6 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 
 ![3 つの値の印と、NOT・AND・OR の真理値表](docs/design/images/truth_tables.png)
 
-`and`・`or` は並びの小さい方・大きい方で、quint-logic と同じです。quadit-logic の `and`・`or` は桁ごとの演算で、意味が違います。
-
 1 つずつの式と内容は下の「演算の一覧」、すべての表と出典は [docs/OPERATIONS.md](docs/OPERATIONS.md) にあります。
 
 ## 詳しく
@@ -88,9 +86,11 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 
 式評価だけで使える語と記号は、次のとおりです。値の決まっていない変数は、6 つまで総当たりにして表で出します。
 
-| 語と記号（結び付きの強い順） | `not a`・`!a`・`¬a` | `a and b`・`a & b`・`a && b`・`a ∧ b` | `a or b`・`a \| b`・`a \|\| b`・`a ∨ b` |
-| --- | --- | --- | --- |
-| 演算 | `not` | `and` | `or` |
+| 演算（結び付きの強い順） | 語と記号 |
+| --- | --- |
+| `not` | `not a`・`!a`・`¬a` |
+| `and` | `a and b`・`a & b`・`a && b`・`a ∧ b` |
+| `or` | `a or b`・`a \| b`・`a \|\| b`・`a ∨ b` |
 
 - `and`・`or` は、間に書く形（`a and b`）でも、関数の形（`and(a, b)`）でも書けます。記号は間に書く形だけです。
 - ほかの演算は `nand(a, b)`・`impliesLukasiewicz(a, b)`・`median(a, b, c)` のように、関数の名前で書きます。
@@ -304,7 +304,7 @@ prevail(PAPER, ROCK);      // true: パーはグーに勝つ
 | `andLukasiewicz`／`orLukasiewicz` | `max(0, a + b − 2)`／`min(2, a + b)` | Ł₃ の強い連言・選言。両端で止まる足し算 |
 | `impliesGodel` | `a ≤ b` なら 2、ほかは `b` | Gödel（G₃）・here-and-there の含意 |
 | `impliesRM3` | `a ≤ b` なら `max(2 − a, b)`、ほかは `min(2 − a, b)` | RM₃ の含意 |
-| `andWeak`／`orWeak` | | Bochvar の内部論理（Weak Kleene）。`null` が 1 つでもあれば `null`、無ければ二値と同じ |
+| `andWeak`／`orWeak` | | Bochvar（Weak Kleene）。`null` が 1 つでもあれば `null`、無ければ二値と同じ |
 | `andThen`／`orElse` | | McCarthy。左から順に決めるので、交換律は成り立たない |
 | `isTrue`／`isNotFalse`／`isNull` | | 値の判定。結果は `true` か `false` だけ |
 | `isFalse` | | Gödel の否定。結果は `true` か `false` だけ |
@@ -312,6 +312,8 @@ prevail(PAPER, ROCK);      // true: パーはグーに勝つ
 | `consensus` | | 一致。同じ値ならその値、違えば `null` |
 | `median` | | 3 入力の多数決。3 つの値の真ん中 |
 | `prevail`／`succumb` | `b = a` か `b = a + 1`（3 で割った余り）なら `a`、ほかは `b`／選ばれなかった方 | 3 すくみの勝・負（解釈の一例）。火は草に、草は水に、水は火に勝つ |
+
+`and`・`or` は並びの小さい方・大きい方で、quint-logic と同じです。quadit-logic の `and`・`or` は桁ごとの演算で、意味が違います。
 
 表の正本は [docs/OPERATIONS.md](docs/OPERATIONS.md) です。
 
@@ -393,7 +395,7 @@ Claude Code 2.1.275 以降なら、`/plugin install trit-logic --marketplace rad
 </details>
 
 <details>
-<summary><b>応用例（3 進の桁）</b>　定数での割り算、多重集合、Gray・Morton、先読み加算など 6 系統</summary>
+<summary><b>応用例（3 進の桁）</b>　定数での割り算、多重集合、Gray・Morton、先読み加算</summary>
 
 [cheatsheat/](cheatsheat/README.md) に、3 進の桁 0・1・2 で書ける 6 つの計算を、二値 CPU 上の JavaScript と C#（[csharp/TritRadix.cs](cheatsheat/csharp/TritRadix.cs)、Unity・.NET 両用）で書いて全数で照合した例があります。パッケージの一部ではなく、公開 API にも入っていません。
 

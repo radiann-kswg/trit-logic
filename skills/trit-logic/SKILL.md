@@ -28,14 +28,14 @@ argument-hint: "[expression] [name=true|null|false ...]"
 | **null** | true | null | null |
 | **false** | true | null | false |
 
-覚え方：AND は `false` が1つでもあれば `false`、OR は `true` が1つでもあれば `true`。決まらなければ `null`。
+覚え方: AND は `false` が 1 つでもあれば `false`、OR は `true` が 1 つでもあれば `true`。決まらなければ `null`。
 
-「中庸」と読むときは、`false` < `null` < `true` の並びで、AND は小さい方、OR は大きい方、NOT は `null` を軸にした折り返しと説明できる。「未確定」と読むときは、`null` を `true` と `false` の両方に置き換えて、結果が同じならその値、分かれるなら `null` と説明できる（演算1つごとに行う）。
+「中庸」と読むときは、`false` < `null` < `true` の並びで、AND は小さい方、OR は大きい方、NOT は `null` を軸にした折り返しと説明できる。「未確定」と読むときは、`null` を `true` と `false` の両方に置き換えて、結果が同じならその値、分かれるなら `null` と説明できる（演算 1 つごとに行う）。
 
 ## 性質（説明するときの注意）
 
-- 成り立つもの：交換律、結合律、分配律、ド・モルガンの法則、二重否定 `NOT NOT a = a`。
-- 成り立たないもの：排中律と矛盾律。`a OR NOT a` も `a AND NOT a` も、`a = null` のとき `null` になる。K₃ にはトートロジー（常に true の式）が存在しない。
+- 成り立つもの: 交換律、結合律、分配律、ド・モルガンの法則、二重否定 `NOT NOT a = a`。
+- 成り立たないもの: 排中律と矛盾律。`a OR NOT a` も `a AND NOT a` も、`a = null` のとき `null` になる。K₃ にはトートロジー（常に true の式）が存在しない。
 - K₃ の派生演算（関数として入っている）
   - 含意 `implies(a, b)` = `OR(NOT a, b)`
   - 排他的論理和 `xor(a, b)` = `AND(OR(a, b), NOT AND(a, b))`
@@ -54,7 +54,7 @@ argument-hint: "[expression] [name=true|null|false ...]"
 | `andLukasiewicz` `orLukasiewicz` | Ł₃ の強い連言・選言 | `max(0, a + b − 2)`・`min(2, a + b)`。`null` どうしは連言が `false`、選言が `true` |
 | `impliesGodel` | Gödel（G₃）・here-and-there | `a ≤ b` なら `true`、そうでなければ `b`。否定は `isFalse` |
 | `impliesRM3` | RM₃ | `null → null` は `null`、`null → false` と `true → null` は `false` |
-| `andWeak` `orWeak` | Bochvar の内部論理・Weak Kleene | `null` が 1 つでもあれば `null` |
+| `andWeak` `orWeak` | Bochvar（Weak Kleene） | `null` が 1 つでもあれば `null` |
 | `andThen` `orElse` | McCarthy | 左から決める。`andThen(false, null)` は `false`、`andThen(null, false)` は `null` |
 | `isTrue` `isNotFalse` `isNull` `isFalse` | Ł₃ の L・M・I、Gödel の否定 | 結果は `true` か `false` だけ |
 | `cycleDown` `cycleUp` | Post の巡回否定とその逆 | `true → null → false → true`／逆向き |
@@ -76,15 +76,15 @@ argument-hint: "[expression] [name=true|null|false ...]"
 node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "<式>" [name=true|null|false ...] [--json]
 ```
 
-- 演算子：`NOT` `!` `¬` / `AND` `&` `&&` `∧` / `OR` `|` `||` `∨` / 括弧。キーワードは大文字小文字を区別しない。
-- 優先順位：`NOT` > `AND` > `OR`。
-- ほかの演算は関数の形で書く：`nand(a, b)`、`impliesLukasiewicz(a, b)`、`isTrue(a)`、`median(a, b, c)` など。関数名は大文字小文字を区別しない。`and`・`or` は `and(a, b)` のように関数の形でも書ける（記号は中置だけ）。
-- 値を与えた変数はその値で評価し、値を与えなかった変数は `true, null, false` の順に総当たりして Markdown の真理値表を出す（未割り当ての変数は6個まで）。
+- 演算子: `NOT` `!` `¬` / `AND` `&` `&&` `∧` / `OR` `|` `||` `∨` / 括弧。キーワードは大文字小文字を区別しない。
+- 優先順位: `NOT` > `AND` > `OR`。
+- ほかの演算は関数の形で書く: `nand(a, b)`、`impliesLukasiewicz(a, b)`、`isTrue(a)`、`median(a, b, c)` など。関数名は大文字小文字を区別しない。`and`・`or` は `and(a, b)` のように関数の形でも書ける（記号は中置だけ）。
+- 値を与えた変数はその値で評価し、値を与えなかった変数は `true, null, false` の順に総当たりして Markdown の真理値表を出す（未割り当ての変数は 6 個まで）。
 - `--json` を付けると `{ expression, assigned, variables, rows }` を JSON で出す。
 - 値の語は `true`・`null`・`false` と、別名の `water`・`grass`・`fire`、`paper`・`scissors`・`rock`。代入にも使える（`a=fire`）。
 - 構文エラーや不正な代入（`a=1` など）、長すぎる式や括弧の深すぎる式は終了コード 2。
 
-例：
+例:
 
 ```sh
 node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "a AND NOT b"
@@ -112,7 +112,7 @@ not(null);        // null
 ほかの演算も同じモジュールにある（`import { nand, implies, impliesLukasiewicz, consensus, isNotFalse } from '@radiann-kswg/trit-logic';`）。
 
 - 引数は `true` / `null` / `false` のみ。`undefined`、数値、文字列などは `TypeError`。
-- JavaScript の `&&` / `||` / `!` は K₃ にならないので、三値として扱う値には使わない。例：`null && false` は `null`（K₃ では `false`）、`null || false` は `false`（K₃ では `null`）、`!null` は `true`（K₃ では `null`）。
+- JavaScript の `&&` / `||` / `!` は K₃ にならないので、三値として扱う値には使わない。例: `null && false` は `null`（K₃ では `false`）、`null || false` は `false`（K₃ では `null`）、`!null` は `true`（K₃ では `null`）。
 - 関数なので短絡評価はしない。引数は通常どおり先に評価される。
 
 ### C#（Unity / .NET 共通）
@@ -132,10 +132,10 @@ bool? result = unknown.And(false); // false
 - `bool?` には `&&` / `||` を使えない（コンパイルエラー）。`if (x)` も書けないので、`x == true` のように比較する。
 - `==` は三値論理の演算ではない（`null == null` は `true`）。
 
-導入方法：
+導入方法:
 
-- **Unity**：Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.5.0` を入力する。アセンブリ定義は `RadianN.TritLogic`（`noEngineReferences: true`）。
-- **.NET（C#）**：`dotnet/RadianN.TritLogic.csproj`（.NET Standard 2.0、PackageId `RadianN.TritLogic`）を使う。リポジトリを手元に置いて `ProjectReference` で参照するか、`dotnet pack dotnet -c Release -o artifacts` で作った `.nupkg` をローカルソースとして `dotnet add package RadianN.TritLogic --source ./artifacts` で追加する。nuget.org への公開は、所有者が行うまでは前提にしない。
+- **Unity**: Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.5.0` を入力する。アセンブリ定義は `RadianN.TritLogic`（`noEngineReferences: true`）。
+- **.NET（C#）**: `dotnet/RadianN.TritLogic.csproj`（.NET Standard 2.0、PackageId `RadianN.TritLogic`）を使う。リポジトリを手元に置いて `ProjectReference` で参照するか、`dotnet pack dotnet -c Release -o artifacts` で作った `.nupkg` をローカルソースとして `dotnet add package RadianN.TritLogic --source ./artifacts` で追加する。nuget.org への公開は、所有者が行うまでは前提にしない。
 
 ## テスト
 
