@@ -17,9 +17,9 @@ node --test cheatsheat/tests/radix.test.mjs
 
 | ファイル | 内容 |
 | --- | --- |
-| [examples/radix.mjs](examples/radix.mjs) | 6 系統の計算式。値は BigInt、添字と桁数は小さい整数。単独で動く |
+| [examples/radix.mjs](examples/radix.mjs) | 6 系統の計算式。値は BigInt、添字と桁数は小さい整数（Number）。範囲外の値、BigInt 以外の桁、穴のある配列は `RangeError` になる。単独で動く |
 | [examples/demo.mjs](examples/demo.mjs) | 主な例を表示する。単独で動く |
-| [tests/radix.test.mjs](tests/radix.test.mjs) | 全数の照合。本体の [js/trit.js](../js/trit.js) も読み、位取りの計算と本体の演算の関係を確かめる |
+| [tests/radix.test.mjs](tests/radix.test.mjs) | 全数の照合と入力検査。本体の [js/trit.js](../js/trit.js) も読み、位取りの計算と本体の演算の関係を確かめる。`npm test` にも入っている |
 
 ## 本体の値とのつながり
 
