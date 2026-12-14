@@ -76,6 +76,8 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 - 3 すくみの名前は同じ値の別名で、解釈の一例です（`FIRE === false`、`ROCK === FIRE`）。値の語と混ぜて書けます。
 - 式評価は、大文字と小文字を区別しません。値の語（別名を含む）と `not`・`and`・`or` は変数の名前に使えないので、変数には a・b・c などを使います。
 
+![書き方の落とし穴と、式評価の読み方。JavaScript の && と || と ! の表と K₃ の表で、結果が違う 3 つのマス（null && false、null || false、!null）。式評価の結び付き（not、and、or の順に強い）と、括弧を省いた式の読み。JavaScript・C#・式評価がそれぞれ受け付ける値と、ほかの値を渡したときの結果](docs/design/images/syntax.png)
+
 #### 演算の書き方
 
 | | 書き方 | 例 |
@@ -306,6 +308,8 @@ prevail(PAPER, ROCK);      // true: パーはグーに勝つ
 
 式は、`false < null < true` を `0 < 1 < 2` と数えたときのものです。これは計算のための並びで、読み方を決めるものではありません。
 
+![演算の地図。Strong Kleene・Łukasiewicz・Gödel・RM₃・Bochvar・McCarthy・値の判定・Post・真ん中の値・3 すくみの 10 の見方ごとに、決め手と関数の名前、代表の演算の表。K₃ の and か implies と結果が違うマスに輪郭](docs/design/images/operations_map.png)
+
 | 演算 | 式 | 内容 |
 | --- | --- | --- |
 | `not` | `2 − a` | K₃ の否定。`null` を軸に `true` と `false` を入れ替える |
@@ -426,9 +430,13 @@ node --test cheatsheat/tests/radix.test.mjs
 <details>
 <summary><b>テストと図</b>　確かめ方、図の作り方</summary>
 
+![何をどこで確かめるか。テストのファイル 6 本それぞれの確かめることと件数、npm test・Test-TritLogic.ps1・dotnet run のどれで走るか](docs/design/images/tests_map.png)
+
 - テスト: `npm test`（式評価スクリプトと、この README の例の確認を含む）と、Windows で `powershell -NoProfile -File tests/Test-TritLogic.ps1` を実行します。応用例（[cheatsheat/](cheatsheat/README.md)）の全数テストは、JavaScript 版が `npm test` に、C# 版が `.ps1` に入っています。それだけを走らせるときは `node --test cheatsheat/tests/radix.test.mjs` と `powershell -NoProfile -File cheatsheat/tests/Test-TritRadix.ps1` です。
 - PDF: この README などの Markdown は、作業場所のスクリプト（`docs/design/work/pdf.mjs`、Git 管理外）で 1 本ずつ PDF にできます。畳んだ章も開いて印刷します。
 - 図: Claude Design で作図し、PNG に書き出したものです。真理値表のマスは `js/trit.js` の実行結果です。図の一覧、対応する正本、印と色の約束は [docs/design/images/README.md](docs/design/images/README.md) にあります。
+
+![図と文書ができるまで。正本（js/trit.js など）、作業場所のスクリプトで描いて確かめる、キャンバスと PNG に書き出す、README に載せて PDF を組む、の 4 段](docs/design/images/figures_flow.png)
 
 </details>
 
