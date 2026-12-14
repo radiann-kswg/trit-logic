@@ -36,11 +36,18 @@ test('上位桁・余り・丸め・11倍を全数照合し、桁不足と範囲
     assert.equal(low.length, k);
     assert.equal(top + low, expected);
   }
-  for (const bad of [-1n, N + 1n, 1]) assert.throws(() => high(bad), RangeError);
-  for (const [scale, first] of [[B, 27n], [B / b, 9n]]) {
+  for (const bad of [-1n, N + 1n, 1]) {
+    assert.throws(() => high(bad), RangeError);
+    assert.throws(() => shiftAdd(bad), RangeError);
+  }
+  // 3 桁の入力を 11 (3進) 倍すると 5 桁になる。幅 3 桁のままではあふれる。
+  assert.equal(shiftAdd(N).toString(Number(b)), '10212');
+  // 範囲外で最初に外れる n と、得た商・正解（README と Issue 原稿の数値）。
+  for (const [scale, first, got, want] of [[B, 27n, 14n, 13n], [B / b, 9n, 5n, 4n]]) {
     const m = (scale + y - 1n) / y;
     for (let n = 0n; n < first; n++) assert.equal(n * m / scale, n / y);
-    assert.notEqual(first * m / scale, first / y);
+    assert.equal(first * m / scale, got);
+    assert.equal(first / y, want);
   }
 });
 
@@ -182,4 +189,14 @@ test('Ne < B を満たさなくても商が合い、直接余りだけが破れ�
 test('本体の演算と位取り演算の区別', () => {
   assert.equal(logic.and(null, true), null);
   assert.throws(() => logic.and(1, 2), TypeError);
+});
+
+test('並び false・null・true を 0・1・2 に置くと、多重集合の共通は and、補は not と同じ表になる', () => {
+  const order = [false, null, true];
+  for (const a of symbols) {
+    assert.equal(order[Number(bag(a, 0n).complement)], logic.not(order[Number(a)]));
+    for (const c of symbols) {
+      assert.equal(order[Number(bag(a, c).common)], logic.and(order[Number(a)], order[Number(c)]));
+    }
+  }
 });

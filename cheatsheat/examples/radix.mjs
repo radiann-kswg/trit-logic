@@ -24,7 +24,11 @@ export function direct(n) {
 }
 
 // 11 (b進) 倍と、最も近い整数への丸め（ちょうど半分は上）。
-export const shiftAdd = n => n * b + n;
+// 入力は high と同じ範囲。結果は入力より桁が増えることがある。
+export function shiftAdd(n) {
+  if (typeof n !== 'bigint' || n < 0n || n > N) throw new RangeError('input');
+  return n * b + n;
+}
 export function nearest(n) {
   const { q, r } = high(n);
   return q + (2n * r >= y ? 1n : 0n);
