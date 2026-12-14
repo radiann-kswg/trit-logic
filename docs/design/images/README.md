@@ -1,14 +1,17 @@
 # 閲覧用の図
 
-三値の演算（既定の NOT・AND・OR と、ほかの体系の演算）、`null` の読み方の例、3 すくみ、パッケージの構成、3 進の桁で書く応用例を人が読み取るための図です。Claude Design のキャンバス「trit-logic README 図解」で作図し、PNG に書き出しました（図 1〜12 は、2026-12-14 に分ける前の「リポジトリ README 図解」の頁「trit-logic」で作り、そのまま写してあります）。
+三値の演算（既定の NOT・AND・OR と、ほかの体系の演算）、`null` の読み方の例、3 すくみ、パッケージの構成、3 進の桁で書く応用例、演算の地図と図の作り方を人が読み取るための図です。Claude Design のキャンバス「trit-logic README 図解」で作図し、PNG に書き出しました（図 1〜12 は、2026-12-14 に分ける前の「リポジトリ README 図解」の頁「trit-logic」で作り、そのまま写してあります）。
+
+![図と文書ができるまで。正本（js/trit.js・docs/OPERATIONS.md・cheatsheat/examples/radix.mjs）を、作業場所のスクリプトが実行して描いて照合し、キャンバスのアートボードと PNG に書き出し、README などに載せる。PDF は pdf.mjs が Markdown から組む](figures_flow.png)
 
 - 正本ではありません。内容の正本は下の表の「対応する箇所」です。食い違ったら正本を正とし、図を直します。
-- 図を直すときは、この PNG を画像編集で直しません。図 4〜7 と図 9〜12 は生成スクリプト（`lib.mjs`・`build.mjs`・`trit.mjs`）を直して `node build.mjs trit` で、図 13・14 は `cheat.mjs` を直して `node build.mjs cheat` で、PNG とアートボードを出し直します（1 枚だけなら `node build.mjs trit TritNames` のようにアートボードの名前を足します）。図 1〜3 と図 8 はキャンバスのアートボード（`.dc.html`）を直してから、`node shoot.mjs <アートボード> <出力.png>` で書き出し直します。どちらのスクリプトもこのリポジトリには含めていません。写しはキャンバスの `project/work/` にあります。アートボードは HTML の文字と表、インラインの SVG でできていて、画像の埋め込みはありません。2026-12-07 に、キャンバスから読み戻したソースを描いて、ここの PNG と 1 画素ずつ一致することを確かめました。
+- 図を直すときは、この PNG を画像編集で直しません。図 4〜7 と図 9〜12 は生成スクリプト（`lib.mjs`・`build.mjs`・`trit.mjs`）を直して `node build.mjs trit` で、図 13・14 は `cheat.mjs` を直して `node build.mjs cheat` で、図 15・16 は `docs.mjs` を直して `node build.mjs docs` で、PNG とアートボードを出し直します（1 枚だけなら `node build.mjs trit TritNames` のようにアートボードの名前を足します）。図 1〜3 と図 8 はキャンバスのアートボード（`.dc.html`）を直してから、`node shoot.mjs <アートボード> <出力.png>` で書き出し直します。どちらのスクリプトもこのリポジトリには含めていません。写しはキャンバスの `project/work/` にあります。アートボードは HTML の文字と表、インラインの SVG でできていて、画像の埋め込みはありません。2026-12-07 に、キャンバスから読み戻したソースを描いて、ここの PNG と 1 画素ずつ一致することを確かめました。
 - 真理値表の各マスと図の中の演算結果は、作図時に `js/trit.js` の `not`・`and`・`or` を実行して得た値です。「中庸」の読み方（偽 < 中庸 < 真 の順で、AND は小さい方、OR は大きい方、NOT は折り返し）が 9 通りすべてで実装と一致することも、作図時に確かめています。
 - 0.2.0 で足した 4 枚（`derived.png`・`implications.png`・`conjunctions.png`・`unary_middle.png`）は、表のマスを `js/trit.js` の関数の実行結果から生成しました。図に書いた言い換え（`nand = not(and(a, b))` などの作り方、含意と AND が食い違うのは輪郭の 3 マスだけであること、OR の仲間が AND を NOT で裏返した形であること、`median` の 3 つめを固定した結果）も、作図時に 9 通りすべてで実装と照合しています。
 - 図 9（`names.png`）は、README を「冒頭に要点、残りは折りたたみ」の構成にしたときに足しました。図に書いた語と式（値の語、C# の拡張メソッドの名前、式評価の語と記号、結び付きの強さ、`and`・`or` を `and(a, b)` の形でも書けること、ほかの値で `TypeError` になること）は、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合しています。
 - 図 10〜12（`three_way.png`・`laws.png`・`prior.png`）は、3 すくみ（火・草・水、じゃんけん）を足したときと、README の「詳しく」の章に図を足したときに作りました。表のマスは `js/trit.js` の実行結果です。図に書いた文（`prevail`・`succumb` が `and`・`or` と違うのは 2 マスだけであること、勝つ相手が `cycleUp`、`not` が勝と負を入れ替えること、結合律が成り立たないこと、法則の総当たり、体系ごとの関数の名前、別名の定数と語）は、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合しています。図 9 には、同じときに 3 すくみとじゃんけんの別名の列を足しました。
 - 図 13・14（`high_digits.png`・`applied.png`）は、cheatsheat/ の応用例のために作りました。桁と例の値は `cheatsheat/examples/radix.mjs` の実行結果、本体との対応（共通 = `and`、補 = `not`）は `js/trit.js` の実行結果で、作図のスクリプトが値を照合してから描きます。生成スクリプトは図 4〜7 と同じ `lib.mjs` の部品を使う `cheat.mjs` です。位取りの桁は真理値ではないので、真理値の印（丸）を使わず、四角の桁で描きます。
+- 図 15・16（`operations_map.png`・`figures_flow.png`）は、`docs/OPERATIONS.md` とこの README に図を足したときに作りました。図 15 の表のマスは `js/trit.js` の実行結果で、文に書いた決め手（Ł₃ で null と null の and が false、McCarthy で左が null なら null、Bochvar で null が 1 つでもあれば null、値の判定の結果が真偽値だけ、など）は作図のスクリプトが実装と照合してから描きます。表は場所を取らないよう、値の語を省いて印だけにしました。図 16 は作業の流れの説明で、演算の値は描いていません。
 - 図の番号は作った順です。README に出てくる順ではありません（README は `names.png` が最初です）。README の画像の代替文には番号を書いていません。
 
 | 図 | ファイル | アートボード | 内容 | 対応する箇所 |
@@ -27,8 +30,10 @@
 | 12 | `prior.png` | TritPrior | 先行する三値論理の体系ごとに、否定・連言と選言・含意・「成り立つ」値にあたる関数。否定の 3 通り、「成り立つ」値の 2 通り、SQL・Verilog での書き方 | `README.md`「先行する三値論理との対応」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 13 | `high_digits.png` | TritHighDigits | 3 進 3 桁の n に 112₃ を掛け、積の上位 3 桁が 2 で割った商になること。商が変わる行、合う理由、外れる例 | `cheatsheat/README.md`「1. 2 で割る商を、積の左 3 桁から読む」、`cheatsheat/examples/radix.mjs` |
 | 14 | `applied.png` | TritApplied | 3 進の桁で書く 6 つの計算の例と照合の件数、比較表での資料の分類。多重集合の共通と補が本体の `and`・`not` と同じ表になること | `README.md`「応用例（3 進の桁）」、`cheatsheat/README.md`、`cheatsheat/examples/radix.mjs`、`js/trit.js` |
+| 15 | `operations_map.png` | TritMap | 演算の地図。10 の見方ごとに決め手、関数の名前、代表の演算の表（印だけ）。K₃ の `and` か `implies` と結果が違うマスに輪郭 | `docs/OPERATIONS.md` の冒頭、`README.md`「演算の早見表」、`js/trit.js` |
+| 16 | `figures_flow.png` | TritFlow | 図と文書ができるまで。正本、作業場所のスクリプト（描いて確かめる）、キャンバスと PNG、README と PDF | この README、`AGENTS.md`「仕様書と図」 |
 
-書き出し: 2026-12-07。v0.4.0 に対応。図 9 は同じ日に足し、図 10〜12 を足したときに描き直しました。図 13・14 は 2026-12-14 に、cheatsheat/ の応用例を足したときに作りました。
+書き出し: 2026-12-07。v0.4.0 に対応。図 9 は同じ日に足し、図 10〜12 を足したときに描き直しました。図 13・14 は 2026-12-14 に、cheatsheat/ の応用例を足したときに作りました。図 15・16 も同じ日に、`docs/OPERATIONS.md` とこの README に図を足したときに作りました。
 
 ## 図の約束
 

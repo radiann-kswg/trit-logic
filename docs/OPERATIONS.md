@@ -7,6 +7,8 @@ trit-logic が持つすべての演算の表です。値は `true`・`null`・`f
 - 式を書くときは、`false < null < true` の並びを `0 < 1 < 2` として数えます。これは計算のための並びで、読み方を決めるものではありません。
 - 2 入力の表は、行が a（左）、列が b（右）です。
 
+![演算の地図。Strong Kleene・Łukasiewicz・Gödel・RM₃・Bochvar・McCarthy・値の判定・Post・真ん中の値・3 すくみの 10 の見方ごとに、決め手、関数の名前、代表の演算の表。K₃ の and か implies と結果が違うマスに輪郭](design/images/operations_map.png)
+
 ## 一覧
 
 | 関数 | 体系・出どころ | 式（0・1・2 で数えたとき） |
@@ -33,6 +35,8 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 
 ## 1 入力の演算
 
+![1 入力の演算（not・cycleDown・cycleUp・値の判定）の表と、consensus・median](design/images/unary_middle.png)
+
 | a | `not` | `isTrue` | `isNotFalse` | `isNull` | `isFalse` | `cycleUp` | `cycleDown` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | true | false | true | true | false | false | false | null |
@@ -44,6 +48,12 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 - `cycleDown` は Post の巡回否定で、`true → null → false → true` と巡ります。3 回で元に戻ります。`cycleUp` はその逆です。
 
 ## Strong Kleene（K₃）とその派生
+
+![3 つの値の印と、NOT・AND・OR の真理値表](design/images/truth_tables.png)
+
+![nand・nor・xor・xnor・implies の真理値表と、NOT・AND・OR での作り方](design/images/derived.png)
+
+![既定の NOT・AND・OR で成り立つ法則（交換律・結合律・分配律・ド・モルガンの法則・二重否定）と、成り立たない排中律・矛盾律の表、覚え方](design/images/laws.png)
 
 | `and(a, b)` | true | null | false |
 | --- | --- | --- | --- |
@@ -183,6 +193,12 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 
 ## 体系ごとの組み合わせ
 
+![先行する三値論理との対応。体系ごとの否定・連言と選言・含意・「成り立つ」値にあたる関数の表と、否定の 3 通り、「成り立つ」値の 2 通り、SQL と Verilog での書き方](design/images/prior.png)
+
+![含意の 4 つの決め方。implies・impliesLukasiewicz・impliesGodel・impliesRM3 の表と、食い違う 3 つのマス](design/images/implications.png)
+
+![AND の 4 つの決め方。and・andLukasiewicz・andWeak・andThen の表と、食い違う 3 つのマス](design/images/conjunctions.png)
+
 | 体系 | 否定 | 連言・選言 | 含意 | 「成り立つ」値 |
 | --- | --- | --- | --- | --- |
 | Strong Kleene（K₃） | `not` | `and`・`or` | `implies` | `isTrue` |
@@ -200,6 +216,8 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 ## 3 すくみ（火・草・水の名前による読み方）
 
 3 つの値を `false → null → true → false` と輪に並べ、どの値も 1 つ先の値に勝つと決めた演算です。論理の体系ではなく、値の読み方の一例です。名前は、火が草に、草が水に、水が火に勝つ 3 すくみから借りています。じゃんけん（グー・チョキ・パー）と同じ形なので、その名前も同じ値の別名として置いています。
+
+![解釈の一例の 3 すくみ。火（false）・草（null）・水（true）の輪と勝つ向き、じゃんけんの名前との対応、定数と式評価の語、prevail と succumb の表、and・or と違う 2 マス](design/images/three_way.png)
 
 | 値 | 並び（計算用） | 名前 | 定数（JavaScript） | 定数（C#） | 式評価の語 | 勝つ相手 | 負ける相手 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
