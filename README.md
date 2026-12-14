@@ -12,8 +12,6 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 | `null` | 1 | 中庸、未確定 | 草 `GRASS`、チョキ `SCISSORS` |
 | `false` | 0 | 偽 | 火 `FIRE`、グー `ROCK` |
 
-![値と名前の早見表。3 つの値それぞれの、JavaScript と C# での書き方、式評価で書ける語、3 すくみとじゃんけんの別名、読み方の一例。下に、同じ演算の 3 つの書き方と、式評価だけの語と記号](docs/design/images/names.png)
-
 - 値は JavaScript の `true`・`null`・`false`、C# の `bool?` そのもので、独自の型はありません。別名の定数は、3 すくみの読み方の `FIRE`・`GRASS`・`WATER` と、じゃんけんの `ROCK`・`SCISSORS`・`PAPER` だけです。
 - `null` は真と偽の間に置いた 3 つめの値で、何を表すかは決めていません（中庸・未確定は、解釈の一例です）。[平衡三進数](https://en.wikipedia.org/wiki/Balanced_ternary) の `0` や電気的な Hi-Z ではありません。
 
@@ -63,6 +61,8 @@ Unity C#・.NET・Claude Code プラグインでの入れ方は、下の「使�
 
 <details>
 <summary><b>値の名前と予約語</b>　言語ごとの書き方、式評価で書ける語と記号、ほかの値</summary>
+
+![値と名前の早見表。3 つの値それぞれの、JavaScript と C# での書き方、式評価で書ける語、3 すくみとじゃんけんの別名、読み方の一例。下に、同じ演算の 3 つの書き方と、式評価だけの語と記号](docs/design/images/names.png)
 
 #### 値の名前
 

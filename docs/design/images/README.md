@@ -13,7 +13,7 @@
 - 図 13・14（`high_digits.png`・`applied.png`）は、cheatsheat/ の応用例のために作りました。桁と例の値は `cheatsheat/examples/radix.mjs` の実行結果、本体との対応（共通 = `and`、補 = `not`）は `js/trit.js` の実行結果で、作図のスクリプトが値を照合してから描きます。生成スクリプトは図 4〜7 と同じ `lib.mjs` の部品を使う `cheat.mjs` です。位取りの桁は真理値ではないので、真理値の印（丸）を使わず、四角の桁で描きます。
 - 図 15・16（`operations_map.png`・`figures_flow.png`）は、`docs/OPERATIONS.md` とこの README に図を足したときに作りました。図 15 の表のマスは `js/trit.js` の実行結果で、文に書いた決め手（Ł₃ で null と null の and が false、McCarthy で左が null なら null、Bochvar で null が 1 つでもあれば null、値の判定の結果が真偽値だけ、など）は作図のスクリプトが実装と照合してから描きます。表は場所を取らないよう、値の語を省いて印だけにしました。図 16 は作業の流れの説明で、演算の値は描いていません。
 - 図 17・18（`syntax.png`・`tests_map.png`）は、README の「詳しく」で文が中心だった節に図を足したときに作りました。図 17 の JavaScript の演算子の表は作図のスクリプトがその場で `&&`・`||`・`!` を評価した結果で、K₃ と違うマスが README の表の 3 つだけであることを照合してから描きます。括弧を省いた式の入れ子は `trit-eval.mjs` の `parse` の結果をそのまま描き、受け付けない値が `TypeError`・構文エラーになることも照合します。C# の `bool?` の `&`・`|`・`!` が K₃ と同じことは、Windows PowerShell の Add-Type で 12 通りを確かめました（図には文で書いています）。図 18 の件数は、作図のときに `node --test`・`tests/Test-TritLogic.ps1`・`dotnet run` を走らせて数えるので、Windows で組みます。
-- 図の番号は作った順です。README に出てくる順ではありません（README は `names.png` が最初です）。README の画像の代替文には番号を書いていません。
+- 図の番号は作った順です。README に出てくる順ではありません（README で最初に出るのは、「演算の早見表」の `truth_tables.png` です）。README の画像の代替文には番号を書いていません。
 
 | 図 | ファイル | アートボード | 内容 | 対応する箇所 |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@
 | 6 | `conjunctions.png` | TritConjunctions | AND の 4 つの決め方（K₃・Łukasiewicz・Bochvar・McCarthy）と、食い違う 3 つのマス | `README.md`「AND と OR の決め方」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 7 | `unary_middle.png` | TritUnary | 1 入力の演算（`not`・`cycleDown`・`cycleUp`・値の判定）の表と、`consensus`・`median` | `README.md`「1 つの値を見る演算と、真ん中があるからこその演算」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 8 | `packages.png` | TritPackages | 2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応 | `README.md`「使い方」、`package.json`、`unity/package.json`、`dotnet/RadianN.TritLogic.csproj` |
-| 9 | `names.png` | TritNames | 値と名前の早見表。値ごとの JavaScript・C# での書き方と式評価で書ける語、3 すくみとじゃんけんの別名、読み方の一例、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの語と記号 | `README.md`「3 つの値」「値の名前と予約語」、`js/trit.js`、`unity/Runtime/TritLogic.cs`、`skills/trit-logic/scripts/trit-eval.mjs` |
+| 9 | `names.png` | TritNames | 値と名前の早見表。値ごとの JavaScript・C# での書き方と式評価で書ける語、3 すくみとじゃんけんの別名、読み方の一例、同じ演算の 3 つの書き方（JavaScript・C#・式評価）、式評価だけの語と記号 | `README.md`「値の名前と予約語」、`js/trit.js`、`unity/Runtime/TritLogic.cs`、`skills/trit-logic/scripts/trit-eval.mjs` |
 | 10 | `three_way.png` | TritCycle | 解釈の一例の 3 すくみ。火・草・水の輪と勝つ向き、じゃんけん（グー・チョキ・パー）の名前との対応、定数と式評価の語、`prevail`・`succumb` の表と、`and`・`or` と違う 2 マス | `README.md`「3 すくみ（火・草・水の名前による読み方）」、`docs/OPERATIONS.md`、`js/trit.js`、`unity/Runtime/TritLogic.cs` |
 | 11 | `laws.png` | TritLaws | 既定の NOT・AND・OR で成り立つ法則と、成り立たない排中律・矛盾律、覚え方 | `README.md`「既定の NOT・AND・OR」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 12 | `prior.png` | TritPrior | 先行する三値論理の体系ごとに、否定・連言と選言・含意・「成り立つ」値にあたる関数。否定の 3 通り、「成り立つ」値の 2 通り、SQL・Verilog での書き方 | `README.md`「先行する三値論理との対応」、`docs/OPERATIONS.md`、`js/trit.js` |
