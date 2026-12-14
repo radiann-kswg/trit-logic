@@ -6,5 +6,5 @@
 
 Claude 向け補足（共通の指示は `AGENTS.md` にだけ書く。ここには Claude の道具でしか通じないことだけを書く）:
 
-- README の図（`AGENTS.md`「仕様書と図」）は Claude Design のキャンバス「リポジトリ README 図解」の頁「trit-logic」のアートボードに描く。
+- README の図（`AGENTS.md`「仕様書と図」）は Claude Design のキャンバス「trit-logic README 図解」（https://claude.ai/artifact/J7MACzfYAtGbSRBPbCoqNk）のアートボードに描く。頁は用途別（値・早見表・パッケージ／演算と法則／含意・AND の体系と先行事例／読み方の例／応用例）。2026-12-14 に、複数のリポジトリが共用していた「リポジトリ README 図解」から分けた。元のキャンバスには書き込まない。
 - 図の見た目には frontend-design スキルと emil-design-eng スキルを使う。仕上がりは PNG を Read で開いて目で確かめる。
