@@ -44,6 +44,7 @@ powershell -NoProfile -File tests/Test-TritLogic.ps1
 ```
 
 - `npm test` は `tests/trit.test.js`、`tests/trit-eval.test.js`（式評価スクリプト）、`tests/readme.test.js`（README の `js` の例の結果と、リンク先の有無）を走らせる。
+- `cheatsheat/`（3 進の応用例）を変えたら `node --test cheatsheat/tests/radix.test.mjs` も実行する。`npm test` には入っていない。
 - `.ps1` は UTF-8（BOM 付き）で保存する。Windows PowerShell 5.1 は BOM の無い UTF-8 を別の文字コードとして読む。
 
 ## README の構成
