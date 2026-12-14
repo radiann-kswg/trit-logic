@@ -408,7 +408,7 @@ Claude Code 2.1.275 以降なら、`/plugin install trit-logic --marketplace rad
 <details>
 <summary><b>応用例（3 進の桁）</b>　定数での割り算、多重集合、Gray・Morton、先読み加算など 6 系統</summary>
 
-[cheatsheat/](cheatsheat/README.md) に、3 進の桁 0・1・2 で書ける 6 つの計算を、二値 CPU 上の JavaScript で書いて全数で照合した例があります。パッケージの一部ではなく、公開 API にも入っていません。
+[cheatsheat/](cheatsheat/README.md) に、3 進の桁 0・1・2 で書ける 6 つの計算を、二値 CPU 上の JavaScript と C#（[csharp/TritRadix.cs](cheatsheat/csharp/TritRadix.cs)、Unity・.NET 両用）で書いて全数で照合した例があります。パッケージの一部ではなく、公開 API にも入っていません。
 
 ![3 進の桁で書く 6 つの計算。定数で割る、多重集合、ワード内並列、Gray・Morton、記号列とトライ、先読み加算の例と照合の件数、比較表での資料の分類。下に、多重集合の共通と補が本体の and と not と同じ表になること](docs/design/images/applied.png)
 
@@ -426,7 +426,7 @@ node --test cheatsheat/tests/radix.test.mjs
 <details>
 <summary><b>テストと図</b>　確かめ方、図の作り方</summary>
 
-- テスト: `npm test`（式評価スクリプトと、この README の例の確認を含む）と、Windows で `powershell -NoProfile -File tests/Test-TritLogic.ps1` を実行します。応用例の全数テスト（[cheatsheat/](cheatsheat/README.md)）も `npm test` に入っています。それだけを走らせるときは `node --test cheatsheat/tests/radix.test.mjs` です。
+- テスト: `npm test`（式評価スクリプトと、この README の例の確認を含む）と、Windows で `powershell -NoProfile -File tests/Test-TritLogic.ps1` を実行します。応用例（[cheatsheat/](cheatsheat/README.md)）の全数テストは、JavaScript 版が `npm test` に、C# 版が `.ps1` に入っています。それだけを走らせるときは `node --test cheatsheat/tests/radix.test.mjs` と `powershell -NoProfile -File cheatsheat/tests/Test-TritRadix.ps1` です。
 - PDF: この README などの Markdown は、作業場所のスクリプト（`docs/design/work/pdf.mjs`、Git 管理外）で 1 本ずつ PDF にできます。畳んだ章も開いて印刷します。
 - 図: Claude Design で作図し、PNG に書き出したものです。真理値表のマスは `js/trit.js` の実行結果です。図の一覧、対応する正本、印と色の約束は [docs/design/images/README.md](docs/design/images/README.md) にあります。
 

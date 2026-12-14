@@ -83,3 +83,6 @@ namespace RadianN.Logic
 '@) -Language CSharp
 $count = [RadianN.Logic.TritLogicTests]::Run()
 Write-Output "Passed all $count trit cases."
+# The cheatsheat examples (C#) in a child process: they load TritLogic.cs again, which Add-Type can't do twice in one session.
+powershell -NoProfile -File (Join-Path $PSScriptRoot '../cheatsheat/tests/Test-TritRadix.ps1')
+if ($LASTEXITCODE -ne 0) { throw 'cheatsheat C# tests failed' }

@@ -1,6 +1,6 @@
 # 3 進の応用例を試す
 
-**3 進の桁 0・1・2 で書ける 6 つの計算（定数での割り算、多重集合、ワード内並列、Gray・Morton、記号列とトライ、先読み加算）を、二値 CPU 上の JavaScript で書き、全数の照合で確かめた例です。**
+**3 進の桁 0・1・2 で書ける 6 つの計算（定数での割り算、多重集合、ワード内並列、Gray・Morton、記号列とトライ、先読み加算）を、二値 CPU 上の JavaScript と C#（Unity・.NET）で書き、全数の照合で確かめた例です。**
 
 ここでの 0・1・2 は位取りの桁で、本体の三値論理（`true`・`null`・`false`）とは別の計算です。3 値の物理信号の実験や、回路の速度の測定は含みません。
 
@@ -8,11 +8,13 @@
 
 ## まず試す
 
-リポジトリ直下で実行します。Node.js だけで動き、追加のインストールは要りません（Node.js 24.16.0 と 22.23.5 で確かめました）。
+リポジトリ直下で実行します。追加のインストールは要りません。JavaScript のテスト 14 件は Node.js 24.16.0 と 22.23.5 で、C# の同じ 14 件は Windows PowerShell 5.1（.NET Framework）と `dotnet run`（.NET SDK 10.0.300、対象は net8.0）で通っています。
 
 ```sh
 node cheatsheat/examples/demo.mjs
 node --test cheatsheat/tests/radix.test.mjs
+powershell -NoProfile -File cheatsheat/tests/Test-TritRadix.ps1
+dotnet run --project cheatsheat/tests/TritRadix.Tests.csproj
 ```
 
 | ファイル | 内容 |
@@ -20,6 +22,10 @@ node --test cheatsheat/tests/radix.test.mjs
 | [examples/radix.mjs](examples/radix.mjs) | 6 系統の計算式。値は BigInt、添字と桁数は小さい整数（Number）。範囲外の値、BigInt 以外の桁、穴のある配列は `RangeError` になる。単独で動く |
 | [examples/demo.mjs](examples/demo.mjs) | 主な例を表示する。単独で動く |
 | [tests/radix.test.mjs](tests/radix.test.mjs) | 全数の照合と入力検査。本体の [js/trit.js](../js/trit.js) も読み、位取りの計算と本体の演算の関係を確かめる。`npm test` にも入っている |
+| [csharp/TritRadix.cs](csharp/TritRadix.cs) | `radix.mjs` と同じ計算の C# 版（`RadianN.Cheatsheat.TritRadix`）。Unity・.NET Standard 2.0 で通る C# 5 の書き方。パッケージには入れていない見本 |
+| [tests/TritRadixTests.cs](tests/TritRadixTests.cs) | `radix.test.mjs` と同じ 14 件の全数照合の C# 版。[Test-TritRadix.ps1](tests/Test-TritRadix.ps1)（Add-Type）と [TritRadix.Tests.csproj](tests/TritRadix.Tests.csproj)（dotnet run）の両方がこの 1 本を使う。`tests/Test-TritLogic.ps1` にも入っている |
+
+C# 版は値が `BigInteger`、位置と長さが `int` で、範囲外は `ArgumentOutOfRangeException`、`null` は `ArgumentNullException`、長さの違いは `ArgumentException` になります。
 
 ## 本体の値とのつながり
 

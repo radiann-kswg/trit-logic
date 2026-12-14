@@ -45,6 +45,7 @@ powershell -NoProfile -File tests/Test-TritLogic.ps1
 
 - `npm test` は `tests/trit.test.js`、`tests/trit-eval.test.js`（式評価スクリプト）、`tests/readme.test.js`（README の `js` の例の結果と、リンク先の有無）、`cheatsheat/tests/radix.test.mjs`（応用例の全数照合と入力検査）を走らせる。CI は無いので、手元で実行する。
 - `cheatsheat/` は、0・1・2 を位取りの桁として使う応用例のデモ（本体の演算ではない）。全数テストは `npm test` に入っている（単独では `node --test cheatsheat/tests/radix.test.mjs`）。桁列は `checkWord`、整数は `checkInput` で検査し、範囲外・BigInt 以外・疎配列は `RangeError` にする。`radix.mjs` は兄弟パッケージの `cheatsheat/` と定数以外を同じ形にしてあるので、直すときは兄弟にも同じ直しを提案する。比較表の正本は bit-logic-cheatsheat の `docs/radix.md`。
+- `cheatsheat/csharp/TritRadix.cs` は `radix.mjs` の C# 版（パッケージに入れない見本、公開 API ではない）。`radix.mjs` を変えたら C# 版と `cheatsheat/tests/TritRadixTests.cs` も同じに直す。Windows PowerShell 5.1 の Add-Type が C# 5 までしか通らないので C# 5 で書き、`using` は名前空間の中に置く（ソースをつないで 1 本にするため）。`tests/Test-TritLogic.ps1` が最後に `cheatsheat/tests/Test-TritRadix.ps1` を子プロセスで走らせる。.NET では `dotnet run --project cheatsheat/tests/TritRadix.Tests.csproj`。
 - `.ps1` は UTF-8（BOM 付き）で保存する。Windows PowerShell 5.1 は BOM の無い UTF-8 を別の文字コードとして読む。
 
 ## README の構成
