@@ -8,6 +8,7 @@
 - 0.2.0 で足した 4 枚（`derived.png`・`implications.png`・`conjunctions.png`・`unary_middle.png`）は、表のマスを `js/trit.js` の関数の実行結果から生成しました。図に書いた言い換え（`nand = not(and(a, b))` などの作り方、含意と AND が食い違うのは輪郭の 3 マスだけであること、OR の仲間が AND を NOT で裏返した形であること、`median` の 3 つめを固定した結果）も、作図時に 9 通りすべてで実装と照合しています。
 - 図 9（`names.png`）は、README を「冒頭に要点、残りは折りたたみ」の構成にしたときに足しました。図に書いた語と式（値の語、C# の拡張メソッドの名前、式評価の語と記号、結び付きの強さ、`and`・`or` を `and(a, b)` の形でも書けること、ほかの値で `TypeError` になること）は、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合しています。
 - 図 10〜12（`three_way.png`・`laws.png`・`prior.png`）は、3 すくみ（火・草・水、じゃんけん）を足したときと、README の「詳しく」の章に図を足したときに作りました。表のマスは `js/trit.js` の実行結果です。図に書いた文（`prevail`・`succumb` が `and`・`or` と違うのは 2 マスだけであること、勝つ相手が `cycleUp`、`not` が勝と負を入れ替えること、結合律が成り立たないこと、法則の総当たり、体系ごとの関数の名前、別名の定数と語）は、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合しています。図 9 には、同じときに 3 すくみとじゃんけんの別名の列を足しました。
+- 図 13・14（`high_digits.png`・`applied.png`）は、cheatsheat/ の応用例のために作りました。桁と例の値は `cheatsheat/examples/radix.mjs` の実行結果、本体との対応（共通 = `and`、補 = `not`）は `js/trit.js` の実行結果で、作図のスクリプトが値を照合してから描きます。生成スクリプトは図 4〜7 と同じ `lib.mjs` の部品を使う `cheat.mjs` です。位取りの桁は真理値ではないので、真理値の印（丸）を使わず、四角の桁で描きます。
 - 図の番号は作った順です。README に出てくる順ではありません（README は `names.png` が最初です）。README の画像の代替文には番号を書いていません。
 
 | 図 | ファイル | アートボード | 内容 | 対応する箇所 |
@@ -24,8 +25,10 @@
 | 10 | `three_way.png` | TritCycle | 解釈の一例の 3 すくみ。火・草・水の輪と勝つ向き、じゃんけん（グー・チョキ・パー）の名前との対応、定数と式評価の語、`prevail`・`succumb` の表と、`and`・`or` と違う 2 マス | `README.md`「3 すくみ（火・草・水の名前による読み方）」、`docs/OPERATIONS.md`、`js/trit.js`、`unity/Runtime/TritLogic.cs` |
 | 11 | `laws.png` | TritLaws | 既定の NOT・AND・OR で成り立つ法則と、成り立たない排中律・矛盾律、覚え方 | `README.md`「既定の NOT・AND・OR」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 12 | `prior.png` | TritPrior | 先行する三値論理の体系ごとに、否定・連言と選言・含意・「成り立つ」値にあたる関数。否定の 3 通り、「成り立つ」値の 2 通り、SQL・Verilog での書き方 | `README.md`「先行する三値論理との対応」、`docs/OPERATIONS.md`、`js/trit.js` |
+| 13 | `high_digits.png` | TritHighDigits | 3 進 3 桁の n に 112₃ を掛け、積の上位 3 桁が 2 で割った商になること。商が変わる行、合う理由、外れる例 | `cheatsheat/README.md`「1. 2 で割る商を、積の左 3 桁から読む」、`cheatsheat/examples/radix.mjs` |
+| 14 | `applied.png` | TritApplied | 3 進の桁で書く 6 つの計算の例と照合の件数、比較表での資料の分類。多重集合の共通と補が本体の `and`・`not` と同じ表になること | `README.md`「応用例（3 進の桁）」、`cheatsheat/README.md`、`cheatsheat/examples/radix.mjs`、`js/trit.js` |
 
-書き出し: 2026-12-07。v0.4.0 に対応。図 9 は同じ日に足し、図 10〜12 を足したときに描き直しました。
+書き出し: 2026-12-07。v0.4.0 に対応。図 9 は同じ日に足し、図 10〜12 を足したときに描き直しました。図 13・14 は 2026-12-14 に、cheatsheat/ の応用例を足したときに作りました。
 
 ## 図の約束
 

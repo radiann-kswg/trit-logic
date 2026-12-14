@@ -1,5 +1,6 @@
 import * as logic from '../../js/trit.js';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { b, digits, y, x, k, W, N, high, direct, shiftAdd, nearest, bag, total, trie, bits,
          compare, nonzero, gray, morton, split, index, prefix } from '../examples/radix.mjs';
@@ -48,6 +49,17 @@ test('上位桁・余り・丸め・11倍を全数照合し、桁不足と範囲
     for (let n = 0n; n < first; n++) assert.equal(n * m / scale, n / y);
     assert.equal(first * m / scale, got);
     assert.equal(first / y, want);
+  }
+});
+
+test('README の 27 行の表は high() の結果と一致する', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  const rows = [...readme.matchAll(/^\| (\d+) \| `(\d+) × (\d+) = (\d+)│(\d+)` \| (\d+) \| (\d+) \|$/gm)];
+  assert.equal(rows.length, Number(N) + 1);
+  for (const [, n, input, mul, top, low, q, r] of rows) {
+    const got = high(BigInt(n));
+    assert.deepEqual([input, mul, top, low, q, r],
+      [BigInt(n).toString(Number(b)).padStart(digits, '0'), x.toString(Number(b)), got.top, got.low, String(got.q), String(got.r)]);
   }
 });
 
