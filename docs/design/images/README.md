@@ -20,7 +20,7 @@
 | 1 | `truth_tables.png` | Main | 3 つの値の印と、NOT・AND・OR の真理値表 | `README.md`「演算の早見表」「既定の NOT・AND・OR」、`js/trit.js`、`skills/trit-logic/SKILL.md`「真理値表」 |
 | 2 | `middle.png` | TritMiddle | 解釈の一例「中庸」。真・中庸・偽の並びと、その上での NOT（中庸を軸に折り返す）・AND（偽に近い方）・OR（真に近い方）の動き | `README.md`「解釈の一例: 中庸」、`js/trit.js` |
 | 3 | `null_reasoning.png` | TritNull | 解釈の一例「未確定」。`AND(false, null)` が false に決まり、`AND(true, null)` が null のままになる理由 | `README.md`「解釈の一例: 未確定」 |
-| 4 | `derived.png` | TritDerived | `nand`・`nor`・`xor`・`xnor`・`implies` の真理値表と、NOT・AND・OR での作り方 | `README.md`「K₃ から作る演算」、`docs/OPERATIONS.md`、`js/trit.js` |
+| 4 | `derived.png` | TritDerived | `nand`・`nor`・`xor`・`xnor`・`implies` の真理値表と、NOT・AND・OR での作り方 | `README.md`「K₃ から作る演算」、`js/trit.js` |
 | 5 | `implications.png` | TritImplies | 含意の 4 つの決め方（K₃・Łukasiewicz・Gödel・RM₃）と、食い違う 3 つのマス | `README.md`「含意の決め方」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 6 | `conjunctions.png` | TritConjunctions | AND の 4 つの決め方（K₃・Łukasiewicz・Bochvar・McCarthy）と、食い違う 3 つのマス | `README.md`「AND と OR の決め方」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 7 | `unary_middle.png` | TritUnary | 1 入力の演算（`not`・`cycleDown`・`cycleUp`・値の判定）の表と、`consensus`・`median` | `README.md`「1 つの値を見る演算と、真ん中があるからこその演算」、`docs/OPERATIONS.md`、`js/trit.js` |

@@ -49,10 +49,6 @@ C# では `Not`・`And`・`ImpliesLukasiewicz` のように先頭を大文字に
 
 ## Strong Kleene（K₃）とその派生
 
-![3 つの値の印と、NOT・AND・OR の真理値表](design/images/truth_tables.png)
-
-![nand・nor・xor・xnor・implies の真理値表と、NOT・AND・OR での作り方](design/images/derived.png)
-
 ![既定の NOT・AND・OR で成り立つ法則（交換律・結合律・分配律・ド・モルガンの法則・二重否定）と、成り立たない排中律・矛盾律の表、覚え方](design/images/laws.png)
 
 | `and(a, b)` | true | null | false |
