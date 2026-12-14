@@ -61,6 +61,7 @@ powershell -NoProfile -File tests/Test-TritLogic.ps1
 - `docs/OPERATIONS.md` の表のマスは、実装の実行結果から作る。手で計算して書かない。`node skills/trit-logic/scripts/trit-eval.mjs "a AND NOT b"` のように式評価スクリプトへ渡すと、同じ表が出る。
 - README の図は Claude Design で作図し、`docs/design/images/` に PNG で書き出す。図の一覧・対応する正本・印と色の約束は `docs/design/images/README.md`。図が正本と食い違ったら正本を正とし、図を直す。PNG を画像編集で直さない。
 - 作図の作業ファイルは `docs/design/work/` に置き、Git には入れない。
+- 人が読む Markdown（README.md・cheatsheat/README.md・docs/OPERATIONS.md・docs/design/images/README.md・dotnet/README.md・skills/trit-logic/SKILL.md）は、作業場所の `node docs/design/work/pdf.mjs` で 1 本ずつ PDF にできる。畳んだ章は開き、図は埋め込む。出力は `docs/design/work/out/pdf/` で、Git には入れない。AGENTS.md・CLAUDE.md・SOUL.md は組まない。
 
 ## 版と公開
 

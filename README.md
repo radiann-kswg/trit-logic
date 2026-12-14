@@ -427,6 +427,7 @@ node --test cheatsheat/tests/radix.test.mjs
 <summary><b>テストと図</b>　確かめ方、図の作り方</summary>
 
 - テスト: `npm test`（式評価スクリプトと、この README の例の確認を含む）と、Windows で `powershell -NoProfile -File tests/Test-TritLogic.ps1` を実行します。応用例の全数テスト（[cheatsheat/](cheatsheat/README.md)）も `npm test` に入っています。それだけを走らせるときは `node --test cheatsheat/tests/radix.test.mjs` です。
+- PDF: この README などの Markdown は、作業場所のスクリプト（`docs/design/work/pdf.mjs`、Git 管理外）で 1 本ずつ PDF にできます。畳んだ章も開いて印刷します。
 - 図: Claude Design で作図し、PNG に書き出したものです。真理値表のマスは `js/trit.js` の実行結果です。図の一覧、対応する正本、印と色の約束は [docs/design/images/README.md](docs/design/images/README.md) にあります。
 
 </details>
