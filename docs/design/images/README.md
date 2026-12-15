@@ -17,22 +17,23 @@
 | 11 | `laws.png` | TritLaws | 既定の NOT・AND・OR で成り立つ法則と、成り立たない排中律・矛盾律、覚え方 | `README.md`「既定の NOT・AND・OR」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 12 | `prior.png` | TritPrior | 先行する三値論理の体系ごとに、否定・連言と選言・含意・「成り立つ」値にあたる関数。否定の 3 通り、「成り立つ」値の 2 通り、SQL・Verilog での書き方 | `README.md`「先行する三値論理との対応」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 13 | `high_digits.png` | TritHighDigits | 3 進 3 桁の n に 112₃ を掛け、積の上位 3 桁が 2 で割った商になること。商が変わる行、合う理由、外れる例 | `cheatsheat/README.md`「1. 定数で割る」、`cheatsheat/examples/radix.mjs` |
-| 14 | `applied.png` | TritApplied | 3 進の桁で書く 6 つの計算の例と照合の件数、比較表での資料の分類。多重集合の共通と補が本体の `and`・`not` と同じ表になること | `README.md`「応用例（3 進の桁）」、`cheatsheat/README.md`、`cheatsheat/examples/radix.mjs`、`js/trit.js` |
+| 14 | `applied.png` | TritApplied | 3 進の桁で書く 6 つの計算の例と照合の件数（Gray・Morton の札に範囲検索の要点）、比較表での資料の分類。多重集合の共通と補が本体の `and`・`not` と同じ表になること | `README.md`「応用例（3 進の桁）」、`cheatsheat/README.md`、`cheatsheat/examples/radix.mjs`、`js/trit.js` |
 | 15 | `operations_map.png` | TritMap | 演算の地図。10 の見方ごとに決め手、関数の名前、代表の演算の表（印だけ）。K₃ の `and` か `implies` と結果が違うマスに輪郭 | `docs/OPERATIONS.md` の冒頭、`README.md`「演算の一覧」、`js/trit.js` |
 | 16 | `figures_flow.png` | TritFlow | 図と文書ができるまで。正本、作業場所のスクリプト（描いて確かめる）、キャンバスと PNG、README と PDF | この README、`README.md`「テストと図」、`AGENTS.md`「仕様書と図」 |
 | 17 | `syntax.png` | TritSyntax | 書き方の落とし穴と、式評価の読み方。JavaScript の `&&`・`\|\|`・`!` と K₃ の表（違うマスに輪郭）、式評価の結び付き、括弧を省いた式の入れ子、言語ごとに受け付ける値 | `README.md`「値の名前と予約語」、`js/trit.js`、`skills/trit-logic/scripts/trit-eval.mjs` |
 | 18 | `tests_map.png` | TritTests | 何をどこで確かめるか。テストのファイルごとの確かめること・件数と、`npm test`・`Test-TritLogic.ps1`・`dotnet run` のどれで走るか | `README.md`「テストと図」、`AGENTS.md`「検証」 |
+| 19 | `morton_range.png` | TritMorton | Morton 順の範囲検索。9×9 の地図で x・y が 2〜3 の 4 マス（キー 8・15・29・36）が別々の区画に入ること、キー 8〜36 の 29 個のうち範囲外の 25 個（9〜14・16〜28・30〜35）、`mortonRanges(2n, 2n, 3n, 3n)` の 4 区間 | `cheatsheat/README.md`「Morton 順で地図の 4 マスを探す」、`cheatsheat/examples/radix.mjs` |
 
-書き出し: 図 1〜12 は 2026-12-07、図 13〜18 は 2026-12-14 に作りました。2026-12-14 に、文字の下限を 16 px に上げて全 18 枚を描き直しました。v0.5.0 に対応。
+書き出し: 図 1〜12 は 2026-12-07、図 13〜18 は 2026-12-14、図 19 は 2026-12-15 に作りました。2026-12-14 に、文字の下限を 16 px に上げて全 18 枚を描き直しました。2026-12-15 に、図 14 に範囲検索の要点を足し、図 18 の件数を数え直しました。v0.5.0 に対応。
 
 ## 作り方と照合
 
 ![図と文書ができるまで。正本（js/trit.js・docs/OPERATIONS.md・cheatsheat/examples/radix.mjs）を、作業場所のスクリプトが実行して描いて照合し、キャンバスのアートボードと PNG に書き出し、README などに載せる。PDF は pdf.mjs が Markdown から組む](figures_flow.png)
 
 - 正本ではありません。内容の正本は上の表の「対応する箇所」です。食い違ったら正本を正とし、図を直します。
-- PNG を画像編集で直しません。図 4〜7・9〜12 は `node build.mjs trit`、図 13・14 は `node build.mjs cheat`、図 15〜18 は `node build.mjs docs` で、PNG とアートボードを出し直します（1 枚だけなら `node build.mjs trit TritNames` のようにアートボードの名前を足します）。図 1〜3・8 はキャンバスのアートボード（`.dc.html`）を直して、`node shoot.mjs <アートボード> <出力.png>` で書き出します。スクリプトはこのリポジトリに含めず、写しをキャンバスの `project/work/` に置いています。
+- PNG を画像編集で直しません。図 4〜7・9〜12 は `node build.mjs trit`、図 13・14・19 は `node build.mjs cheat`、図 15〜18 は `node build.mjs docs` で、PNG とアートボードを出し直します（1 枚だけなら `node build.mjs trit TritNames` のようにアートボードの名前を足します）。図 1〜3・8 はキャンバスのアートボード（`.dc.html`）を直して、`node shoot.mjs <アートボード> <出力.png>` で書き出します。スクリプトはこのリポジトリに含めず、写しをキャンバスの `project/work/` に置いています。
 - 表のマスと図の中の演算結果は、作図のスクリプトが `js/trit.js` を実行して得た値です。図に書いた言い換えや文（作り方、食い違うマス、法則、関数と語の名前）も、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合してから描きます。
-- 図 13・14 の桁と値は `cheatsheat/examples/radix.mjs` の実行結果です。位取りの桁は真理値ではないので、丸ではなく四角の桁で描きます。
+- 図 13・14・19 の桁と値は `cheatsheat/examples/radix.mjs` の実行結果です。図 19 のキーと区間は `morton`・`split`・`mortonRanges` を実行し、全 81 点を `split` で座標に戻して選んだ結果と一致することを作図時に確かめます。位取りの桁は真理値ではないので、丸ではなく四角の桁で描きます。
 - 図 17 の JavaScript の演算子の表は、その場で `&&`・`||`・`!` を評価した結果です。式の入れ子は `trit-eval.mjs` の `parse` の結果をそのまま描きます。C# の `bool?` の `&`・`|`・`!` が K₃ と同じことは、Windows PowerShell の Add-Type で 12 通りを確かめました。図 18 の件数は作図のときに `node --test`・`tests/Test-TritLogic.ps1`・`dotnet run` を走らせて数えるので、Windows で組みます。
 - 図の番号は作った順です。README に出てくる順ではありません。README の画像の代替文には番号を書いていません。
 
