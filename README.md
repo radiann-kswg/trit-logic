@@ -405,6 +405,8 @@ Claude Code 2.1.275 以降なら、`/plugin install trit-logic --marketplace rad
 - 3 値の物理信号で動く回路と、処理の速度は確かめていません。各系統の資料と分類（式・案・実装・報告）は [cheatsheat/README.md](cheatsheat/README.md) にあります。
 - 2〜7 進の比較は、兄弟リポジトリ bit-logic-cheatsheat の [docs/radix.md](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) にあります。
 
+[Morton 順で地図の 4 マスを探す例](cheatsheat/README.md#morton-range)では、3 進の区画の角をまたぐと、両隅の番号を含む 29 個のうち 25 個が範囲外になります。
+
 ```sh
 node cheatsheat/examples/demo.mjs
 node --test cheatsheat/tests/radix.test.mjs

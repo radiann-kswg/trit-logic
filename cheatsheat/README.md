@@ -109,6 +109,30 @@ C# 版は値が `BigInteger`、位置と長さが `int` で、範囲外は `Argu
 
 2〜7 進の比較表と調査資料は、bit-logic-cheatsheat の [docs/radix.md](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) にあります。
 
+<a id="morton-range"></a>
+
+### Morton 順で地図の 4 マスを探す
+
+x と y がともに 2 または 3 のマスを選びます。各軸で 1 マス進むと `02₃` から `10₃` へ繰り上がるので、4 マスは別々の 3×3 区画に入ります。キーの桁順は左から `y₁ x₁ y₀ x₀` です。
+
+| y ＼ x | 02₃ | 10₃ |
+|---|---|---|
+| **02₃** | `0022₃` = 8 | `0120₃` = 15 |
+| **10₃** | `1002₃` = 29 | `1100₃` = 36 |
+
+**8〜36 は両端を含めて 29 個。このうち 25 個は範囲外です。** 例えば 8 の次の 9 は `0100₃`、座標は (3, 0) です。9〜14、16〜28、30〜35 の 3 区間を飛ばすと、6 + 13 + 6 = 25 個を除けます。
+
+```js
+import { mortonRanges } from './cheatsheat/examples/radix.mjs';
+
+mortonRanges(2n, 2n, 3n, 3n); // [[8n,8n], [15n,15n], [29n,29n], [36n,36n]]
+mortonRanges(0n, 0n, 1n, 1n); // [[0n,1n], [3n,4n]]
+```
+
+`mortonRanges(x0, y0, x1, y1)`（C# は `TritRadix.MortonRanges`）には、各軸 2 桁の座標を 0〜8 の整数で渡します。両端を含み、下限が上限を超える入力は拒否します。長方形と交わる区画だけを番号順にたどり、全体が入る区画はまとめて採用します。連続する番号をまとめた `[先頭, 末尾]` の配列が結果です。9×9 の全 2,025 長方形で、全点を `split` で座標に戻して選ぶ方法と照合しています。
+
+[Tropf・Herzog の図9](https://www.vision-tools.com/h-tropf/multidimensionalrangequery.pdf#page=4)（2026-12-15 確認）は二進の探索木で候補を絞る例です。ここでの三進の区間分割は独自の応用です。
+
 ## 出典と適用範囲
 
 2026-12-14 に確かめました。上の定数・桁幅・照合の件数は、このデモの設定です。
