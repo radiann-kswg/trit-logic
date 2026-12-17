@@ -16,7 +16,7 @@
 | 10 | `three_way.png` | TritCycle | 解釈の一例の 3 すくみ。火・草・水の輪と勝つ向き、じゃんけん（グー・チョキ・パー）の名前との対応、定数と式評価の語、`prevail`・`succumb` の表と、`and`・`or` と違う 2 マス | `README.md`「3 すくみ（火・草・水の名前による読み方）」、`docs/OPERATIONS.md`、`js/trit.js`、`unity/Runtime/TritLogic.cs` |
 | 11 | `laws.png` | TritLaws | 既定の NOT・AND・OR で成り立つ法則と、成り立たない排中律・矛盾律、覚え方 | `README.md`「既定の NOT・AND・OR」、`docs/OPERATIONS.md`、`js/trit.js` |
 | 12 | `prior.png` | TritPrior | 先行する三値論理の体系ごとに、否定・連言と選言・含意・「成り立つ」値にあたる関数。否定の 3 通り、「成り立つ」値の 2 通り、SQL・Verilog での書き方 | `README.md`「先行する三値論理との対応」、`docs/OPERATIONS.md`、`js/trit.js` |
-| 13 | `high_digits.png` | TritHighDigits | 3 進 3 桁の n に 112₃ を掛け、積の上位 3 桁が 2 で割った商になること。商が変わる行、合う理由、外れる例 | `cheatsheat/README.md`「1. 定数で割る」、`cheatsheat/examples/radix.mjs` |
+| 13 | `high_digits.png` | TritHighDigits | 3 進 3 桁の n に 112₃ を掛け、一度目の積の左 3 桁が 2 で割った商、右 3 桁が余りの材料 L になること。L だけを 2 倍した二度目の積の左 3 桁が余り（n = 3 の流れと表、商＝紺・L＝淡い琥珀・余り＝濃い琥珀）。合う理由（N·e < B は厳密）、商が外れる例、商が合っても余りが外れる例（11 で割る、n = 25） | `cheatsheat/README.md`「1. 定数で割る」、`cheatsheat/examples/radix.mjs` |
 | 14 | `applied.png` | TritApplied | 3 進の桁で書く 6 つの計算の例と照合の件数（Gray・Morton の札に範囲検索の要点）、比較表での資料の分類。多重集合の共通と補が本体の `and`・`not` と同じ表になること | `README.md`「応用例（3 進の桁）」、`cheatsheat/README.md`、`cheatsheat/examples/radix.mjs`、`js/trit.js` |
 | 15 | `operations_map.png` | TritMap | 演算の地図。10 の見方ごとに決め手、関数の名前、代表の演算の表（印だけ）。K₃ の `and` か `implies` と結果が違うマスに輪郭 | `docs/OPERATIONS.md` の冒頭、`README.md`「演算の一覧」、`js/trit.js` |
 | 16 | `figures_flow.png` | TritFlow | 図と文書ができるまで。正本、作業場所のスクリプト（描いて確かめる）、キャンバスと PNG、README と PDF | この README、`README.md`「テストと図」、`AGENTS.md`「仕様書と図」 |
