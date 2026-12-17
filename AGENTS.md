@@ -25,7 +25,7 @@
 
 ## 共通方針
 
-- **表の正本は `docs/OPERATIONS.md`。** JavaScript（`js/trit.js`）と C#（`unity/Runtime/TritLogic.cs`）は、どちらもこの表と同じ結果を返す。演算を足す・変えるときは、2 つの実装、両方のテスト、仕様書、`skills/trit-logic/SKILL.md`、README をそろえて直す。
+- **表の正本は `docs/OPERATIONS.md`。** JavaScript（`js/trit.js`）・Python（`python/trit_logic.py`）・C#（`unity/Runtime/TritLogic.cs`）は、共通の入力範囲でこの表と同じ結果を返す。演算を足す・変えるときは、3 言語の実装とテスト、仕様書、`skills/trit-logic/SKILL.md`、README をそろえて直す。
 - **既定の `not`・`and`・`or` は Strong Kleene（K₃）で、v0.1.0 から変えない。** ほかの体系の演算は、名前で選んで使う追加の演算として足す。
 - **主役は三値論理。** 文書は、値・演算・先行する三値論理との対応を先に書く。`null` の読み方は副で、「解釈の一例」と書く。
 - **`null` の読み方を 1 つに決めない。** 定めているのは表だけ。「中庸」「未確定」などは解釈の一例で、「`null` は不明である」のように断定しない。`null` は平衡三進数の `0` や電気的な Hi-Z ではない。
@@ -33,13 +33,15 @@
 - **先行する体系との対応は、確かめた範囲だけを書く。** 表が一致することをテストで確かめ、出典を仕様書に書く。確かめられないものは入れない。
 - **依存ライブラリを足さない。** JavaScript は標準の機能だけ、C# は .NET Standard 2.0 と C# 5 の構文だけで書く（Windows PowerShell 5.1 の `Add-Type` でテストするため）。
 - 兄弟パッケージ [quadit-logic](https://github.com/radiann-kswg/quadit-logic)（四値）・[quint-logic](https://github.com/radiann-kswg/quint-logic)（五値）と、ディレクトリ構成・名前空間 `RadianN.Logic`・ライセンス・版の付け方をそろえる。
+- Python 3.10 以上で、実行時は標準ライブラリのみ。関数名は snake_case とし、予約語には末尾に `_` を付ける。`cheatsheat/examples/radix.py` は JavaScript・C# と同じ応用例を保ち、配布パッケージに含めない。
 
 ## 検証
 
-変更したら、両方を実行する。
+変更したら、3 言語のテストを実行する。
 
 ```sh
 npm test
+python -m unittest discover -s tests
 powershell -NoProfile -File tests/Test-TritLogic.ps1
 ```
 
@@ -66,5 +68,5 @@ powershell -NoProfile -File tests/Test-TritLogic.ps1
 
 ## 版と公開
 
-- 版は `package.json`・`unity/package.json`・`dotnet/RadianN.TritLogic.csproj`・`.claude-plugin/plugin.json` の 4 か所と、README・SKILL.md の導入 URL（`#v0.5.0`）でそろえる。
+- 版は `package.json`・`unity/package.json`・`dotnet/RadianN.TritLogic.csproj`・`.claude-plugin/plugin.json`・`pyproject.toml` の 5 か所と、README・SKILL.md の導入 URL（`#v0.5.0`）でそろえる。
 - push・タグ・リリース・nuget.org や npm への公開は、所有者の指示があるときだけ行う。

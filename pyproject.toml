@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trit-logic"
+version = "0.5.0"
+description = "Three-valued logic with False, None and True"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+py-modules = ["trit_logic"]

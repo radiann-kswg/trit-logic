@@ -1,6 +1,6 @@
 # 演算の仕様
 
-trit-logic が持つすべての演算の表です。値は `true`・`null`・`false` の 3 つで、このファイルの表が演算の正本です。JavaScript（`js/trit.js`）と C#（`unity/Runtime/TritLogic.cs`）は、どちらもこの表と同じ結果を返します。
+trit-logic が持つすべての演算の表です。値は `true`・`null`・`false` の 3 つで、このファイルの表が演算の正本です。JavaScript（`js/trit.js`）・Python（`python/trit_logic.py`）・C#（`unity/Runtime/TritLogic.cs`）は、共通の入力範囲でこの表と同じ結果を返します。
 
 - 3 つの値が何を表すかは決めていません。「中庸」「未確定」「真でも偽でもある」などは、どれも読み方の一例です。定めているのは表だけです。火・草・水の 3 すくみ（`prevail`・`succumb`）も読み方の一例で、「3 すくみ（火・草・水の名前による読み方）」の節にまとめています。
 - 既定の演算 `not`・`and`・`or` は Strong Kleene（K₃）で、v0.1.0 から変えていません。ほかの演算は、名前で選んで使う追加の演算です。

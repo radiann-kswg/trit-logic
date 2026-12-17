@@ -4,3 +4,10 @@ dotnet/obj/
 artifacts/
 cheatsheat/tests/bin/
 cheatsheat/tests/obj/
+
+# Python
+__pycache__/
+.venv/
+/build/
+/dist/
+/python/*.egg-info/

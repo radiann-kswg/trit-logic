@@ -1,12 +1,28 @@
 # 3 進の応用例を試す
 
-**3 進の桁 0・1・2 で書ける 6 つの計算を、二値 CPU 上の JavaScript と C#（Unity・.NET）で書き、全数の照合で確かめた例です。**
+**3 進の桁 0・1・2 で書ける 6 つの計算を、二値 CPU 上の JavaScript・Python・C#（Unity・.NET）で試せる例です。**
 
 6 つは、定数で割る、多重集合、ワード内並列、Gray・Morton、記号列とトライ、先読み加算です。ここでの 0・1・2 は位取りの桁で、本体の三値論理（`true`・`null`・`false`）とは別の計算です。3 値の物理信号の実験や、回路の速度の測定は含みません。
 
 ![3 進の桁で書く 6 つの計算。定数で割る、多重集合、ワード内並列、Gray・Morton（範囲検索で 4 マスの番号 8〜36 の 29 個のうち 25 個が範囲外）、記号列とトライ、先読み加算の例と照合の件数、比較表での資料の分類。下に、多重集合の共通と補が本体の and と not と同じ表になること](../docs/design/images/applied.png)
 
 ## まず試す
+
+### Python
+
+リポジトリ直下で [radix.py](examples/radix.py) を読み込む。Python 3.10 以上の標準ライブラリのみを使う。桁列は上位から並べたリストまたはタプルで、各桁は 0〜2 の整数とする。
+
+```python
+from cheatsheat.examples import radix as r
+
+result = r.high(3)
+assert (result.q, result.r, r.direct(3)) == (1, 1, 1)
+assert r.prefix([2], [0], 1) == [1, 0]
+```
+
+`python -m unittest discover -s tests -p test_radix.py` で[応用例のテスト](../tests/test_radix.py)を実行する。固定除算は全入力、先読み加算は 3 桁の全組と入力キャリー 2 通り、Morton 順は全点と代表的な長方形を照合する。
+
+### JavaScript と C#
 
 リポジトリ直下で実行します。追加のインストールは要りません。
 

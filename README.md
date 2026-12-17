@@ -2,7 +2,7 @@
 
 **`true`・`null`・`false` の 3 つの値で、論理演算（否定・連言・選言・含意など）を計算する、依存ライブラリなしの三値論理です。**
 
-JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。四値論理の [quadit-logic](https://github.com/radiann-kswg/quadit-logic)、五値論理の [quint-logic](https://github.com/radiann-kswg/quint-logic)、六値論理の [sext-logic](https://github.com/radiann-kswg/sext-logic)、七値論理の [sept-logic](https://github.com/radiann-kswg/sept-logic)、平衡 n 進の算術の [balanced-radix](https://github.com/radiann-kswg/balanced-radix) の兄弟パッケージです。
+JavaScript・Python・Unity C#・.NET C#・Claude Code プラグインで使えます。四値論理の [quadit-logic](https://github.com/radiann-kswg/quadit-logic)、五値論理の [quint-logic](https://github.com/radiann-kswg/quint-logic)、六値論理の [sext-logic](https://github.com/radiann-kswg/sext-logic)、七値論理の [sept-logic](https://github.com/radiann-kswg/sept-logic)、平衡 n 進の算術の [balanced-radix](https://github.com/radiann-kswg/balanced-radix) の兄弟パッケージです。
 
 ## 3 つの値
 
@@ -12,10 +12,12 @@ JavaScript・Unity C#・.NET C#・Claude Code プラグインで使えます。�
 | `null` | 中庸、未確定 | 草 `GRASS`、チョキ `SCISSORS` |
 | `false` | 偽 | 火 `FIRE`、グー `ROCK` |
 
-- 値は JavaScript の `true`・`null`・`false`、C# の `bool?` そのもので、独自の型はありません。別名の定数は、3 すくみの読み方の `FIRE`・`GRASS`・`WATER` と、じゃんけんの `ROCK`・`SCISSORS`・`PAPER` だけです。
+- 値は Python の `True`・`None`・`False`、JavaScript の `true`・`null`・`false`、C# の `bool?` そのもので、独自の型はありません。別名の定数は、3 すくみの読み方の `FIRE`・`GRASS`・`WATER` と、じゃんけんの `ROCK`・`SCISSORS`・`PAPER` だけです。
 - `null` は真と偽の間に置いた 3 つめの値で、何を表すかは決めていません（中庸・未確定は、解釈の一例です）。[平衡三進数](https://en.wikipedia.org/wiki/Balanced_ternary) の `0` や電気的な Hi-Z ではありません。
 
 ## まず試す
+
+[Python](#python) はリポジトリ直下で `python -m pip install .` を実行し、`import trit_logic` で使えます。
 
 ```sh
 npm install git+https://github.com/radiann-kswg/trit-logic.git#v0.5.0
@@ -320,11 +322,31 @@ prevail(PAPER, ROCK);      // true: パーはグーに勝つ
 </details>
 
 <details>
-<summary><b>使い方</b>　JavaScript／Unity C#／.NET／Claude Code プラグイン</summary>
+<summary><b>使い方</b>　JavaScript／Python／Unity C#／.NET／Claude Code プラグイン</summary>
 
-実装は JavaScript と C# の 2 ファイルです。Unity と .NET は同じ C# ファイルを使い、Claude Code のスキルは JavaScript の実装で式を評価します。
+実装は JavaScript・Python・C# の 3 ファイルです。Unity と .NET は同じ C# ファイルを使い、Claude Code のスキルは JavaScript の実装で式を評価します。
 
 ![2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応](docs/design/images/packages.png)
+
+#### Python
+
+Python 3.10 以上で、リポジトリ直下から `python -m pip install .` で導入します。[実装](python/trit_logic.py)の実行には標準ライブラリだけを使います。
+
+```python
+import trit_logic as L
+
+assert L.and_(None, False) is False
+assert L.and_weak(None, False) is None
+```
+
+値は `False`・`None`・`True`。整数の 0・1 は `TypeError` です。Python の `and`・`or`・`not` は K₃ の演算には使えません。
+
+| 項目 | Python での扱い |
+| --- | --- |
+| 論理演算の予約語 | `and_`・`or_`・`not_` |
+| 関数名 | snake_case（`impliesRM3 → implies_rm3`） |
+
+リポジトリ直下で `python -m unittest discover -s tests` を実行します。Node.js があるときは、JavaScript の全公開関数について値の全組み合わせも照合します。[位取りの例](cheatsheat/examples/radix.py)はパッケージに含めません。
 
 #### JavaScript (ES modules)
 
@@ -377,7 +399,7 @@ dotnet add package RadianN.TritLogic --source ./artifacts
 
 #### Claude Code プラグイン
 
-このリポジトリは Claude Code のプラグイン兼マーケットプレイスでもあります。真理値表、三値の式の評価、上の 3 言語での使い方をまとめたスキル `trit-logic` が入ります。
+このリポジトリは Claude Code のプラグイン兼マーケットプレイスでもあります。真理値表、三値の式の評価、JavaScript・Python・C# での使い方をまとめたスキル `trit-logic` が入ります。
 
 ```text
 /plugin marketplace add radiann-kswg/trit-logic
@@ -397,7 +419,7 @@ Claude Code 2.1.275 以降なら、`/plugin install trit-logic --marketplace rad
 <details>
 <summary><b>応用例（3 進の桁）</b>　定数での割り算、多重集合、Gray・Morton、先読み加算</summary>
 
-[cheatsheat/](cheatsheat/README.md) に、3 進の桁 0・1・2 で書ける 6 つの計算を、二値 CPU 上の JavaScript と C#（[csharp/TritRadix.cs](cheatsheat/csharp/TritRadix.cs)、Unity・.NET 両用）で書いて全数で照合した例があります。パッケージの一部ではなく、公開 API にも入っていません。
+[cheatsheat/](cheatsheat/README.md) に、3 進の桁 0・1・2 で書ける 6 つの計算を、二値 CPU 上の JavaScript・Python・C#（[csharp/TritRadix.cs](cheatsheat/csharp/TritRadix.cs)、Unity・.NET 両用）で書いた例があります。パッケージの一部ではなく、公開 API にも入っていません。
 
 ![3 進の桁で書く 6 つの計算。定数で割る、多重集合、ワード内並列、Gray・Morton（範囲検索で 4 マスの番号 8〜36 の 29 個のうち 25 個が範囲外）、記号列とトライ、先読み加算の例と照合の件数、比較表での資料の分類。下に、多重集合の共通と補が本体の and と not と同じ表になること](docs/design/images/applied.png)
 

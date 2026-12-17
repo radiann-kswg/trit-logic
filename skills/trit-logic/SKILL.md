@@ -1,6 +1,6 @@
 ---
 name: trit-logic
-description: Three-valued logic over true / null / false, where null may be read as e.g. unknown (未確定) or the middle (中庸). NOT / AND / OR are Strong Kleene (K3); NAND, NOR, XOR, XNOR, implication and the connectives of Łukasiewicz, Gödel, RM3, Bochvar (weak Kleene), McCarthy, Post and LP are available by name. Use when evaluating or explaining 3値論理・三値論理・trit・Kleene logic, nullable boolean (bool?) AND/OR/NOT/NAND/NOR/XOR/含意, building truth tables, or writing JavaScript / Unity C# / .NET C# code with the @radiann-kswg/trit-logic npm package, the com.radiann-kswg.trit-logic Unity package or the RadianN.TritLogic NuGet package.
+description: Three-valued logic over true / null / false, where null may be read as e.g. unknown (未確定) or the middle (中庸). NOT / AND / OR are Strong Kleene (K3); NAND, NOR, XOR, XNOR, implication and the connectives of Łukasiewicz, Gödel, RM3, Bochvar (weak Kleene), McCarthy, Post and LP are available by name. Use when evaluating or explaining 3値論理・三値論理・trit・Kleene logic, nullable boolean (bool?) AND/OR/NOT/NAND/NOR/XOR/含意, building truth tables, or writing Python / JavaScript / Unity C# / .NET C# code with the @radiann-kswg/trit-logic npm package, the com.radiann-kswg.trit-logic Unity package or the RadianN.TritLogic NuGet package.
 argument-hint: "[expression] [name=true|null|false ...]"
 ---
 
@@ -96,6 +96,19 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/trit-logic/scripts/trit-eval.mjs" "impliesLuk
 
 ## コードを書くとき
 
+### Python
+
+Python 3.10 以上。リポジトリ直下で `python -m pip install .`。関数は snake_case（impliesRM3 → implies_rm3）。予約語には `_` を付ける。値は `False`・`None`・`True`。整数の 0・1 は `TypeError` です。Python の `and`・`or`・`not` は K₃ の演算には使えません。
+
+```python
+import trit_logic as L
+
+assert L.and_(None, False) is False
+assert L.and_weak(None, False) is None
+```
+
+符号なしの位取りは [cheatsheat/examples/radix.py](../../cheatsheat/examples/radix.py) の例を参照する。本体の公開 API には含めない。
+
 ### JavaScript（ES modules）
 
 ```sh
@@ -145,5 +158,7 @@ bool? result = unknown.And(false); // false
 最初の積の上位が商。下位 k 桁に除数を掛け、二度目の積の上位が余り。`Ne < B` を先に確かめ、等号を含め条件を外れたら直接法は使わない。商は合うのに直接余りが外れる例（除数 11、入力 25）も示す。
 
 ## テスト
+
+Python はリポジトリ直下で `python -m unittest discover -s tests`。
 
 リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-TritLogic.ps1` で C# 側の 234 ケースも確認できる。
