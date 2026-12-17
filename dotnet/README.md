@@ -3,7 +3,7 @@
 Strong Kleene (K3) three-valued logic for `bool?` in plain C# / .NET.
 `null` is a third value between `true` and `false`. What it stands for is left open: "unknown" and "the middle" are example readings, and the truth tables are the same either way. It is neither balanced-ternary `0` nor electrical Hi-Z.
 
-![The two source files and how JavaScript, the Claude Code plugin, Unity and .NET use them (labels in Japanese)](https://raw.githubusercontent.com/radiann-kswg/trit-logic/main/docs/design/images/packages.png)
+![The three source files and how JavaScript, the Claude Code plugin, Python, Unity and .NET use them (labels in Japanese)](https://raw.githubusercontent.com/radiann-kswg/trit-logic/main/docs/design/images/packages.png)
 
 ```csharp
 using RadianN.Logic;

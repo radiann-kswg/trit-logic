@@ -326,7 +326,7 @@ prevail(PAPER, ROCK);      // true: パーはグーに勝つ
 
 実装は JavaScript・Python・C# の 3 ファイルです。Unity と .NET は同じ C# ファイルを使い、Claude Code のスキルは JavaScript の実装で式を評価します。
 
-![2 つの実装ファイルと、JavaScript・Claude Code プラグイン・Unity・.NET の対応](docs/design/images/packages.png)
+![3 つの実装ファイルと、JavaScript・Claude Code プラグイン・Python・Unity・.NET の対応](docs/design/images/packages.png)
 
 #### Python
 
@@ -439,7 +439,7 @@ node --test cheatsheat/tests/radix.test.mjs
 <details>
 <summary><b>テストと図</b>　確かめ方、図の作り方</summary>
 
-![何をどこで確かめるか。テストのファイル 6 本それぞれの確かめることと件数、npm test・Test-TritLogic.ps1・dotnet run のどれで走るか](docs/design/images/tests_map.png)
+![何をどこで確かめるか。テストのファイル 8 本それぞれの確かめることと件数、npm test・unittest・Test-TritLogic.ps1・dotnet run のどれで走るか](docs/design/images/tests_map.png)
 
 - テスト: `npm test`（式評価スクリプトと、この README の例の確認を含む）と、Windows で `powershell -NoProfile -File tests/Test-TritLogic.ps1` を実行します。応用例（[cheatsheat/](cheatsheat/README.md)）の全数テストは、JavaScript 版が `npm test` に、C# 版が `.ps1` に入っています。それだけを走らせるときは `node --test cheatsheat/tests/radix.test.mjs` と `powershell -NoProfile -File cheatsheat/tests/Test-TritRadix.ps1` です。
 - PDF: この README などの Markdown は、作業場所のスクリプト（`docs/design/work/pdf.mjs`、Git 管理外）で 1 本ずつ PDF にできます。畳んだ章も開いて印刷します。
