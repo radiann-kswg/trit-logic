@@ -137,6 +137,13 @@ bool? result = unknown.And(false); // false
 - **Unity**: Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.5.0` を入力する。アセンブリ定義は `RadianN.TritLogic`（`noEngineReferences: true`）。
 - **.NET（C#）**: `dotnet/RadianN.TritLogic.csproj`（.NET Standard 2.0、PackageId `RadianN.TritLogic`）を使う。リポジトリを手元に置いて `ProjectReference` で参照するか、`dotnet pack dotnet -c Release -o artifacts` で作った `.nupkg` をローカルソースとして `dotnet add package RadianN.TritLogic --source ./artifacts` で追加する。nuget.org への公開は、所有者が行うまでは前提にしない。
 
+## 固定値で割る・積の下位桁から余りを求める
+
+符号なし 3 進の質問では、[定数で割る例と反例](../../cheatsheat/README.md#fixed-divmod)を開く。三値の `null` や平衡桁とは区別する。
+`SKILL.md` の 2 階層上（Claude Code では `${CLAUDE_PLUGIN_ROOT}`）で `node cheatsheat/examples/demo.mjs` を実行する。教材がない場合は[ソース一式](https://github.com/radiann-kswg/trit-logic/tree/main/cheatsheat)を参照する。
+
+最初の積の上位が商。下位 k 桁に除数を掛け、二度目の積の上位が余り。`Ne < B` を先に確かめ、等号を含め条件を外れたら直接法は使わない。商は合うのに直接余りが外れる例（除数 11、入力 25）も示す。
+
 ## テスト
 
 リポジトリのルートで `npm test`。Windows では `powershell -NoProfile -File tests/Test-TritLogic.ps1` で C# 側の 234 ケースも確認できる。
