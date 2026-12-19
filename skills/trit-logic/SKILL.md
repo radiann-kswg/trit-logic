@@ -150,6 +150,10 @@ bool? result = unknown.And(false); // false
 - **Unity**: Package Manager の **Install package from git URL** に `https://github.com/radiann-kswg/trit-logic.git?path=/unity#v0.5.0` を入力する。アセンブリ定義は `RadianN.TritLogic`（`noEngineReferences: true`）。
 - **.NET（C#）**: `dotnet/RadianN.TritLogic.csproj`（.NET Standard 2.0、PackageId `RadianN.TritLogic`）を使う。リポジトリを手元に置いて `ProjectReference` で参照するか、`dotnet pack dotnet -c Release -o artifacts` で作った `.nupkg` をローカルソースとして `dotnet add package RadianN.TritLogic --source ./artifacts` で追加する。nuget.org への公開は、所有者が行うまでは前提にしない。
 
+## 桁和を保って 1 単位ずつ移す
+
+[3 桁の配分と反射 Gray 順](../../cheatsheat/README.md#fixed-sum)を開き、リポジトリ直下で `node cheatsheat/examples/demo.mjs` を実行する。整数の桁和 2 を保つ 6 語では、各移動で 2 桁が +1 と −1 になる。`200 → 002` は L1 が 4 なので周回させない。
+
 ## 固定値で割る・積の下位桁から余りを求める
 
 符号なし 3 進の質問では、[定数で割る例と反例](../../cheatsheat/README.md#fixed-divmod)を開く。三値の `null` や平衡桁とは区別する。

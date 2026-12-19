@@ -23,6 +23,9 @@
 | 17 | `syntax.png` | TritSyntax | 書き方の落とし穴と、式評価の読み方。JavaScript の `&&`・`\|\|`・`!` と K₃ の表（違うマスに輪郭）、式評価の結び付き、括弧を省いた式の入れ子、言語ごとに受け付ける値 | `README.md`「値の名前と予約語」、`js/trit.js`、`skills/trit-logic/scripts/trit-eval.mjs` |
 | 18 | `tests_map.png` | TritTests | 何をどこで確かめるか。テストのファイルごとの確かめること・件数と、`npm test`・`python -m unittest`・`Test-TritLogic.ps1`・`dotnet run` のどれで走るか | `README.md`「テストと図」、`AGENTS.md`「検証」 |
 | 19 | `morton_range.png` | TritMorton | Morton 順の範囲検索。9×9 の地図で x・y が 2〜3 の 4 マス（キー 8・15・29・36）が別々の区画に入ること、キー 8〜36 の 29 個のうち範囲外の 25 個（9〜14・16〜28・30〜35）、`mortonRanges(2n, 2n, 3n, 3n)` の 4 区間 | `cheatsheat/README.md`「Morton 順で地図の 4 マスを探す」、`cheatsheat/examples/radix.mjs` |
+| 20 | `fixed_sum.png` | TritFixedSum | 桁和 2 の 6 語を三角形に並べる。5 回の移動と、折返しの L1 距離 4 | `cheatsheat/README.md`「多重集合と反射 Gray」、`cheatsheat/examples/radix.mjs` |
+
+図 20 は 2026-12-19 にローカルで生成した。キャンバスには未反映。作業場所の `docs/design/work/` で `node build.mjs fixed-sum` を実行し、`out/fixed-sum/fixed_sum.png` を `../images/` に写す。作図スクリプトは Git 管理外。
 
 書き出し: 図 1〜12 は 2026-12-07、図 13〜18 は 2026-12-14、図 19 は 2026-12-15 に作りました。2026-12-14 に、文字の下限を 16 px に上げて全 18 枚を描き直しました。2026-12-15 に、図 14 に範囲検索の要点を足し、図 18 の件数を数え直しました。2026-12-17 に、図 8・18 に Python 版（`python/trit_logic.py`・`tests/test_*.py`）を足しました。v0.5.0 に対応。
 
@@ -31,7 +34,7 @@
 ![図と文書ができるまで。正本（js/trit.js・docs/OPERATIONS.md・cheatsheat/examples/radix.mjs）を、作業場所のスクリプトが実行して描いて照合し、キャンバスのアートボードと PNG に書き出し、README などに載せる。PDF は pdf.mjs が Markdown から組む](figures_flow.png)
 
 - 正本ではありません。内容の正本は上の表の「対応する箇所」です。食い違ったら正本を正とし、図を直します。
-- PNG を画像編集で直しません。図 4〜7・9〜12 は `node build.mjs trit`、図 13・14・19 は `node build.mjs cheat`、図 15〜18 は `node build.mjs docs` で、PNG とアートボードを出し直します（1 枚だけなら `node build.mjs trit TritNames` のようにアートボードの名前を足します）。図 1〜3・8 はキャンバスのアートボード（`.dc.html`）を直して、`node shoot.mjs <アートボード> <出力.png>` で書き出します。スクリプトはこのリポジトリに含めず、写しをキャンバスの `project/work/` に置いています。
+- PNG を画像編集で直しません。図 4〜7・9〜12 は `node build.mjs trit`、図 13・14・19 は `node build.mjs cheat`、図 15〜18 は `node build.mjs docs`、図 20 は `node build.mjs fixed-sum` で、PNG とアートボードを出し直します（1 枚だけなら `node build.mjs trit TritNames` のようにアートボードの名前を足します）。図 1〜3・8 はキャンバスのアートボード（`.dc.html`）を直して、`node shoot.mjs <アートボード> <出力.png>` で書き出します。スクリプトはこのリポジトリに含めず、写しをキャンバスの `project/work/` に置いています。
 - 表のマスと図の中の演算結果は、作図のスクリプトが `js/trit.js` を実行して得た値です。図に書いた言い換えや文（作り方、食い違うマス、法則、関数と語の名前）も、作図時に `js/trit.js`・`unity/Runtime/TritLogic.cs`・`skills/trit-logic/scripts/trit-eval.mjs` と照合してから描きます。
 - 図 13・14・19 の桁と値は `cheatsheat/examples/radix.mjs` の実行結果です。図 19 のキーと区間は `morton`・`split`・`mortonRanges` を実行し、全 81 点を `split` で座標に戻して選んだ結果と一致することを作図時に確かめます。位取りの桁は真理値ではないので、丸ではなく四角の桁で描きます。
 - 図 17 の JavaScript の演算子の表は、その場で `&&`・`||`・`!` を評価した結果です。式の入れ子は `trit-eval.mjs` の `parse` の結果をそのまま描きます。C# の `bool?` の `&`・`|`・`!` が K₃ と同じことは、Windows PowerShell の Add-Type で 12 通りを確かめました。図 18 の件数は作図のときに `node --test`・`python -m unittest`・`tests/Test-TritLogic.ps1`・`dotnet run` を走らせて数えるので、Windows で組みます。
