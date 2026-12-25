@@ -25,9 +25,9 @@
 | 19 | `morton_range.png` | TritMorton | Morton 順の範囲検索。9×9 の地図で x・y が 2〜3 の 4 マス（キー 8・15・29・36）が別々の区画に入ること、キー 8〜36 の 29 個のうち範囲外の 25 個（9〜14・16〜28・30〜35）、`mortonRanges(2n, 2n, 3n, 3n)` の 4 区間 | `cheatsheat/README.md`「Morton 順で地図の 4 マスを探す」、`cheatsheat/examples/radix.mjs` |
 | 20 | `fixed_sum.png` | TritFixedSum | 桁和 2 の 6 語を三角形に並べる。5 回の移動と、折返しの L1 距離 4 | `cheatsheat/README.md`「多重集合と反射 Gray」、`cheatsheat/examples/radix.mjs` |
 
-図 20 は 2026-12-19 にローカルで生成した。キャンバスには未反映。作業場所の `docs/design/work/` で `node build.mjs fixed-sum` を実行し、`out/fixed-sum/fixed_sum.png` を `../images/` に写す。作図スクリプトは Git 管理外。
+図 20 は 2026-12-19 に書き出し、キャンバスの応用例の頁にも置いた。作業場所の `docs/design/work/` で `node build.mjs fixed-sum` を実行し、`out/fixed-sum/fixed_sum.png` を `../images/` に写す。作図スクリプトは Git 管理外。
 
-書き出し: 図 1〜12 は 2026-12-07、図 13〜18 は 2026-12-14、図 19 は 2026-12-15 に作りました。2026-12-14 に、文字の下限を 16 px に上げて全 18 枚を描き直しました。2026-12-15 に、図 14 に範囲検索の要点を足し、図 18 の件数を数え直しました。2026-12-17 に、図 8・18 に Python 版（`python/trit_logic.py`・`tests/test_*.py`）を足しました。v0.5.0 に対応。
+書き出し: 図 1〜12 は 2026-12-07、図 13〜18 は 2026-12-14、図 19 は 2026-12-15 に作りました。2026-12-14 に、文字の下限を 16 px に上げて全 18 枚を描き直しました。2026-12-15 に、図 14 に範囲検索の要点を足し、図 18 の件数を数え直しました。2026-12-17 に、図 8・18 に Python 版（`python/trit_logic.py`・`tests/test_*.py`）を足しました。2026-12-25 に、図 18 の照合の回数を数え直しました（桁和の照合が加わったぶん）。v0.5.0 に対応。
 
 ## 作り方と照合
 
