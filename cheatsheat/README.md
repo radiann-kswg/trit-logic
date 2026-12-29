@@ -113,7 +113,7 @@ C# 版は値が `BigInteger`、位置と長さが `int` で、範囲外は `Argu
 | --- | --- |
 | 積の幅を広げて n = 27 を入れる | 商が 14 になる（正解 13）。27 未満は正しい |
 | 落とす桁を 2 にして、乗数を 5 に選び直す | n = 9 で商が 5 になる（正しい商は 4） |
-| 除数を十進の 5 にそろえる（[比較表](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md)） | k = 5、x = 49、W = 7 で初めて全入力が合う。乗数 1 で済むのは 5 進だけ |
+| 除数を十進の 5 にそろえる（[比較表](https://github.com/radiann-kswg/bit-logic-cheatsheet/blob/main/docs/radix.md)） | k = 5、x = 49、W = 7 で初めて全入力が合う。乗数 1 で済むのは 5 進だけ |
 | N = 26、y = 11、B = 243、x = 23 | **直接余りは適用外**。Ne = 260 ≥ 243。商は全件合うが、n = 25 で商 2、L = 89。下位からは 4 と誤る。正しい余りは 25 − 2 × 11 = 3 |
 
 `Ne < B` は商が合うための十分条件です。満たさないときも全数を調べ、商と、下位から直接読む余りとを別々に判定します。
@@ -130,7 +130,7 @@ C# 版は値が `BigInteger`、位置と長さが `int` で、範囲外は `Argu
 | 5 トライ | 1 桁を枝にした、最大 3 分岐の木。`01`・`02`・`10` のうち先頭が 0 の語は 2 個。接頭辞の長さだけ枝をたどり、節点の通過数を返す。 | 空の接頭辞は全件、重複はその回数だけ数える。枝が無ければ 0。全接頭辞を線形走査と照合。 |
 | 6 先読み加算 | 桁ごとの和 s が 3 以上なら生成 G、2 なら伝播 P。上位 H と下位 L を `(GH ∨ PH·GL, PH·PL)` でまとめる。`222 + 000 + 1 = 1000`。 | 2 項と、0 か 1 の入力キャリーで全 1458 件をリップル加算・整数の和と照合。冗長な桁や 3 項の加算には使わない。 |
 
-2〜7 進の比較表と調査資料は、bit-logic-cheatsheat の [docs/radix.md](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) にあります。
+2〜7 進の比較表と調査資料は、bit-logic-cheatsheet の [docs/radix.md](https://github.com/radiann-kswg/bit-logic-cheatsheet/blob/main/docs/radix.md) にあります。
 
 <a id="fixed-sum"></a>
 
@@ -150,7 +150,7 @@ C# 版は値が `BigInteger`、位置と長さが `int` で、範囲外は `Argu
 
 リポジトリ直下で `node cheatsheat/examples/demo.mjs` を実行すると全順序と折返しの差を表示する。[JavaScript](examples/radix.mjs) の `fixedSum(2n)`、[Python](examples/radix.py) の `fixed_sum(2)`、[C#](csharp/TritRadix.cs) の `FixedSum(2)` は、数値順の各順位を既存の Gray 符号に変換してから絞り込む。二値 CPU 上で 3 桁を確かめる教材用の全走査で、物理回路や処理速度は未検証。
 
-[Vajnovszki・Vernay の命題 1(ii) と定理 1](https://v.vincent.u-bourgogne.fr/0ABS/0ART/bound_comp_rev2.pdf#page=5) を固定和に適用した。上の件数と順序は[全数テスト](tests/radix.test.mjs)で再帰生成と照合する。[二進の 3 灯固定との比較](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md#fixed-sum)
+[Vajnovszki・Vernay の命題 1(ii) と定理 1](https://v.vincent.u-bourgogne.fr/0ABS/0ART/bound_comp_rev2.pdf#page=5) を固定和に適用した。上の件数と順序は[全数テスト](tests/radix.test.mjs)で再帰生成と照合する。[二進の 3 灯固定との比較](https://github.com/radiann-kswg/bit-logic-cheatsheet/blob/main/docs/radix.md#fixed-sum)
 
 <a id="morton-range"></a>
 

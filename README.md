@@ -427,7 +427,7 @@ Claude Code 2.1.275 以降なら、`/plugin install trit-logic --marketplace rad
 
 - ここでの 0・1・2 は位取りの桁で、本体の値とは別の計算です。並び `false < null < true` を 0 < 1 < 2 に置くと（解釈の一例）、多重集合の「共通」は `and`、「補」は `not` と同じ表になります。
 - 3 値の物理信号で動く回路と、処理の速度は確かめていません。各系統の資料と分類（式・案・実装・報告）は [cheatsheat/README.md](cheatsheat/README.md) にあります。
-- 2〜7 進の比較は、兄弟リポジトリ bit-logic-cheatsheat の [docs/radix.md](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md) にあります。
+- 2〜7 進の比較は、兄弟リポジトリ bit-logic-cheatsheet の [docs/radix.md](https://github.com/radiann-kswg/bit-logic-cheatsheet/blob/main/docs/radix.md) にあります。
 
 [桁和 2 を保つ 6 通りの配分](cheatsheat/README.md#fixed-sum)を、`002` から `200` まで 1 単位ずつ移す順に並べます。先頭へ戻すと 2 単位が動くので、末尾で止めます。
 
